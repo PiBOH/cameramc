@@ -27,7 +27,6 @@ public class TVItem extends BlockItem {
         super.appendHoverText(stack, context, lines, flag);
     }
 
-    @VirtualOverride("neoforge")
     public boolean isEnderMask(ItemStack stack, Player player, EnderMan enderMan) {
         return true;
     }

@@ -177,17 +177,17 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         ItemStack heldItem = player.getItemInHand(hand);
-        if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
             if (CommonConfigs.isViewFinderGuiEnabled()) {
                 openGuiOrView(tile, level, pos, player, stack, hitResult);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.sidedSuccess(level.isClientSide());
             }
             // LEGACY behavior: item-based lens insertion + direct look-through, no GUI
             if (player.isSecondaryUseActive() || tile.isEmpty()) {
-                ItemInteractionResult itemAdd = tile.interactWithPlayerItem(player, hand, stack);
+                InteractionResult itemAdd = tile.interactWithPlayerItem(player, hand, stack);
                 if (itemAdd.consumesAction()) {
                     return itemAdd;
                 }
@@ -195,13 +195,13 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
             if (player instanceof ServerPlayer sp) {
                 //same as super but sends custom packet
                 if (isAdventureNoInteraction(sp, tile)) {
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                    return InteractionResult.sidedSuccess(level.isClientSide());
                 }
                 startViewing(tile, pos, sp);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

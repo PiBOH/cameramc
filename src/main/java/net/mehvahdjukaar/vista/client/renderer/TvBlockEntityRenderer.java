@@ -46,7 +46,6 @@ public class TvBlockEntityRenderer implements BlockEntityRenderer<TVBlockEntity>
         return VistaPlatform.getPlatform().isFabric();
     }
 
-    @VirtualOverride("neoforge")
     public AABB getRenderBoundingBox(TVBlockEntity tile) {
         AABB aabb = new AABB(tile.getBlockPos());
         Direction dir = tile.getBlockState().getValue(TVBlock.FACING);

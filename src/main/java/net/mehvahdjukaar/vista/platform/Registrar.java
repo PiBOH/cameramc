@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.vista.platform;
 
+import net.mehvahdjukaar.vista.platform.RegSupplier;
+
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Registry;

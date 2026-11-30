@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.vista;
 
+import net.mehvahdjukaar.vista.platform.RegSupplier;
+
 import com.mojang.serialization.Codec;
 import net.mehvahdjukaar.moonlight.api.misc.*;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;

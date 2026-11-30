@@ -197,12 +197,10 @@ public class PictureTapeItem extends Item implements ITvCassette {
         return Math.min(15, getContent(stack).size());
     }
 
-    @VirtualOverride("neoforge")
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
     }
 
-    @VirtualOverride("fabric")
     public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return oldStack.getItem() != newStack.getItem();
     }

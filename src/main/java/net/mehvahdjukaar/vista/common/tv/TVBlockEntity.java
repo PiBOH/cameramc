@@ -29,7 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -180,7 +180,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         this.videoPlaybackTicks = 0;
     }
 
-    public ItemInteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack stack, int slot, BlockHitResult hit) {
+    public InteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack stack, int slot, BlockHitResult hit) {
 
         boolean powered = this.getBlockState().getValue(TVBlock.POWER_STATE).isOn();
         ItemStack current = this.getDisplayedItem();
@@ -189,7 +189,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (stack.is(Items.CLOCK)) {
             this.showsTime = !this.showsTime;
             this.setChanged();
-            return ItemInteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
 
         //toggle pause
@@ -197,7 +197,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (!isEmpty && powered && pauseClick) {
             this.paused = !this.paused;
             this.setChanged();
-            return ItemInteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
 
         if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
@@ -212,7 +212,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             this.level.addFreshEntity(itemEntity);
             this.clearContent();
             this.setChanged();
-            return ItemInteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
 
         //add item
@@ -231,12 +231,10 @@ public class TVBlockEntity extends ItemDisplayTile {
         return videoPlaybackTicks;
     }
 
-    @VirtualOverride("neoforge")
     public void onLoad() {
         ServerCameraChunkManager.trackTv(this);
     }
 
-    @VirtualOverride("neoforge")
     public void onChunkUnloaded() {
         ServerCameraChunkManager.untrackTv(this);
     }

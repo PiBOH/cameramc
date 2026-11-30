@@ -44,7 +44,6 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
         return ClientConfigs.MIRROR_RENDER_DISTANCE.get();
     }
 
-    @VirtualOverride("neoforge")
     public AABB getRenderBoundingBox(MirrorBlockEntity tile) {
         AABB aabb = new AABB(tile.getBlockPos());
         Direction dir = tile.getBlockState().getValue(MirrorBlock.FACING);

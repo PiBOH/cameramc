@@ -66,9 +66,11 @@ One entry per release or per porting milestone, newest first.
 
   `RenderTypes` (the vanilla factory) moved with it, `ItemInteractionResult` no longer exists, and
   `SpriteSourceType` moved out of the sprite-source package.
-- The tree does not compile yet, but the errors are no longer classpath noise: the count went from 77
-  to 54 failing files once the renames landed, and the biggest file went from 42 to about a dozen
-  errors. What is left needs judgement, not search and replace:
+- The tree does not compile yet, but the errors are no longer classpath noise: failing files went
+  from 77 to 52, and the biggest file went from 42 errors to about a dozen. The remaining errors are
+  concentrated in the GPU layer (`ShaderInstance` 14, `GlStateManager` 7, `ShaderStateShard` 4,
+  post-chain targets, `bindWrite`, `getTextureLocation`), i.e. exactly the files below. What is left
+  needs judgement, not search and replace:
   - `ShaderInstance` and `ShaderStateShard` are gone; 1.21.11 talks about `com.mojang.blaze3d.pipeline.RenderPipeline`
     (a `RenderType` is now built from one). Every custom render type in `VistaRenderTypes`,
     `TvScreenVertexConsumers` and `FabulousDeferredState` has to be re-expressed this way.
