@@ -1,26 +1,26 @@
 package net.mehvahdjukaar.vista.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.candlelight.api.PlatformImpl;
+import net.mehvahdjukaar.vista.client.platform.VistaClientPlatStuffImpl;
 import net.mehvahdjukaar.vista.client.web.audio.FFmpegAudioTrack;
 import net.mehvahdjukaar.vista.client.web.audio.TvSpeakerSoundInstance;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Contract;
 import org.joml.Matrix4f;
 
+/**
+ * Platform hooks, client side. See {@link VistaPlatStuff} for why this is a
+ * thin delegate now that there is a single module.
+ */
 public class VistaClientPlatStuff {
 
-    @Contract
-    @PlatformImpl
-    public static void dispatchRenderStageAfterLevel(Minecraft mc, PoseStack poseStack, Camera camera, Matrix4f modelViewMatrix, Matrix4f projMatrix) {
-        throw new AssertionError();
+    public static void dispatchRenderStageAfterLevel(Minecraft mc, PoseStack poseStack, Camera camera,
+                                                     Matrix4f modelViewMatrix, Matrix4f projMatrix) {
+        VistaClientPlatStuffImpl.dispatchRenderStageAfterLevel(mc, poseStack, camera, modelViewMatrix, projMatrix);
     }
 
-    @Contract
-    @PlatformImpl
     public static TvSpeakerSoundInstance createTvSpeakerSound(FFmpegAudioTrack track, Vec3 pos, double startSeconds) {
-        throw new AssertionError();
+        return VistaClientPlatStuffImpl.createTvSpeakerSound(track, pos, startSeconds);
     }
 }

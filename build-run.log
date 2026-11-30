@@ -1,0 +1,1901 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.19.3
+
+> Task :compileJava
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\CrtOverlay.java:5: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\CrtOverlay.java:14: error: cannot find symbol
+    public final ResourceLocation texture;
+                 ^
+  symbol:   class ResourceLocation
+  location: class CrtOverlay
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\CrtOverlay.java:16: error: cannot find symbol
+    CrtOverlay(ResourceLocation texture) {
+               ^
+  symbol:   class ResourceLocation
+  location: class CrtOverlay
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\platform\VistaClientPlatStuffImpl.java:10: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\audio\TvSpeakerSoundInstance.java:5: error: cannot find symbol
+import net.minecraft.Util;
+                    ^
+  symbol:   class Util
+  location: package net.minecraft
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FeedConnectionDebugRenderer.java:12: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FeedConnectionDebugRenderer.java:17: error: cannot find symbol
+import net.minecraft.util.FastColor;
+                         ^
+  symbol:   class FastColor
+  location: package net.minecraft.util
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\MirrorBlockEntityRenderer.java:6: error: package net.mehvahdjukaar.moonlight.api.client.util does not exist
+import net.mehvahdjukaar.moonlight.api.client.util.LOD;
+                                                  ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\MirrorBlockEntityRenderer.java:7: error: package net.mehvahdjukaar.moonlight.api.client.util does not exist
+import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
+                                                  ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\MirrorBlockEntityRenderer.java:35: error: wrong number of type arguments; required 2
+public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
+                                                                     ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorReflectionTexture.java:14: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\PerspectiveTexture.java:3: error: package net.mehvahdjukaar.moonlight.api.client.texture_renderer does not exist
+import net.mehvahdjukaar.moonlight.api.client.texture_renderer.RenderableDynamicTexture;
+                                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\PerspectiveTexture.java:5: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\PerspectiveTexture.java:10: error: cannot find symbol
+public abstract class PerspectiveTexture extends RenderableDynamicTexture {
+                                                 ^
+  symbol: class RenderableDynamicTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorReflectionTexture.java:44: error: cannot find symbol
+    public MirrorReflectionTexture(ResourceLocation resourceLocation, int width, int height, UUID id) {
+                                   ^
+  symbol:   class ResourceLocation
+  location: class MirrorReflectionTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorReflectionTexture.java:48: error: cannot find symbol
+    public MirrorReflectionTexture(ResourceLocation resourceLocation, int width, int height,
+                                   ^
+  symbol:   class ResourceLocation
+  location: class MirrorReflectionTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\PerspectiveTexture.java:12: error: cannot find symbol
+    private static final Consumer<RenderableDynamicTexture> REFRESH_DISPATCH =
+                                  ^
+  symbol:   class RenderableDynamicTexture
+  location: class PerspectiveTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\PerspectiveTexture.java:18: error: cannot find symbol
+    protected PerspectiveTexture(ResourceLocation res, int width, int height, UUID id) {
+                                 ^
+  symbol:   class ResourceLocation
+  location: class PerspectiveTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\RenderSystemState.java:3: error: cannot find symbol
+import com.mojang.blaze3d.shaders.FogShape;
+                                 ^
+  symbol:   class FogShape
+  location: package com.mojang.blaze3d.shaders
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\RenderSystemState.java:6: error: cannot find symbol
+import net.minecraft.client.renderer.ShaderInstance;
+                                    ^
+  symbol:   class ShaderInstance
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\RenderSystemState.java:26: error: cannot find symbol
+        FogShape shaderFogShape,
+        ^
+  symbol:   class FogShape
+  location: class RenderSystemState
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\RenderSystemState.java:31: error: cannot find symbol
+        ShaderInstance shader) {
+        ^
+  symbol:   class ShaderInstance
+  location: class RenderSystemState
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ScreenDebugText.java:5: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.RollingBuffer;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ScreenDebugText.java:18: error: cannot find symbol
+    private static final Map<UUID, RollingBuffer<Long>> UPDATE_TIMES = new HashMap<>();
+                                   ^
+  symbol:   class RollingBuffer
+  location: class ScreenDebugText
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ScreenDebugText.java:60: error: cannot find symbol
+    private static double averageIntervalMs(RollingBuffer<Long> times) {
+                                            ^
+  symbol:   class RollingBuffer
+  location: class ScreenDebugText
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\TvBlockEntityRenderer.java:6: error: package net.mehvahdjukaar.moonlight.api.client.util does not exist
+import net.mehvahdjukaar.moonlight.api.client.util.LOD;
+                                                  ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:3: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:32: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:49: error: cannot find symbol
+public class TVBlockEntity extends ItemDisplayTile {
+                                   ^
+  symbol: class ItemDisplayTile
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\TvBlockEntityRenderer.java:34: error: wrong number of type arguments; required 2
+public class TvBlockEntityRenderer implements BlockEntityRenderer<TVBlockEntity> {
+                                                                 ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:183: error: cannot find symbol
+    public ItemInteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack stack, int slot, BlockHitResult hit) {
+           ^
+  symbol:   class ItemInteractionResult
+  location: class TVBlockEntity
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\TvItemRenderer.java:5: error: package net.mehvahdjukaar.moonlight.api.client does not exist
+import net.mehvahdjukaar.moonlight.api.client.ItemStackRenderer;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\TvItemRenderer.java:18: error: cannot find symbol
+public class TvItemRenderer extends ItemStackRenderer {
+                                    ^
+  symbol: class ItemStackRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ViewFinderBlockEntityRenderer.java:19: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ViewFinderBlockEntityRenderer.java:22: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:4: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:5: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:6: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.OrientationRig;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:23: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:45: error: cannot find symbol
+public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserInteractable, IBroadcastSource {
+                                           ^
+  symbol: class ItemDisplayTile
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:45: error: cannot find symbol
+public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserInteractable, IBroadcastSource {
+                                                                      ^
+  symbol: class IOneUserInteractable
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\ViewFinderBlockEntityRenderer.java:31: error: wrong number of type arguments; required 2
+public class ViewFinderBlockEntityRenderer implements BlockEntityRenderer<ViewFinderBlockEntity> {
+                                                                         ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:53: error: cannot find symbol
+    private final OrientationRig orientation = new OrientationRig();
+                  ^
+  symbol:   class OrientationRig
+  location: class ViewFinderBlockEntity
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\LiveFeedVideoSource.java:4: error: package net.mehvahdjukaar.moonlight.api.set does not exist
+import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
+                                          ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\LiveFeedVideoSource.java:17: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlockEntity.java:163: error: cannot find symbol
+    public @Nullable ResourceLocation getLensShader() {
+                     ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderBlockEntity
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:3: error: package net.mehvahdjukaar.moonlight.api.client.texture_renderer does not exist
+import net.mehvahdjukaar.moonlight.api.client.texture_renderer.DynamicTextureRenderer;
+                                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:10: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\LiveFeedVideoSource.java:29: error: cannot find symbol
+    private ResourceLocation postShader = null;
+            ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedVideoSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\LiveFeedVideoSource.java:51: error: cannot find symbol
+    public ResourceLocation getPostShader() {
+           ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedVideoSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:42: error: cannot find symbol
+        private final ResourceLocation textureId;
+                      ^
+  symbol:   class ResourceLocation
+  location: class Handle
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:53: error: cannot find symbol
+        public LiveFeedTexture getTexture(@Nullable ResourceLocation postShader, boolean requiresUpdate, boolean showsTime) {
+                                                    ^
+  symbol:   class ResourceLocation
+  location: class Handle
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:5: error: cannot find symbol
+import com.mojang.blaze3d.platform.GlStateManager;
+                                  ^
+  symbol:   class GlStateManager
+  location: package com.mojang.blaze3d.platform
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:9: error: package net.mehvahdjukaar.moonlight.api.client does not exist
+import net.mehvahdjukaar.moonlight.api.client.PostShadersHelper;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:26: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:39: error: package PostShadersHelper does not exist
+    private static final PostShadersHelper.Group POSTERIZE_GROUP = new PostShadersHelper.Group(
+                                          ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:43: error: package PostShadersHelper does not exist
+    private static final PostShadersHelper.Group LENS_EFFECTS_GROUP = new PostShadersHelper.Group(
+                                          ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:47: error: cannot find symbol
+    private static final ResourceLocation CAMERA_POST_PIPELINE = VistaMod.res("shaders/post/posterize_camera.json");
+                         ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:50: error: cannot find symbol
+    private ResourceLocation extraPostChainID;
+            ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:63: error: cannot find symbol
+    public LiveFeedTexture(ResourceLocation resourceLocation, int width, int height, UUID id) {
+                           ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:190: error: cannot find symbol
+    public boolean setPostChain(@Nullable ResourceLocation newPostChainId) {
+                                          ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexture.java:240: error: cannot find symbol
+    private static void drawOverlay(LiveFeedTexture target, ResourceLocation overlayTexture) {
+                                                            ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:20: error: cannot find symbol
+    private static AdaptiveUpdateScheduler<ResourceLocation> scheduler;
+                                           ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\LiveFeedTexturesManager.java:23: error: cannot find symbol
+    public static final Supplier<AdaptiveUpdateScheduler<ResourceLocation>> SCHEDULER = () -> {
+                                                         ^
+  symbol:   class ResourceLocation
+  location: class LiveFeedTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaChunksDebugRenderer.java:14: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:6: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.WeakHashSet;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:8: error: package net.mehvahdjukaar.moonlight.core.client does not exist
+import net.mehvahdjukaar.moonlight.core.client.DummyCamera;
+                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:20: error: cannot find symbol
+import net.minecraft.client.GraphicsStatus;
+                           ^
+  symbol:   class GraphicsStatus
+  location: package net.minecraft.client
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:54: error: cannot find symbol
+    private static final List<DummyCamera> DUMMY_CAMERA_POOL = new ArrayList<>();
+                              ^
+  symbol:   class DummyCamera
+  location: class VistaLevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:166: error: cannot find symbol
+    public static DummyCamera getDummyCamera() {
+                  ^
+  symbol:   class DummyCamera
+  location: class VistaLevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:170: error: cannot find symbol
+    private static DummyCamera acquireDummyCamera(int depth) {
+                   ^
+  symbol:   class DummyCamera
+  location: class VistaLevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\VistaLevelRenderer.java:46: error: cannot find symbol
+import static net.minecraft.client.Minecraft.ON_OSX;
+^
+  symbol:   static ON_OSX
+  location: class Minecraft
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\WaveGateBlockEntityRenderer.java:7: error: package net.mehvahdjukaar.moonlight.api.client.util does not exist
+import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
+                                                  ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlockEntity.java:3: error: package net.mehvahdjukaar.moonlight.api.client does not exist
+import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlockEntity.java:29: error: cannot find symbol
+public class WaveGateBlockEntity extends BlockEntity implements IScreenProvider, IBroadcastSource {
+                                                                ^
+  symbol: class IScreenProvider
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\WaveGateBlockEntityRenderer.java:23: error: wrong number of type arguments; required 2
+public class WaveGateBlockEntityRenderer implements BlockEntityRenderer<WaveGateBlockEntity> {
+                                                                       ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:15: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\GifPathSpriteSource.java:12: error: cannot find symbol
+import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
+                                                  ^
+  symbol:   class SpriteSourceType
+  location: package net.minecraft.client.renderer.texture.atlas
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\GifPathSpriteSource.java:17: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:33: error: cannot find symbol
+    private final ResourceLocation fileLocation;
+                  ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:34: error: cannot find symbol
+    private final ResourceLocation textureLocation;
+                  ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimationStripData.java:19: error: FrameInfo has private access in SpriteContents
+        SpriteContents.FrameInfo[] frameInfos,
+                      ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:37: error: cannot find symbol
+    public AnimatedStripTexture(ResourceLocation location) {
+                                ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:49: error: cannot find symbol
+    public ResourceLocation getTextureLocation() {
+           ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:86: error: cannot find symbol
+    public void dumpContents(ResourceLocation resourceLocation, Path path) throws IOException {
+                             ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\AnimatedStripTexture.java:96: error: cannot find symbol
+    public static @Nullable SpriteContents loadPngReshaping(ResourceLocation resourceLocation, Resource resource) {
+                                                            ^
+  symbol:   class ResourceLocation
+  location: class AnimatedStripTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\GifPathSpriteSource.java:45: error: cannot find symbol
+    public static final SpriteSourceType TYPE = new SpriteSourceType(CODEC);
+                        ^
+  symbol:   class SpriteSourceType
+  location: class GifPathSpriteSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\GifPathSpriteSource.java:71: error: cannot find symbol
+    public SpriteSourceType type() {
+           ^
+  symbol:   class SpriteSourceType
+  location: class GifPathSpriteSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\GifPathSpriteSource.java:76: error: cannot find symbol
+    public static @Nullable SpriteContents loadGifContent(ResourceLocation id, Resource resource) {
+                                                          ^
+  symbol:   class ResourceLocation
+  location: class GifPathSpriteSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:7: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:19: error: cannot find symbol
+public class CassetteTexturesManager extends SimplePreparableReloadListener<Map<ResourceLocation, ResourceLocation>> {
+                                                                                ^
+  symbol: class ResourceLocation
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:19: error: cannot find symbol
+public class CassetteTexturesManager extends SimplePreparableReloadListener<Map<ResourceLocation, ResourceLocation>> {
+                                                                                                  ^
+  symbol: class ResourceLocation
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:23: error: cannot find symbol
+    private final Map<ResourceLocation, Supplier<AnimatedStripTexture>> knowAnimations = new HashMap<>();
+                      ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:30: error: cannot find symbol
+    protected Map<ResourceLocation, ResourceLocation> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:30: error: cannot find symbol
+    protected Map<ResourceLocation, ResourceLocation> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
+                                    ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:54: error: cannot find symbol
+    private @NotNull ResourceLocation makeManagerKey(ResourceLocation id) {
+                                                     ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:54: error: cannot find symbol
+    private @NotNull ResourceLocation makeManagerKey(ResourceLocation id) {
+                     ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:59: error: cannot find symbol
+    protected void apply(Map<ResourceLocation, ResourceLocation> object, ResourceManager resourceManager, ProfilerFiller profiler) {
+                             ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:59: error: cannot find symbol
+    protected void apply(Map<ResourceLocation, ResourceLocation> object, ResourceManager resourceManager, ProfilerFiller profiler) {
+                                               ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\CassetteTexturesManager.java:80: error: cannot find symbol
+    public AnimatedStripTexture getAnimatedTexture(ResourceLocation id) {
+                                                   ^
+  symbol:   class ResourceLocation
+  location: class CassetteTexturesManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\ImageRescaler.java:4: error: package net.mehvahdjukaar.moonlight.api.resources.textures does not exist
+import net.mehvahdjukaar.moonlight.api.resources.textures.TextureCollager;
+                                                         ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\ImageRescaler.java:5: error: package net.mehvahdjukaar.moonlight.api.resources.textures does not exist
+import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
+                                                         ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:3: error: package net.mehvahdjukaar.moonlight.api.client.texture_renderer does not exist
+import net.mehvahdjukaar.moonlight.api.client.texture_renderer.DynamicTextureRenderer;
+                                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:4: error: package net.mehvahdjukaar.moonlight.api.client.util does not exist
+import net.mehvahdjukaar.moonlight.api.client.util.LOD;
+                                                  ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:14: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:26: error: cannot find symbol
+    private static AdaptiveUpdateScheduler<ResourceLocation> scheduler;
+                                           ^
+  symbol:   class ResourceLocation
+  location: class MirrorTextureManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:28: error: cannot find symbol
+    public static final Supplier<AdaptiveUpdateScheduler<ResourceLocation>> SCHEDULER = () -> {
+                                                         ^
+  symbol:   class ResourceLocation
+  location: class MirrorTextureManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\perspective\MirrorTextureManager.java:61: error: cannot find symbol
+    public static int distanceLod(LOD lod) {
+                                  ^
+  symbol:   class LOD
+  location: class MirrorTextureManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:13: error: cannot find symbol
+import net.minecraft.client.GraphicsStatus;
+                           ^
+  symbol:   class GraphicsStatus
+  location: package net.minecraft.client
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:16: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:18: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:27: error: cannot find symbol
+    private static final ResourceLocation DUMMY_TEXTURE = VistaMod.res("textures/cassette_tape/color_bars_static.png");
+                         ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:29: error: cannot find symbol
+    private static final Map<Smile, ResourceLocation> SMILES = Map.of(
+                                    ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\CassetteTape.java:13: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\CassetteTape.java:20: error: cannot find symbol
+public record CassetteTape(ResourceLocation assetId, int color, Optional<Holder<SoundEvent>> soundEvent,
+                           ^
+  symbol:   class ResourceLocation
+  location: class CassetteTape
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:75: error: cannot find symbol
+    public static @NotNull VertexConsumer getErrorVc(MultiBufferSource buffer, Vec2i scale, ResourceLocation screen, IntAnimationState switchAnim) {
+                                                                                            ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:92: error: cannot find symbol
+    public static VertexConsumer getChannelVC(MultiBufferSource buffer, ResourceLocation assetId, Vec2i scale, int tickCount) {
+                                                                        ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:104: error: cannot find symbol
+                                                        ResourceLocation id,
+                                                        ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:112: error: cannot find symbol
+                                                        ResourceLocation id,
+                                                        ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:120: error: cannot find symbol
+                                                ResourceLocation id,
+                                                ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:146: error: cannot find symbol
+                                                    ResourceLocation textureId,
+                                                    ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:155: error: cannot find symbol
+    public static VertexConsumer createVC(ResourceLocation texture,
+                                          ^
+  symbol:   class ResourceLocation
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\TvScreenVertexConsumers.java:160: error: cannot find symbol
+                                          Function<RenderType, VertexConsumer> func) {
+                                                   ^
+  symbol:   class RenderType
+  location: class TvScreenVertexConsumers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\AlternativeSession.java:5: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\IMediaSession.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\AlternativeSession.java:33: error: cannot find symbol
+    public IWebTexture createTextureView(ResourceLocation resourceLocation) {
+                                         ^
+  symbol:   class ResourceLocation
+  location: class AlternativeSession
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\IWebTexture.java:10: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\IWebTexture.java:18: error: cannot find symbol
+    ResourceLocation getTextureLocation();
+    ^
+  symbol:   class ResourceLocation
+  location: interface IWebTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\IMediaSession.java:10: error: cannot find symbol
+    IWebTexture createTextureView(ResourceLocation resourceLocation);
+                                  ^
+  symbol:   class ResourceLocation
+  location: interface IMediaSession
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\FFmpegWebTexture.java:14: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\FFmpegMediaSession.java:12: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\FFmpegWebTexture.java:24: error: cannot find symbol
+    private final ResourceLocation textureLocation;
+                  ^
+  symbol:   class ResourceLocation
+  location: class FFmpegWebTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\FFmpegWebTexture.java:36: error: cannot find symbol
+    public FFmpegWebTexture(ResourceLocation textureLocation, FFmpegMediaSession session, int width, int height) {
+                            ^
+  symbol:   class ResourceLocation
+  location: class FFmpegWebTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\textures\web\FFmpegWebTexture.java:48: error: cannot find symbol
+    public ResourceLocation getTextureLocation() {
+           ^
+  symbol:   class ResourceLocation
+  location: class FFmpegWebTexture
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\FFmpegMediaSession.java:267: error: cannot find symbol
+    public FFmpegWebTexture createTextureView(ResourceLocation resourceLocation) {
+                                              ^
+  symbol:   class ResourceLocation
+  location: class FFmpegMediaSession
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\MapTapeEntryRenderer.java:11: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\TapeEntryRenderer.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\MapTapeEntryRenderer.java:25: error: cannot find symbol
+    private static final Map<Integer, ResourceLocation> CACHE = new HashMap<>();
+                                      ^
+  symbol:   class ResourceLocation
+  location: class MapTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\MapTapeEntryRenderer.java:56: error: cannot find symbol
+    public ResourceLocation getTexture(ItemStack stack) {
+           ^
+  symbol:   class ResourceLocation
+  location: class MapTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\MapTapeEntryRenderer.java:75: error: cannot find symbol
+    private static ResourceLocation build(int id, MapItemSavedData data) {
+                   ^
+  symbol:   class ResourceLocation
+  location: class MapTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\TapeEntryRenderer.java:13: error: cannot find symbol
+    ResourceLocation getTexture(ItemStack stack);
+    ^
+  symbol:   class ResourceLocation
+  location: interface TapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\TapeEntryRenderer.java:32: error: cannot find symbol
+    static void blitCentered(GuiGraphics graphics, ResourceLocation texture, int x, int y, int size, float aspectRatio) {
+                                                   ^
+  symbol:   class ResourceLocation
+  location: interface TapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:8: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:10: error: cannot find symbol
+import net.minecraft.world.entity.decoration.PaintingVariant;
+                                            ^
+  symbol:   class PaintingVariant
+  location: package net.minecraft.world.entity.decoration
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:18: error: cannot find symbol
+    private static final ResourceLocation FALLBACK_TEXTURE =
+                         ^
+  symbol:   class ResourceLocation
+  location: class PaintingTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:27: error: cannot find symbol
+    public ResourceLocation getTexture(ItemStack stack) {
+           ^
+  symbol:   class ResourceLocation
+  location: class PaintingTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:38: error: cannot find symbol
+    private static ResourceLocation textureOf(PaintingVariant variant) {
+                                              ^
+  symbol:   class PaintingVariant
+  location: class PaintingTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:38: error: cannot find symbol
+    private static ResourceLocation textureOf(PaintingVariant variant) {
+                   ^
+  symbol:   class ResourceLocation
+  location: class PaintingTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PaintingTapeEntryRenderer.java:43: error: cannot find symbol
+    private static PaintingVariant resolveVariant(ItemStack stack) {
+                   ^
+  symbol:   class PaintingVariant
+  location: class PaintingTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:10: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:16: error: cannot find symbol
+    private static final ResourceLocation REEL_BACKGROUND = VistaMod.res("picture_tape/reel_background");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeReelWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:17: error: cannot find symbol
+    private static final ResourceLocation REEL_FOREGROUND = VistaMod.res("picture_tape/reel_foreground");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeReelWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:18: error: cannot find symbol
+    private static final ResourceLocation REEL_NEW = VistaMod.res("picture_tape/reel_new");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeReelWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:19: error: cannot find symbol
+    private static final ResourceLocation REEL_LEFT = VistaMod.res("picture_tape/reel_left");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeReelWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeReelWidget.java:20: error: cannot find symbol
+    private static final ResourceLocation REEL_RIGHT = VistaMod.res("picture_tape/reel_right");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeReelWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeRenderers.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeRenderers.java:35: error: cannot find symbol
+    public static ResourceLocation getFrameTexture(ItemStack stack) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeRenderers
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeScreen.java:9: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeScreen.java:17: error: cannot find symbol
+    private static final ResourceLocation BACKGROUND = VistaMod.res("textures/gui/picture_tape.png");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeScreen.java:18: error: cannot find symbol
+    private static final ResourceLocation SCROLLER = VistaMod.res("picture_tape/scroller");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeScreen.java:19: error: cannot find symbol
+    private static final ResourceLocation SCROLLER_DISABLED = VistaMod.res("picture_tape/scroller_disabled");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\PictureTapeScreen.java:20: error: cannot find symbol
+    private static final ResourceLocation SPEED_HANDLE = VistaMod.res("picture_tape/scroller_speed");
+                         ^
+  symbol:   class ResourceLocation
+  location: class PictureTapeScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ScrollBarWidget.java:9: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ScrollBarWidget.java:24: error: cannot find symbol
+    private final ResourceLocation handleSprite;
+                  ^
+  symbol:   class ResourceLocation
+  location: class ScrollBarWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ScrollBarWidget.java:29: error: cannot find symbol
+    private ResourceLocation disabledSprite;
+            ^
+  symbol:   class ResourceLocation
+  location: class ScrollBarWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ScrollBarWidget.java:48: error: cannot find symbol
+                           ResourceLocation handleSprite, int handleWidth, int handleHeight) {
+                           ^
+  symbol:   class ResourceLocation
+  location: class ScrollBarWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ScrollBarWidget.java:56: error: cannot find symbol
+    public ScrollBarWidget disabledSprite(ResourceLocation sprite) {
+                                          ^
+  symbol:   class ResourceLocation
+  location: class ScrollBarWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\SherdTapeEntryRenderer.java:5: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\picture_tape\SherdTapeEntryRenderer.java:20: error: cannot find symbol
+    public ResourceLocation getTexture(ItemStack stack) {
+           ^
+  symbol:   class ResourceLocation
+  location: class SherdTapeEntryRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\TvShowcaseWidget.java:8: error: package net.mehvahdjukaar.moonlight.api.client.gui does not exist
+import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
+                                                 ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\TvShowcaseWidget.java:16: error: cannot find symbol
+import net.minecraft.Util;
+                    ^
+  symbol:   class Util
+  location: package net.minecraft
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\TvShowcaseWidget.java:29: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\TvShowcaseWidget.java:38: error: package ConfigScreenExtensions does not exist
+    public static final ConfigScreenExtensions.Showcase INSTANCE = new ConfigScreenExtensions.Showcase() {
+                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\TvShowcaseWidget.java:50: error: cannot find symbol
+    private static final List<ResourceLocation> CHANNELS = List.of(
+                              ^
+  symbol:   class ResourceLocation
+  location: class TvShowcaseWidget
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:10: error: cannot find symbol
+import net.minecraft.client.gui.LayeredDraw;
+                               ^
+  symbol:   class LayeredDraw
+  location: package net.minecraft.client.gui
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:12: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:13: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:16: error: package LayeredDraw does not exist
+public class ViewFinderHud implements LayeredDraw.Layer {
+                                                 ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:18: error: cannot find symbol
+    private static final ResourceLocation BAR_SPRITE = VistaMod.res("hud/bar");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderHud
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:19: error: cannot find symbol
+    private static final ResourceLocation INDICATOR_SPRITE = VistaMod.res("hud/indicator");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderHud
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:20: error: cannot find symbol
+    private static final ResourceLocation LOCKED_INDICATOR_SPRITE = VistaMod.res("hud/lock");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderHud
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderHud.java:21: error: cannot find symbol
+    private static final ResourceLocation OVERLAY = VistaMod.res("textures/gui/viewfinder_scope.png");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderHud
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:14: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderMenu.java:4: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.IContainerProvider;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderMenu.java:19: error: cannot find symbol
+public class ViewFinderMenu extends AbstractContainerMenu implements IContainerProvider {
+                                                                     ^
+  symbol: class IContainerProvider
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:21: error: cannot find symbol
+    private static final ResourceLocation BACKGROUND = VistaMod.res("textures/gui/viewfinder.png");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:22: error: cannot find symbol
+    private static final ResourceLocation VIEW_SPRITE = VistaMod.res("viewfinder/view");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:23: error: cannot find symbol
+    private static final ResourceLocation VIEW_HOVERED_SPRITE = VistaMod.res("viewfinder/view_highlighted");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:24: error: cannot find symbol
+    private static final ResourceLocation VIEW_DISABLED_SPRITE = VistaMod.res("viewfinder/view_disabled");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ui\ViewFinderScreen.java:25: error: cannot find symbol
+    private static final ResourceLocation ZOOM_HANDLE_SPRITE = VistaMod.res("viewfinder/zoom_scroller");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ViewFinderScreen
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\PictureTapeVideoSource.java:15: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\WebUrlVideoSource.java:19: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\video_source\WebUrlVideoSource.java:115: error: cannot find symbol
+    private static ResourceLocation errorScreen(MediaError error) {
+                   ^
+  symbol:   class ResourceLocation
+  location: class WebUrlVideoSource
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ViewFinderController.java:3: error: package net.mehvahdjukaar.moonlight.api.client does not exist
+import net.mehvahdjukaar.moonlight.api.client.PostShadersHelper;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ViewFinderController.java:11: error: cannot find symbol
+import net.minecraft.client.player.Input;
+                                  ^
+  symbol:   class Input
+  location: package net.minecraft.client.player
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ViewFinderController.java:16: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ViewFinderController.java:30: error: package PostShadersHelper does not exist
+    private static final PostShadersHelper.Group LENSES_GROUP = new PostShadersHelper.Group(
+                                          ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\ViewFinderController.java:209: error: cannot find symbol
+    public static void onInputUpdate(Input input) {
+                                     ^
+  symbol:   class Input
+  location: class ViewFinderController
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:6: error: package net.mehvahdjukaar.moonlight.api.events does not exist
+import net.mehvahdjukaar.moonlight.api.events.AfterLanguageLoadEvent;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:7: error: package net.mehvahdjukaar.moonlight.api.resources does not exist
+import net.mehvahdjukaar.moonlight.api.resources.ResType;
+                                                ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:8: error: package net.mehvahdjukaar.moonlight.api.resources.pack does not exist
+import net.mehvahdjukaar.moonlight.api.resources.pack.DynamicClientResourceProvider;
+                                                     ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:9: error: package net.mehvahdjukaar.moonlight.api.resources.pack does not exist
+import net.mehvahdjukaar.moonlight.api.resources.pack.PackGenerationStrategy;
+                                                     ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:10: error: package net.mehvahdjukaar.moonlight.api.resources.pack does not exist
+import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
+                                                     ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:21: error: cannot find symbol
+public class VistaDynamicResources extends DynamicClientResourceProvider {
+                                           ^
+  symbol: class DynamicClientResourceProvider
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:28: error: cannot find symbol
+    protected void regenerateDynamicAssets(Consumer<ResourceGenTask> consumer) {
+                                                    ^
+  symbol:   class ResourceGenTask
+  location: class VistaDynamicResources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaDynamicResources.java:166: error: cannot find symbol
+    protected void addDynamicTranslations(AfterLanguageLoadEvent afterLanguageLoadEvent) {
+                                          ^
+  symbol:   class AfterLanguageLoadEvent
+  location: class VistaDynamicResources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:6: error: package net.mehvahdjukaar.moonlight.api.client.texture_renderer does not exist
+import net.mehvahdjukaar.moonlight.api.client.texture_renderer.DynamicTextureRenderer;
+                                                              ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:16: error: cannot find symbol
+import net.minecraft.Util;
+                    ^
+  symbol:   class Util
+  location: package net.minecraft
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:18: error: cannot find symbol
+import net.minecraft.client.renderer.RenderStateShard;
+                                    ^
+  symbol:   class RenderStateShard
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:19: error: cannot find symbol
+import net.minecraft.client.renderer.RenderType;
+                                    ^
+  symbol:   class RenderType
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:20: error: cannot find symbol
+import net.minecraft.client.renderer.ShaderInstance;
+                                    ^
+  symbol:   class ShaderInstance
+  location: package net.minecraft.client.renderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:22: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:27: error: cannot find symbol
+public class VistaRenderTypes extends RenderType {
+                                      ^
+  symbol: class RenderType
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:34: error: cannot find symbol
+    private static final ShaderStateShard CAMERA_SHADER_STATE = new ShaderStateShard(VistaModClient.CAMERA_VIEW_SHADER);
+                         ^
+  symbol:   class ShaderStateShard
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:35: error: cannot find symbol
+    private static final ShaderStateShard STATIC_SHADER_STATE = new ShaderStateShard(VistaModClient.STATIC_SHADER);
+                         ^
+  symbol:   class ShaderStateShard
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:36: error: cannot find symbol
+    private static final ShaderStateShard MIRROR_MATERIAL_SHADER_STATE = new ShaderStateShard(VistaModClient.MIRROR_MATERIAL_SHADER);
+                         ^
+  symbol:   class ShaderStateShard
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:37: error: cannot find symbol
+    private static final ShaderStateShard WAVE_GATE_SHADER_STATE = new ShaderStateShard(VistaModClient.WAVE_GATE_SHADER);
+                         ^
+  symbol:   class ShaderStateShard
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:46: error: cannot find symbol
+            ResourceLocation id, Vec2i scale, float frameW, float frameH,
+            ^
+  symbol:   class ResourceLocation
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:45: error: cannot find symbol
+    public static RenderType crtRenderType(
+                  ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:39: error: cannot find symbol
+    private record CrtKey(ResourceLocation texture, float frameW, float frameH, Vec2i scale,
+                          ^
+  symbol:   class ResourceLocation
+  location: class CrtKey
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:52: error: cannot find symbol
+    private static final Function<CrtKey, RenderType> CRT_RENDER_TYPE =
+                                          ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:101: error: cannot find symbol
+    public static RenderType mirrorMaterial(ResourceLocation reflectionTexture, int wTiles, int hTiles) {
+                                            ^
+  symbol:   class ResourceLocation
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:101: error: cannot find symbol
+    public static RenderType mirrorMaterial(ResourceLocation reflectionTexture, int wTiles, int hTiles) {
+                  ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:98: error: cannot find symbol
+    private record MirrorKey(ResourceLocation reflectionTexture, int wTiles, int hTiles, boolean smooth) {
+                             ^
+  symbol:   class ResourceLocation
+  location: class MirrorKey
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:106: error: cannot find symbol
+    private static final Function<MirrorKey, RenderType> MIRROR_MATERIAL_RENDER_TYPE = Util.memoize(k -> {
+                                             ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:137: error: cannot find symbol
+    public static final RenderType NOISE =
+                        ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:153: error: cannot find symbol
+    private static void setFloat(ShaderInstance shader, String name, float value) {
+                                 ^
+  symbol:   class ShaderInstance
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:157: error: cannot find symbol
+    private static void setFloat2(ShaderInstance shader, String name, float v1, float v2) {
+                                  ^
+  symbol:   class ShaderInstance
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:161: error: cannot find symbol
+    public static ResourceLocation getColoredShader(DyeColor c) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\VistaRenderTypes.java:166: error: cannot find symbol
+    public static final RenderType WAVE_PARTICLE =
+                        ^
+  symbol:   class RenderType
+  location: class VistaRenderTypes
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\broadcast\BroadcastManager.java:5: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.WorldSavedData;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\broadcast\BroadcastManager.java:6: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.WorldSavedDataType;
+                                           ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\broadcast\BroadcastManager.java:22: error: cannot find symbol
+public final class BroadcastManager extends WorldSavedData {
+                                            ^
+  symbol: class WorldSavedData
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\broadcast\BroadcastManager.java:167: error: cannot find symbol
+    public WorldSavedDataType<BroadcastManager> getType() {
+           ^
+  symbol:   class WorldSavedDataType
+  location: class BroadcastManager
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\CassetteItem.java:3: error: package net.mehvahdjukaar.moonlight.api.resources.assets does not exist
+import net.mehvahdjukaar.moonlight.api.resources.assets.LangBuilder;
+                                                       ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\CassetteItem.java:9: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\HollowCassetteItem.java:12: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\cassette\HollowCassetteItem.java:29: error: cannot find symbol
+    private static final ResourceLocation ALT_FONT = ResourceLocation.withDefaultNamespace("alt");
+                         ^
+  symbol:   class ResourceLocation
+  location: class HollowCassetteItem
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\mirror\MirrorBlock.java:4: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.IOptionalEntityBlock;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\mirror\MirrorBlock.java:38: error: cannot find symbol
+public class MirrorBlock extends HorizontalDirectionalBlock implements EntityBlock, IOptionalEntityBlock, IConnectedBlock {
+                                                                                    ^
+  symbol: class IOptionalEntityBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:6: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:13: error: cannot find symbol
+    private static final Set<ResourceLocation> VALID_CHESTS = new HashSet<>();
+                             ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:15: error: cannot find symbol
+    private static final ResourceLocation CHEST_LOOT = VistaMod.res("inject/treasure_tapes");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:16: error: cannot find symbol
+    private static final ResourceLocation CREEPER_LOOT = VistaMod.res("inject/creeper_tapes");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:17: error: cannot find symbol
+    private static final ResourceLocation ENDERMAN_LOOT = VistaMod.res("inject/enderman_disc");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:18: error: cannot find symbol
+    private static final ResourceLocation ELDER_GUARDIAN_LOOT = VistaMod.res("inject/elder_guardian_crystalline");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:19: error: cannot find symbol
+    private static final ResourceLocation CREEPER_TABLE = ResourceLocation.withDefaultNamespace("entities/creeper");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:20: error: cannot find symbol
+    private static final ResourceLocation ENDERMAN_TABLE = ResourceLocation.withDefaultNamespace("entities/enderman");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\ModLootOverrides.java:21: error: cannot find symbol
+    private static final ResourceLocation ELDER_GUARDIAN_TABLE = ResourceLocation.withDefaultNamespace("entities/elder_guardian");
+                         ^
+  symbol:   class ResourceLocation
+  location: class ModLootOverrides
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:9: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:17: error: cannot find symbol
+import net.minecraft.world.item.ItemLike;
+                               ^
+  symbol:   class ItemLike
+  location: package net.minecraft.world.item
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:133: error: cannot find symbol
+        public ResourceLocation id() {
+               ^
+  symbol:   class ResourceLocation
+  location: class LootInjectEvent
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:45: error: cannot find symbol
+    public static <T> RegSupplier<T> register(ResourceLocation id, Supplier<? extends T> factory,
+                                              ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:60: error: cannot find symbol
+    public static <T extends Block> RegSupplier<T> registerBlock(ResourceLocation id, Supplier<T> factory) {
+                                                                 ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:64: error: cannot find symbol
+    public static <T extends Block> RegSupplier<T> registerBlockWithItem(ResourceLocation id, Supplier<T> factory) {
+                                                                         ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:68: error: cannot find symbol
+    public static <T extends Block> RegSupplier<T> registerBlockWithItem(ResourceLocation id, Supplier<T> factory,
+                                                                         ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:77: error: cannot find symbol
+    public static <T extends Item> RegSupplier<T> registerItem(ResourceLocation id, Supplier<T> factory) {
+                                                               ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:84: error: cannot find symbol
+            ResourceLocation id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
+            ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:84: error: BlockEntitySupplier has private access in BlockEntityType
+            ResourceLocation id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
+                                                ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:97: error: cannot find symbol
+            ResourceLocation id, BiFunction<Integer, net.minecraft.world.entity.player.Inventory, T> factory) {
+            ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:103: error: cannot find symbol
+    public static RegSupplier<SoundEvent> registerSound(ResourceLocation id) {
+                                                        ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:110: error: cannot find symbol
+    RegSupplier<LootItemFunctionType<T>> registerLootFunction(ResourceLocation id,
+                                                              ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:116: error: cannot find symbol
+    RegSupplier<LootItemConditionType> registerLootCondition(ResourceLocation id,
+                                                             ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:228: error: cannot find symbol
+    public static <T> Registry<T> createDynamicRegistry(ResourceLocation id, boolean synced) {
+                                                        ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:233: error: cannot find symbol
+    public static <T> ResourceKey<Registry<T>> registerDatapackRegistry(ResourceLocation id) {
+                                                                        ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:242: error: cannot find symbol
+    public static <T> Function<ResourceLocation, ResourceKey<Registry<T>>> registryKeyFactory() {
+                               ^
+  symbol:   class ResourceLocation
+  location: class Registrar
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:145: error: cannot find symbol
+        void add(ResourceKey<CreativeModeTab> tab, ItemLike... items);
+                                                   ^
+  symbol:   class ItemLike
+  location: interface ItemToTabEvent
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\Registrar.java:149: error: cannot find symbol
+        void addAfter(ResourceKey<CreativeModeTab> tab, Predicate<ItemStack> after, ItemLike... items);
+                                                                                    ^
+  symbol:   class ItemLike
+  location: interface ItemToTabEvent
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\picture_tape\PictureTapeItem.java:14: error: cannot find symbol
+import net.minecraft.world.InteractionResultHolder;
+                          ^
+  symbol:   class InteractionResultHolder
+  location: package net.minecraft.world
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\picture_tape\PictureTapeItem.java:56: error: cannot find symbol
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+                    ^
+  symbol:   class InteractionResultHolder
+  location: class PictureTapeItem
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlock.java:5: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.IOptionalEntityBlock;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlock.java:20: error: cannot find symbol
+import net.minecraft.world.item.Equipable;
+                               ^
+  symbol:   class Equipable
+  location: package net.minecraft.world.item
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlock.java:37: error: cannot find symbol
+public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, Equipable, IOptionalEntityBlock, WorldlyContainerHolder, IConnectedBlock {
+                                                                                ^
+  symbol: class Equipable
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlock.java:37: error: cannot find symbol
+public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, Equipable, IOptionalEntityBlock, WorldlyContainerHolder, IConnectedBlock {
+                                                                                           ^
+  symbol: class IOptionalEntityBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlock.java:141: error: cannot find symbol
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+              ^
+  symbol:   class ItemInteractionResult
+  location: class TVBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlock.java:4: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.IAnalogRotatable;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlock.java:5: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.IRotatable;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlock.java:54: error: cannot find symbol
+public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IRotatable, IAnalogRotatable, SimpleWaterloggedBlock {
+                                                                              ^
+  symbol: class IRotatable
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlock.java:54: error: cannot find symbol
+public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IRotatable, IAnalogRotatable, SimpleWaterloggedBlock {
+                                                                                          ^
+  symbol: class IAnalogRotatable
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\view_finder\ViewFinderBlock.java:180: error: cannot find symbol
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+              ^
+  symbol:   class ItemInteractionResult
+  location: class ViewFinderBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:4: error: package net.mehvahdjukaar.moonlight.api.block does not exist
+import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
+                                            ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:15: error: cannot find symbol
+import net.minecraft.world.ItemInteractionResult;
+                          ^
+  symbol:   class ItemInteractionResult
+  location: package net.minecraft.world
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:30: error: cannot find symbol
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+                                                       ^
+  symbol:   class DirectionProperty
+  location: package net.minecraft.world.level.block.state.properties
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:37: error: cannot find symbol
+public class WaveGateBlock extends WaterBlock implements EntityBlock {
+                                   ^
+  symbol: class WaterBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:41: error: cannot find symbol
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+                        ^
+  symbol:   class DirectionProperty
+  location: class WaveGateBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:45: error: cannot find symbol
+    public WaveGateBlock(Properties properties) {
+                         ^
+  symbol:   class Properties
+  location: class WaveGateBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\wave_gate\WaveGateBlock.java:119: error: cannot find symbol
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+              ^
+  symbol:   class ItemInteractionResult
+  location: class WaveGateBlock
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\integration\supplementaries\SuppCompat.java:3: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\integration\supplementaries\SuppCompat.java:19: error: cannot find symbol
+    public static ResourceLocation getShaderForItem(Item item) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class SuppCompat
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\fabric\SpriteSourcesAccessor.java:4: error: cannot find symbol
+import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
+                                                  ^
+  symbol:   class SpriteSourceType
+  location: package net.minecraft.client.renderer.texture.atlas
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\fabric\SpriteSourcesAccessor.java:6: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\fabric\SpriteSourcesAccessor.java:14: error: cannot find symbol
+    static BiMap<ResourceLocation, SpriteSourceType> getTYPES() {
+                 ^
+  symbol:   class ResourceLocation
+  location: interface SpriteSourcesAccessor
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\fabric\SpriteSourcesAccessor.java:14: error: cannot find symbol
+    static BiMap<ResourceLocation, SpriteSourceType> getTYPES() {
+                                   ^
+  symbol:   class SpriteSourceType
+  location: interface SpriteSourcesAccessor
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\GameRendererMixin.java:13: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\GameRendererMixin.java:33: error: cannot find symbol
+    public void vista$blockNewEffects(ResourceLocation resourceLocation, CallbackInfo ci) {
+                                      ^
+  symbol:   class ResourceLocation
+  location: class GameRendererMixin
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\ItemRendererMixin.java:10: error: cannot find symbol
+import net.minecraft.client.resources.model.BakedModel;
+                                           ^
+  symbol:   class BakedModel
+  location: package net.minecraft.client.resources.model
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\ItemRendererMixin.java:26: error: cannot find symbol
+                                                 int combinedLight, int combinedOverlay, BakedModel model, @Local(argsOnly = true) LivingEntity le){
+                                                                                         ^
+  symbol:   class BakedModel
+  location: class ItemRendererMixin
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\LocalPlayerMixin.java:9: error: cannot find symbol
+import net.minecraft.client.player.Input;
+                                  ^
+  symbol:   class Input
+  location: package net.minecraft.client.player
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\LocalPlayerMixin.java:22: error: cannot find symbol
+    public void suppl$preventMovementWhileOperatingCannon(Input instance, boolean isSneaking, float sneakingSpeedMultiplier, Operation<Void> original) {
+                                                          ^
+  symbol:   class Input
+  location: class LocalPlayerMixin
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\ParrotMixin.java:7: error: cannot find symbol
+import net.minecraft.world.entity.animal.Parrot;
+                                        ^
+  symbol:   class Parrot
+  location: package net.minecraft.world.entity.animal
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\network\Message.java:7: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\network\Message.java:35: error: cannot find symbol
+            ResourceLocation id, Function<FriendlyByteBuf, T> decoder) {
+            ^
+  symbol:   class ResourceLocation
+  location: interface Message
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\network\ModNetwork.java:11: error: cannot find symbol
+    private static void registerMessages(VistaNetwork.RegisterMessagesEvent event) {
+                                                     ^
+  symbol:   class RegisterMessagesEvent
+  location: class VistaNetwork
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\platform\VistaFabricClient.java:7: error: cannot find symbol
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+                                                  ^
+  symbol:   class WorldRenderEvents
+  location: package net.fabricmc.fabric.api.client.rendering.v1
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\util\Utils.java:4: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\util\Utils.java:16: error: cannot find symbol
+    public static ResourceLocation getID(ItemLike item) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class Utils
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\util\Utils.java:20: error: cannot find symbol
+    public static ResourceLocation getID(ItemStack stack) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class Utils
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\util\Utils.java:25: error: cannot find symbol
+    public static ResourceLocation parseId(String value) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class Utils
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\util\Utils.java:31: error: cannot find symbol
+    public static Item itemOrNull(ResourceLocation id) {
+                                  ^
+  symbol:   class ResourceLocation
+  location: class Utils
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:48: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:78: error: cannot find symbol
+    public static ResourceLocation res(String name) {
+                  ^
+  symbol:   class ResourceLocation
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:85: error: cannot find symbol
+    public static final IAttachmentType<ServerExtraChunkViewData, ServerPlayer> EXTRA_VIEW_AREAS =
+                        ^
+  symbol:   class IAttachmentType
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:102: error: cannot find symbol
+    public static final WorldSavedDataType<BroadcastManager> VIEWFINDER_CONNECTION =
+                        ^
+  symbol:   class WorldSavedDataType
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:106: error: cannot find symbol
+    public static final ResourceLocation CINEMA_ADVANCEMENT = res("absolute_cinema");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:144: error: cannot find symbol
+    public static final RegSupplier<WaveGateBlock> WAVE_GATE =
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:148: error: cannot find symbol
+    public static final RegSupplier<BlockEntityType<WaveGateBlockEntity>> WAVE_GATE_TILE =
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:193: error: cannot find symbol
+    public static final IAttachmentType<Boolean, EnderMan> ENDERMAN_CAP = Registrar.registerDataAttachment(
+                        ^
+  symbol:   class IAttachmentType
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:203: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> CASSETTE_INSERT_SOUND = Registrar.registerSound(res("block.television.insert"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:204: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> CASSETTE_EJECT_SOUND = Registrar.registerSound(res("block.television.eject"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:205: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> CASSETTE_LINK_SOUND = Registrar.registerSound(res("item.hollow_cassette.link"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:206: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> TV_STATIC_SOUND = Registrar.registerSound(res("block.television.static"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:207: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> TV_TURN_ON_SOUND = Registrar.registerSound(res("block.television.turn_on"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:208: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> TV_TURN_OFF_SOUND = Registrar.registerSound(res("block.television.turn_off"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:209: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> SOJOURN_DISC_SOUND = Registrar.registerSound(res("music_disc.sojourn"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:210: error: cannot find symbol
+    public static final RegSupplier<SoundEvent> TV_SPEAKER_SOUND = Registrar.registerSound(res("block.television.speaker"));
+                        ^
+  symbol:   class RegSupplier
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:211: error: cannot find symbol
+    public static final HolderRef<JukeboxSong> SOJOURN_DISC_SONG = HolderRef.of(
+                        ^
+  symbol:   class HolderRef
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:4: error: package net.mehvahdjukaar.moonlight.api.misc does not exist
+import net.mehvahdjukaar.moonlight.api.misc.*;
+                                      ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:6: error: package net.mehvahdjukaar.moonlight.api.client does not exist
+import net.mehvahdjukaar.moonlight.api.client.CoreShaderContainer;
+                                             ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:7: error: package net.mehvahdjukaar.moonlight.api.client.gui does not exist
+import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
+                                                 ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:9: error: package net.mehvahdjukaar.moonlight.api.platform does not exist
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+                                               ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:35: error: cannot find symbol
+import net.minecraft.Util;
+                    ^
+  symbol:   class Util
+  location: package net.minecraft
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:40: error: cannot find symbol
+import net.minecraft.client.player.Input;
+                                  ^
+  symbol:   class Input
+  location: package net.minecraft.client.player
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:43: error: cannot find symbol
+import net.minecraft.client.renderer.item.ItemProperties;
+                                         ^
+  symbol:   class ItemProperties
+  location: package net.minecraft.client.renderer.item
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:46: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:61: error: cannot find symbol
+    private static final ResourceLocation SHULKER_SHEET = ResourceLocation.withDefaultNamespace("textures/atlas/shulker_boxes.png");
+                         ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:63: error: cannot find symbol
+    public static final CoreShaderContainer POSTERIZE_SHADER = new CoreShaderContainer(GameRenderer::getPositionTexColorShader);
+                        ^
+  symbol:   class CoreShaderContainer
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:64: error: cannot find symbol
+    public static final CoreShaderContainer CAMERA_VIEW_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
+                        ^
+  symbol:   class CoreShaderContainer
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:65: error: cannot find symbol
+    public static final CoreShaderContainer MIRROR_MATERIAL_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
+                        ^
+  symbol:   class CoreShaderContainer
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:66: error: cannot find symbol
+    public static final CoreShaderContainer STATIC_SHADER = new CoreShaderContainer(GameRenderer::getPositionColorShader);
+                        ^
+  symbol:   class CoreShaderContainer
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:68: error: cannot find symbol
+    public static final CoreShaderContainer WAVE_GATE_SHADER = new CoreShaderContainer(GameRenderer::getPositionColorTexLightmapShader);
+                        ^
+  symbol:   class CoreShaderContainer
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:73: error: cannot find symbol
+    public static final ResourceLocation MIRROR_UNDERLAY = VistaMod.res("textures/block/mirror/underlay.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:74: error: cannot find symbol
+    public static final ResourceLocation MIRROR_OVERLAY = VistaMod.res("textures/block/mirror/overlay.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:75: error: cannot find symbol
+    public static final ResourceLocation LL_OVERLAY = VistaMod.res("textures/cassette_tape/liveleak.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:76: error: cannot find symbol
+    public static final ResourceLocation PAUSE_OVERLAY = VistaMod.res("textures/cassette_tape/pause.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:77: error: cannot find symbol
+    public static final ResourceLocation PAUSE_PLAY_OVERLAY = VistaMod.res("textures/cassette_tape/pause_play.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:78: error: cannot find symbol
+    public static final ResourceLocation DISCONNECT_OVERLAY = VistaMod.res("textures/cassette_tape/disconnect.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:79: error: cannot find symbol
+    public static final ResourceLocation LOADING_OVERLAY = VistaMod.res("textures/cassette_tape/loading_dots.png");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:80: error: cannot find symbol
+    public static final ResourceLocation BLACK_LOADING_SCREEN = VistaMod.res("loading_dots_black");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:81: error: cannot find symbol
+    public static final ResourceLocation RETRYING_SCREEN = VistaMod.res("loading_dots_orange");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:83: error: cannot find symbol
+    public static final ResourceLocation BARS_SCREEN = VistaMod.res("color_bars");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:84: error: cannot find symbol
+    public static final ResourceLocation FORBIDDEN_SCREEN = VistaMod.res("forbidden");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:85: error: cannot find symbol
+    public static final ResourceLocation NOT_FOUND_SCREEN = VistaMod.res("not_found");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:86: error: cannot find symbol
+    public static final ResourceLocation BAD_LINK_SCREEN = VistaMod.res("bad_link");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:87: error: cannot find symbol
+    public static final ResourceLocation NO_ENERGY_SCREEN = VistaMod.res("no_power");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:88: error: cannot find symbol
+    public static final ResourceLocation AUDIO_ONLY_SCREEN = VistaMod.res("audio_only");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:89: error: cannot find symbol
+    public static final ResourceLocation SMILE_SCREEN = VistaMod.res("smile");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:90: error: cannot find symbol
+    public static final ResourceLocation NEUTRAL_SCREEN = VistaMod.res("neutral");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:91: error: cannot find symbol
+    public static final ResourceLocation SAD_SCREEN = VistaMod.res("sad");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:92: error: cannot find symbol
+    public static final ResourceLocation DOWNLOADING_SCREEN = VistaMod.res("download_bar");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:94: error: cannot find symbol
+    public static final ResourceLocation REFRESH_ICON = VistaMod.res("icon/refresh");
+                        ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:99: error: cannot find symbol
+    public static final Function<Item, ResourceLocation> VIEW_FINDER_LENS_TEXTURES = Util.memoize(item -> {
+                                       ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:104: error: cannot find symbol
+    public static final Function<Item, @Nullable ResourceLocation> VIEW_FINDER_LENS_EMISSIVE_TEXTURES = Util.memoize(item -> {
+                                                 ^
+  symbol:   class ResourceLocation
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:226: error: package ClientHelper does not exist
+    private static void registerItemRenderers(ClientHelper.ItemRendererEvent event) {
+                                                          ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:230: error: package ClientHelper does not exist
+    private static void registerMenuScreens(ClientHelper.MenuScreenEvent event) {
+                                                        ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:235: error: package ClientHelper does not exist
+    private static void registerItemColors(ClientHelper.ItemColorEvent event) {
+                                                       ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:246: error: package ClientHelper does not exist
+    private static void registerBlockEntityRenderers(ClientHelper.BlockEntityRendererEvent event) {
+                                                                 ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:253: error: package ClientHelper does not exist
+    private static void registerShaders(ClientHelper.ShaderEvent event) {
+                                                    ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:260: error: package ClientHelper does not exist
+    private static void registerModelLayers(ClientHelper.ModelLayerEvent event) {
+                                                        ^
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaModClient.java:315: error: cannot find symbol
+    public static void modifyInputUpdate(Input instance, LocalPlayer player) {
+                                         ^
+  symbol:   class Input
+  location: class VistaModClient
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\MirrorBlockEntityRenderer.java:47: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class MirrorBlockEntityRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\TvBlockEntityRenderer.java:49: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class TvBlockEntityRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:234: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class TVBlockEntity
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVBlockEntity.java:239: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class TVBlockEntity
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\picture_tape\PictureTapeItem.java:200: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class PictureTapeItem
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\picture_tape\PictureTapeItem.java:205: error: cannot find symbol
+    @VirtualOverride("fabric")
+     ^
+  symbol:   class VirtualOverride
+  location: class PictureTapeItem
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\common\tv\TVItem.java:30: error: cannot find symbol
+    @VirtualOverride("neoforge")
+     ^
+  symbol:   class VirtualOverride
+  location: class TVItem
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\mixins\ParrotMixin.java:15: error: cannot find symbol
+@Mixin(Parrot.class)
+       ^
+  symbol: class Parrot
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\VistaMod.java:329: error: cannot find symbol
+    @EventCalled
+     ^
+  symbol:   class EventCalled
+  location: class VistaMod
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\chunk_tracking\PinnedSections.java:39: error: cannot find symbol
+                int blockY = level.getMinBuildHeight() + (yIndex * 16);
+                                  ^
+  symbol:   method getMinBuildHeight()
+  location: variable level of type Level
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\chunk_tracking\PinnedSections.java:40: error: constructor RenderSection in class SectionRenderDispatcher.RenderSection cannot be applied to given types;
+                var section = renderDispatcher.new RenderSection(index, chunkPos.getMinBlockX(), blockY, chunkPos.getMinBlockZ());
+                                               ^
+  required: int,long
+  found:    int,int,int,int
+  reason: actual and formal argument lists differ in length
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\chunk_tracking\PinnedSections.java:52: error: cannot find symbol
+            if (sections[i] != null) sections[i].releaseBuffers();
+                                                ^
+  symbol:   method releaseBuffers()
+  location: class SectionRenderDispatcher.RenderSection
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\platform\VistaClientPlatStuffImpl.java:25: error: cannot find symbol
+            public CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary loader, ResourceLocation id, boolean repeatInstantly) {
+                                                                                            ^
+  symbol: class ResourceLocation
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\audio\TvSpeakerSoundInstance.java:56: error: cannot find symbol
+        return Util.getMillis() - lastLoudMillis < LOUD_HOLD_MILLIS;
+               ^
+  symbol:   variable Util
+  location: class TvSpeakerSoundInstance
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\web\audio\TvSpeakerSoundInstance.java:69: error: cannot find symbol
+            lastLoudMillis = Util.getMillis();
+                             ^
+  symbol:   variable Util
+  location: class TvSpeakerSoundInstance
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:17: error: cannot find symbol
+                lr.transparencyChain, lr.translucentTarget, lr.itemEntityTarget,
+                  ^
+  symbol:   variable transparencyChain
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:17: error: cannot find symbol
+                lr.transparencyChain, lr.translucentTarget, lr.itemEntityTarget,
+                                        ^
+  symbol:   variable translucentTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:17: error: cannot find symbol
+                lr.transparencyChain, lr.translucentTarget, lr.itemEntityTarget,
+                                                              ^
+  symbol:   variable itemEntityTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:18: error: cannot find symbol
+                lr.weatherTarget, lr.cloudsTarget, lr.entityTarget);
+                  ^
+  symbol:   variable weatherTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:18: error: cannot find symbol
+                lr.weatherTarget, lr.cloudsTarget, lr.entityTarget);
+                                    ^
+  symbol:   variable cloudsTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:18: error: cannot find symbol
+                lr.weatherTarget, lr.cloudsTarget, lr.entityTarget);
+                                                     ^
+  symbol:   variable entityTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:19: error: cannot find symbol
+        lr.transparencyChain = null;
+          ^
+  symbol:   variable transparencyChain
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:20: error: cannot find symbol
+        lr.translucentTarget = null;
+          ^
+  symbol:   variable translucentTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:21: error: cannot find symbol
+        lr.itemEntityTarget = null;
+          ^
+  symbol:   variable itemEntityTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:22: error: cannot find symbol
+        lr.weatherTarget = null;
+          ^
+  symbol:   variable weatherTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:23: error: cannot find symbol
+        lr.cloudsTarget = null;
+          ^
+  symbol:   variable cloudsTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:24: error: cannot find symbol
+        lr.entityTarget = null;
+          ^
+  symbol:   variable entityTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:29: error: cannot find symbol
+        lr.transparencyChain = transparencyChain;
+          ^
+  symbol:   variable transparencyChain
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:30: error: cannot find symbol
+        lr.translucentTarget = translucentTarget;
+          ^
+  symbol:   variable translucentTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:31: error: cannot find symbol
+        lr.itemEntityTarget = itemEntityTarget;
+          ^
+  symbol:   variable itemEntityTarget
+  location: variable lr of type LevelRenderer
+D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\renderer\FabulousDeferredState.java:32: error: cannot find symbol
+        lr.weatherTarget = weatherTarget;
+          ^
+  symbol:   variable weatherTarget
+  location: variable lr of type LevelRenderer
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+400 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///D:/8%20-%20GitHub%20PiBOH/repository/CLONATI%20IN%20GITHUB%20DESKTOP/cameramod/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  D:\8 - GitHub PiBOH\repository\CLONATI IN GITHUB DESKTOP\cameramod\src\main\java\net\mehvahdjukaar\vista\client\CrtOverlay.java:5: error: cannot find symbol
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    symbol:   class ResourceLocation
+    location: package net.minecraft.resources
+  400 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 28s
+1 actionable task: 1 executed

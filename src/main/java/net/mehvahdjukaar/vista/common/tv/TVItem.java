@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.vista.common.tv;
 
-import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
 import net.mehvahdjukaar.vista.integration.refurbished_furniture.RefurbishedFurnitureCompatClient;

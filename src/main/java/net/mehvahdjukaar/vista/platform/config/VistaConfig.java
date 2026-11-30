@@ -141,7 +141,7 @@ public final class VistaConfig {
 
     // --------------------------------------------------------------- settings
 
-    public abstract static class Setting<T> {
+    public abstract static class Setting<T> implements java.util.function.Supplier<T> {
         private final String path;
         private final T defaultValue;
         private T value;
@@ -156,6 +156,7 @@ public final class VistaConfig {
             return path;
         }
 
+        @Override
         public T get() {
             return value;
         }

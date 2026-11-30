@@ -41,9 +41,19 @@ One entry per release or per porting milestone, newest first.
   (a `RegistryDataLoader` / `BuiltInRegistries` mixin). Until then the tape registry does not exist.
 - Block entity attachments (`ServerExtraChunkViewData` per player, the enderman "angered from TV"
   flag) and the `BroadcastManager` world saved data still need their Fabric API equivalents wired.
+- Every optional integration is **disabled, not ported**: `integration/` now holds only a
+  `CompatHandler` whose flags are all false plus no-op stubs (`IrisCompat`, `SableCompat*`,
+  `SuppCompat`, `RefurbishedFurnitureCompat*`, `SupernaturalCompat`, `VampirismCompat`,
+  `CanvasTapeTextures`). Their mixins under `mixins/compat/` were deleted and the mixin config pruned.
+  This is what "Fabric API at most" costs: no Exposure photos, no CC peripherals, no WaterMedia
+  playback, no Iris/Sable/Create handling.
 - `PostShadersHelper`, `DynamicTextureRenderer`, `ItemDisplayTile`, `IOptionalEntityBlock`,
-  `ConfigScreenExtensions`, `TextureImage`/`TextureCollager` and `DummyCamera` have no replacement yet;
-  they are render-framework sized pieces, not shims.
-- The tree does not compile yet: `./gradlew compileJava` reports the outstanding API drift against
-  1.21.11 (item model definitions, GPU render pipeline, `NativeImage` changes) on top of the missing
-  framework pieces above.
+  `IOneUserInteractable`, `ConfigScreenExtensions`, `TextureImage`/`TextureCollager`, `DummyCamera`,
+  `TMethod`/`TField`/`RollingBuffer`/`OrientationRig`/`WeakHashSet` and `ClientHelper` have no
+  replacement yet; they are render-framework sized pieces, not shims.
+- The two config files are rewritten on `VistaConfig` (dotted JSON keys, `Supplier`-shaped settings,
+  ranges enforced on read and write). The in-game settings screen is gone with `ConfigScreenExtensions`.
+- The tree does not compile yet. `./gradlew compileJava` still stops at the 400-error cap, and the
+  remaining errors are the framework pieces above plus 1.21.11 API drift (item model definitions, GPU
+  render pipeline, `NativeImage` changes). The access widener is empty on purpose: entries are
+  re-added one at a time, each verified against 1.21.11.

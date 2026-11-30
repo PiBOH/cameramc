@@ -12,7 +12,6 @@ import net.mehvahdjukaar.vista.client.web.MediaCacheManager;
 import net.mehvahdjukaar.vista.client.web.UrlUtils;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
-import net.mehvahdjukaar.vista.integration.watermedia.WatermediaSession;
 import net.minecraft.core.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
@@ -114,24 +113,12 @@ public class WebTexturesManager {
         TEXTURE_CACHE.cleanUp();
     }
 
+    /**
+     * WaterMedia playback was removed with the dependency, so FFmpeg is the only
+     * engine left and the configured engine mode no longer changes the answer.
+     */
     public static IMediaSession createMediaSession(URI url, int width, int height) {
-        ClientConfigs.EngineMode engine = ClientConfigs.VIDEO_ENGINE.get();
-        if (CompatHandler.WATERMEDIA && engine != ClientConfigs.EngineMode.USE_FFMPEG) {
-            if (engine == ClientConfigs.EngineMode.USE_VLC || !UrlUtils.hasFileExtension(url)) {
-                return createWatermediaSession(url, width, height);
-            } else {
-                return new AlternativeSession(
-                        () -> createFFmpegSession(url, width, height),
-                        () -> createWatermediaSession(url, width, height)
-                );
-            }
-        } else {
-            return createFFmpegSession(url, width, height);
-        }
-    }
-
-    private static WatermediaSession createWatermediaSession(URI uri, int width, int height) {
-        return new WatermediaSession(uri, width, height);
+        return createFFmpegSession(url, width, height);
     }
 
     private static FFmpegMediaSession createFFmpegSession(URI uri, int width, int height) {

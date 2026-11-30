@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.vista.common.picture_tape;
 
-import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.cassette.ITvCassette;

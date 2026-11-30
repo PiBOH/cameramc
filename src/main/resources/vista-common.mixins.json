@@ -1,7 +1,7 @@
 {
   "minVersion": "0.8",
   "required": true,
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "package": "net.mehvahdjukaar.vista.mixins",
   "mixins": [
     "AnvilMenuMixin",
@@ -9,11 +9,7 @@
     "ChunkMapTrackedEntityMixin",
     "ChunkTrackingViewMixin",
     "EndermanMixin",
-    "ParrotMixin",
-    "compat.CompatRefurbishedFurnitureSelfTvBlockEntityMixin",
-    "compat.CompatSableTrackingMixin",
-    "compat.CompatVanillaBackportCreakingMixin",
-    "compat.EndermanSkullBlockTileMixin"
+    "ParrotMixin"
   ],
   "client": [
     "CameraMixin",
@@ -34,18 +30,7 @@
     "PlayerMixin",
     "RenderSectionMixin",
     "SectionOcclusionGraphMixin",
-    "ViewAreaMixin",
-    "compat.CompatGeckoLibMixin",
-    "compat.CompatIrisBobbingMixin",
-    "compat.CompatIrisDhCompat",
-    "compat.CompatIrisFrameCounterMixin",
-    "compat.CompatIrisMixin",
-    "compat.CompatIrisRenderingMixin",
-    "compat.CompatIrisSodiumRenderListMixin",
-    "compat.CompatIrisTimerMixin",
-    "compat.CompatSimpleCloudsMixin",
-    "compat.HackShushDistantHorizonsFogMixin",
-    "compat.HackShushDistantHorizonsMixin"
+    "ViewAreaMixin"
   ],
   "plugin": "net.mehvahdjukaar.vista.mixins.VistaMixinPlugin",
   "injectors": {

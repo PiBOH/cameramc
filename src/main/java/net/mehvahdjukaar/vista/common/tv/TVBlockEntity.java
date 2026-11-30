@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.vista.common.tv;
 
-import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.util.Utils;

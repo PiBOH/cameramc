@@ -1,15 +1,14 @@
 package net.mehvahdjukaar.vista.integration.supernatural;
 
-import net.mehvahdjukaar.candlelight.api.PlatformImpl;
 import net.minecraft.world.entity.LivingEntity;
-import org.jetbrains.annotations.Contract;
 
+/** Supernatural vampires are never visible without the mod installed. */
+public final class SupernaturalCompat {
 
-public class SupernaturalCompat {
+    private SupernaturalCompat() {
+    }
 
-    @Contract
-    @PlatformImpl
     public static boolean isVampire(LivingEntity entity) {
-        throw new AssertionError();
+        return false;
     }
 }

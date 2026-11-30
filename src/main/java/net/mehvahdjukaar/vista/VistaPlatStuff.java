@@ -1,23 +1,25 @@
 package net.mehvahdjukaar.vista;
 
-import net.mehvahdjukaar.candlelight.api.PlatformImpl;
 import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
+import net.mehvahdjukaar.vista.platform.VistaPlatStuffImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Contract;
 
-//no client types in here, servers link this class. client stuff goes in VistaClientPlatStuff
+/**
+ * Platform hooks, common side: no client types may be referenced here because a
+ * dedicated server links this class.
+ *
+ * <p>The build used to split these between loaders; with a single Fabric module
+ * the body is the implementation, and this class stays as the stable name the
+ * rest of the code calls into.
+ */
 public class VistaPlatStuff {
 
-    @Contract
-    @PlatformImpl
     public static void tickEnergy(TVBlockEntity tv) {
-        throw new AssertionError();
+        VistaPlatStuffImpl.tickEnergy(tv);
     }
 
-    @Contract
-    @PlatformImpl
     public static void invalidateBlockCapabilities(Level level, BlockPos pos) {
-        throw new AssertionError();
+        VistaPlatStuffImpl.invalidateBlockCapabilities(level, pos);
     }
 }

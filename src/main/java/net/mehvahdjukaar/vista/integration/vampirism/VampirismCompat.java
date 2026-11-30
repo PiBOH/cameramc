@@ -1,14 +1,14 @@
 package net.mehvahdjukaar.vista.integration.vampirism;
 
-import net.mehvahdjukaar.candlelight.api.PlatformImpl;
 import net.minecraft.world.entity.player.Player;
-import org.jetbrains.annotations.Contract;
 
-public class VampirismCompat {
+/** Vampirism vampires are never visible without the mod installed. */
+public final class VampirismCompat {
 
-    @Contract
-    @PlatformImpl
+    private VampirismCompat() {
+    }
+
     public static boolean isVampire(Player player) {
-        throw new AssertionError();
+        return false;
     }
 }
