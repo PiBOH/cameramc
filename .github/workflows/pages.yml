@@ -1,0 +1,50 @@
+name: pages
+
+# The site is authored in .website/ on main and published to the gh-pages
+# branch, which is what GitHub Pages serves. This workflow is the only writer
+# of gh-pages, so the branch never drifts from the sources.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.website/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish .website to gh-pages
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          cp -r .website "$site"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout --orphan gh-pages
+          git rm -rf . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+
+          cp -r "$site"/. .
+          touch .nojekyll
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "the site did not change"
+            exit 0
+          fi
+          git commit -m "Publish the website from .website"
+          git push --force origin gh-pages

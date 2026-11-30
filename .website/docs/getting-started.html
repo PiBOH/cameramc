@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install Vista: requirements, first launch, jars and config files.">
+<title>Getting started — Vista</title>
+<link rel="stylesheet" href="../styles.css"><link rel="icon" type="image/png" href="../icon.png"><script defer src="../script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="../index.html"><span class="brand-mark"><img src="../icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="../index.html">Main Page</a></li><li><a href="../features.html">Features</a></li><li><a href="../downloads.html">Downloads</a></li><li><a href="../docs.html" aria-current="page">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Guides</h2>
+<ul><li><a href="getting-started.html">Getting started</a></li><li><a href="television.html">Television</a></li><li><a href="cassettes.html">Cassettes</a></li><li><a href="viewfinder.html">Viewfinder</a></li><li><a href="mirrors.html">Mirrors</a></li><li><a href="wave-gate.html">Wave gate</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="../index.html">Main Page</a> / <a href="../docs.html">Documentation</a> / Getting started</p>
+<h1>Getting started</h1>
+
+<h2>Requirements</h2>
+<table><tr><th>Component</th><th>Requirement</th></tr>
+<tr><td>Minecraft</td><td>Java Edition, the exact version of the jar</td></tr>
+<tr><td>Loader</td><td>Fabric Loader 0.20.1 or newer</td></tr>
+<tr><td>Dependency</td><td>Fabric API for the same Minecraft version</td></tr>
+<tr><td>Java</td><td>21 on 1.21.x, 25 on 26.x</td></tr>
+<tr><td>Other mods</td><td>None required</td></tr></table>
+
+<h2>Install</h2>
+<ol>
+<li>Install Fabric Loader for your Minecraft version.</li>
+<li>Download the Fabric API jar for the same version and put it in <code>mods/</code>.</li>
+<li>Download the Vista jar whose name ends in <code>+&lt;your minecraft version&gt;</code> and put it in <code>mods/</code>. The <a href="../downloads.html">downloads page</a> lists them live from the releases branch.</li>
+<li>Start the game once. Vista creates <code>config/vista-common.json</code> and <code>config/vista-client.json</code>.</li>
+</ol>
+
+<div class="notice warning"><strong>Do not mix versions.</strong> The jar is compiled against one Minecraft version. A 1.21.11 jar on 1.21.4 fails to load, and a jar from another port is not supported here.</div>
+
+<h2>First launch</h2>
+<p>On first join a short welcome screen explains the one optional extra: FFmpeg, the external binary used for video tapes. You can accept the default download, paste a custom URL, or decline. Declining disables only video playback.</p>
+
+<h2>Config files</h2>
+<p>Settings are plain JSON, one file per side:</p>
+<table><tr><th>File</th><th>Scope</th></tr>
+<tr><td><code>config/vista-common.json</code></td><td>Gameplay: screen size limits, whether mirrors, picture tapes and electricity are enabled.</td></tr>
+<tr><td><code>config/vista-client.json</code></td><td>Rendering: pixel density, vignette, noise, mirror smoothing and similar.</td></tr></table>
+<p>Edit, save, restart. The in-game settings screen no longer exists. Every key is listed in <a href="configuration.html">configuration</a>.</p>
+
+<h2>Where the jars come from</h2>
+<p>One branch per Minecraft version builds its own jar, and the release workflow copies all of them into <code>releases/&lt;mod version&gt;/</code> on the <code>releases</code> branch. No jar is uploaded to Modrinth, CurseForge or the GitHub releases page.</p>
+
+<h2>Next</h2>
+<ul><li><a href="television.html">Build your first television</a></li><li><a href="cassettes.html">Understand the cassettes</a></li><li><a href="troubleshooting.html">Fix a screen that stays black</a></li></ul>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="../index.html">Main Page</a><a href="../features.html">Features</a><a href="../downloads.html">Downloads</a><a href="../docs.html">Docs</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a></footer>
+</body></html>

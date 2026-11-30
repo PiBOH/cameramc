@@ -1,0 +1,133 @@
+// Vista website: mobile menu, theme switch, and the live list of released jars.
+
+(function () {
+  'use strict';
+
+  var THEME_KEY = 'vista-theme';
+
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    var button = document.querySelector('.theme-toggle');
+    if (button) button.textContent = dark ? 'Light' : 'Dark';
+  }
+
+  function initTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+    if (stored === 'dark') applyTheme(true);
+    else if (stored === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true);
+    var button = document.querySelector('.theme-toggle');
+    if (button) {
+      button.addEventListener('click', function () {
+        var dark = !document.body.classList.contains('dark');
+        applyTheme(dark);
+        try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
+      });
+    }
+  }
+
+  function initMenu() {
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.querySelector('.site-nav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  // ---- downloads ---------------------------------------------------------
+  // The releases branch holds releases/<mod version>/<jar>, one jar per
+  // Minecraft version. Read the tree from the GitHub API so the page never
+  // lists a stale hand-written table.
+
+  var REPO = 'PiBOH/cameramc';
+  var BRANCH = 'releases';
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function renderTree(tree) {
+    var host = document.getElementById('release-list');
+    if (!host) return;
+    var jars = (tree.tree || []).filter(function (entry) {
+      return entry.type === 'blob' && /^releases\/[^/]+\/.+\.jar$/.test(entry.path) && !/-sources\.jar$/.test(entry.path);
+    });
+    if (!jars.length) {
+      host.replaceChildren(el('p', 'notice warning', 'No jar has been published on the releases branch yet.'));
+      return;
+    }
+    var byVersion = new Map();
+    jars.forEach(function (jar) {
+      var parts = jar.path.split('/');
+      var version = parts[1];
+      if (!byVersion.has(version)) byVersion.set(version, []);
+      byVersion.get(version).push(jar);
+    });
+    var versions = Array.from(byVersion.keys()).sort(function (a, b) {
+      return b.localeCompare(a, undefined, { numeric: true });
+    });
+
+    host.replaceChildren();
+    versions.forEach(function (version) {
+      var heading = el('h2', null, 'Mod version ' + version);
+      host.appendChild(heading);
+      var table = el('table');
+      var caption = el('caption', null, 'One jar per Minecraft version. Download it to mods/ with the Fabric API.');
+      table.appendChild(caption);
+      var head = document.createElement('tr');
+      head.appendChild(el('th', null, 'Minecraft'));
+      head.appendChild(el('th', null, 'File'));
+      head.appendChild(el('th', null, 'Download'));
+      table.appendChild(head);
+      byVersion.get(version).sort(function (a, b) {
+        return a.path.localeCompare(b.path, undefined, { numeric: true });
+      }).forEach(function (jar) {
+        var name = jar.path.split('/').pop();
+        var match = name.match(/\+(.+)\.jar$/);
+        var mc = match ? match[1] : '';
+        var row = document.createElement('tr');
+        row.appendChild(el('td', null, mc));
+        row.appendChild(el('td', null, name));
+        var cell = document.createElement('td');
+        var link = el('a', null, 'Download');
+        link.href = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + jar.path;
+        cell.appendChild(link);
+        row.appendChild(cell);
+        table.appendChild(row);
+      });
+      host.appendChild(table);
+    });
+  }
+
+  function initDownloads() {
+    var host = document.getElementById('release-list');
+    if (!host) return;
+    host.replaceChildren(el('p', 'small', 'Reading the releases branch…'));
+    fetch('https://api.github.com/repos/' + REPO + '/git/trees/' + BRANCH + '?recursive=1', {
+      headers: { Accept: 'application/vnd.github+json' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(renderTree).catch(function (error) {
+      host.replaceChildren();
+      var notice = el('p', 'notice warning');
+      notice.appendChild(document.createTextNode('Could not read the release list (' + error.message + '). '));
+      var link = el('a', null, 'Browse the releases branch on GitHub');
+      link.href = 'https://github.com/' + REPO + '/tree/' + BRANCH;
+      notice.appendChild(link);
+      notice.appendChild(document.createTextNode('.'));
+      host.appendChild(notice);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
+    initMenu();
+    initDownloads();
+  });
+})();

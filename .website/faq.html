@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista frequently asked questions: loaders, dependencies, versions, video playback and screen rendering.">
+<title>FAQ — Vista</title>
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="icon.png"><script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="index.html">Main Page</a></li><li><a href="features.html">Features</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html" aria-current="page">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Common questions</h2>
+<ul><li><a href="#loader">Which loader?</a></li><li><a href="#version">Which jar?</a></li><li><a href="#dependencies">Dependencies?</a></li><li><a href="#download">Where is the download?</a></li><li><a href="#ffmpeg">FFmpeg?</a></li><li><a href="#black">Black screen</a></li><li><a href="#iris">Iris</a></li><li><a href="#config">Config file</a></li></ul>
+<h2 class="sidebar-heading">Project links</h2>
+<ul><li><a href="docs.html">Documentation</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="index.html">Main Page</a> / FAQ</p>
+<h1>Frequently asked questions</h1>
+
+<h2 id="loader">Which loader does this build need?</h2>
+<p>Fabric, and only Fabric. The NeoForge tree was removed, so there is one jar, one code path and one set of bugs.</p>
+
+<h2 id="version">Which jar do I download?</h2>
+<p>The one whose file name ends with your exact Minecraft version: <code>vista-6.0.0+1.21.11.jar</code> for 1.21.11. A jar is not compatible across versions, and there is no "universal" build.</p>
+
+<h2 id="dependencies">Does it need other mods?</h2>
+<p>Only the <strong>Fabric API</strong>. Moonlight, Architectury, Cloth Config and Mod Menu were dependencies of the original mod and are no longer needed. Optional mods only unlock cosmetic or compatibility extras.</p>
+
+<h2 id="download">Where is the download button?</h2>
+<p>There is no GitHub release page: jars live on the <a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a>, one folder per mod version. The <a href="downloads.html">downloads page</a> lists them live.</p>
+
+<h2 id="ffmpeg">Why does it ask to download FFmpeg?</h2>
+<p>Video tapes are decoded by an external FFmpeg binary. Vista ships no binaries and no media, so it asks once, per installation, whether to fetch it and from where. Declining only disables video feeds; cassettes, TVs, mirrors, viewfinders and wave gates keep working.</p>
+
+<h2 id="black">The TV or mirror is black or invisible</h2>
+<p>Almost always a shader pack, or a rendering mod that replaces the pipeline. Turn the shader pack off and look again. See <a href="docs/troubleshooting.html">troubleshooting</a> for the ordered checklist.</p>
+
+<h2 id="iris">Why does it warn about Iris or Veil?</h2>
+<p>Both replace parts of the rendering pipeline and have long-standing bugs with mods that draw their own framebuffers. Vista detects them and says so on screen, because a black TV is usually their doing and not a Vista bug.</p>
+
+<h2 id="config">How do I change the settings?</h2>
+<p>Edit <code>config/vista-common.json</code> (gameplay: screen size limits, mechanics) or <code>config/vista-client.json</code> (rendering: pixel density, vignette, noise). Restart the game after saving. Every key is documented in <a href="docs/configuration.html">configuration</a>.</p>
+
+<h2 id="server">Can I use it on a server?</h2>
+<p>Yes. The server side handles the blocks, tapes and linking; only clients render the screens. Players without the mod see nothing useful, so install it on both sides in practice.</p>
+
+<h2 id="port">Is this the original mod?</h2>
+<p>No. It is a port of MehVahdJukaar's Vista, rewritten for Fabric and modern Minecraft. It is not affiliated with the original author and is not distributed on Modrinth or CurseForge.</p>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="index.html">Main Page</a><a href="features.html">Features</a><a href="downloads.html">Downloads</a><a href="docs.html">Docs</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="https://github.com/PiBOH/cameramc/issues">Contact / Issues</a></div><div class="container footer-note">Vista is distributed under the <a href="about.html#license">Supplementaries Team License v1.6</a>. Original mod by MehVahdJukaar.</div></footer>
+</body></html>

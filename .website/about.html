@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About Vista: the port, its credits, license and disclaimer.">
+<title>About — Vista</title>
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="icon.png"><script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="index.html">Main Page</a></li><li><a href="features.html">Features</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">On this page</h2>
+<ul><li><a href="#project">The project</a></li><li><a href="#credits">Credits</a></li><li><a href="#license">License</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#site">This website</a></li></ul>
+<h2 class="sidebar-heading">Project links</h2>
+<ul><li><a href="https://github.com/PiBOH/cameramc">Source on GitHub</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="index.html">Main Page</a> / About</p>
+<h1>About Vista</h1>
+<p class="lead">A working television, a camera, a mirror and a wall of noise, for Minecraft on Fabric.</p>
+
+<h2 id="project">The project</h2>
+<p>Vista started as MehVahdJukaar's mod for Fabric and NeoForge, built on top of the Moonlight library. This repository is a personal port: the code was restructured into a single Fabric Loom project, the library layer was replaced with vanilla and Fabric API equivalents, and each Minecraft version gets its own branch with its own dependency pins.</p>
+<p>The goal is narrow on purpose: keep the screens working, keep the dependency list at "Fabric API", and make a jar for every version that can actually be built and tested.</p>
+<table><caption>Project shape</caption>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Loader</td><td>Fabric Loader + Fabric API</td></tr>
+<tr><td>Minecraft</td><td>1.21.2 – 1.21.11, 26.2 – 26.3 (one branch each)</td></tr>
+<tr><td>Java</td><td>21 on 1.21.x, 25 on 26.x</td></tr>
+<tr><td>Mappings</td><td>Official Mojang mappings</td></tr>
+<tr><td>Versioning</td><td><code>version.txt</code> per branch, jars on the <code>releases</code> branch</td></tr>
+<tr><td>Build</td><td>Gradle + Fabric Loom, everything cached inside the repository</td></tr>
+</table>
+
+<h2 id="credits">Credits</h2>
+<ul>
+<li><strong>MehVahdJukaar</strong>: the original Vista mod, its code, its design and most of the assets.</li>
+<li><strong>Plantkillable, Psy-Fi, Hamaggot, HappyMeek, Hlzfss</strong>: cassette tapes and music.</li>
+<li><strong>Vista contributors</strong>: translations, models, textures and bug reports.</li>
+<li><strong>Fabric</strong>: loader, API and Loom.</li>
+<li><strong>Mojang Studios</strong>: Minecraft.</li>
+</ul>
+<p>The full list of names is in the mod's credits file and in each cassette's tooltip.</p>
+
+<h2 id="license">License</h2>
+<p>The code is distributed under the <strong>Supplementaries Team License v1.6</strong> (<a href="https://github.com/PiBOH/cameramc/blob/main/LICENSE.md">LICENSE.md</a>). It is not an open-source license.</p>
+<ul>
+<li>Modification and private sharing are allowed.</li>
+<li>Redistribution published elsewhere and commercial use are not.</li>
+<li>Reimplementations and ports published without written permission are not allowed, AI-generated and clean-room copies included.</li>
+<li>The original authors must be credited.</li>
+</ul>
+<p>This repository is public, but the mod is <strong>not</strong> published on Modrinth, CurseForge or the GitHub releases page. Builds are only distributed through the <code>releases</code> branch of this repository.</p>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This is an unofficial port. It is not affiliated with, endorsed by or supported by MehVahdJukaar or the Vista team. Do not report bugs of this build to the original author. Minecraft, Fabric and the Fabric API belong to their respective owners; no Mojang assets are redistributed here.</p>
+
+<h2 id="site">This website</h2>
+<p>A static site: no analytics, no cookies, no tracking, no third-party scripts. The downloads page asks the GitHub API for the file list of the <code>releases</code> branch, which is the only network request the site makes.</p>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="index.html">Main Page</a><a href="features.html">Features</a><a href="downloads.html">Downloads</a><a href="docs.html">Docs</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="https://github.com/PiBOH/cameramc/issues">Contact / Issues</a></div><div class="container footer-note">Vista is distributed under the <a href="about.html#license">Supplementaries Team License v1.6</a>. Original mod by MehVahdJukaar.</div></footer>
+</body></html>

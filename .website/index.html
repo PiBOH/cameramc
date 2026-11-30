@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista: cassettes, televisions, viewfinders, mirrors and wave gates for Minecraft. Fabric-only port.">
+<title>Vista — Screens for Minecraft</title>
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="icon.png">
+<meta property="og:image" content="icon.png"><script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="index.html" aria-current="page">Main Page</a></li><li><a href="features.html">Features</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Browse Vista</h2>
+<ul><li><a href="features.html">All features</a></li><li><a href="docs/television.html">Television</a></li><li><a href="docs/cassettes.html">Cassettes</a></li><li><a href="docs/viewfinder.html">Viewfinder</a></li><li><a href="docs/mirrors.html">Mirrors</a></li><li><a href="docs/wave-gate.html">Wave gate</a></li></ul>
+<h2 class="sidebar-heading">Project links</h2>
+<ul><li><a href="docs/getting-started.html">Install guide</a></li><li><a href="downloads.html">Download jars</a></li><li><a href="docs/configuration.html">Configuration</a></li><li><a href="about.html#license">License</a></li><li><a href="https://github.com/PiBOH/cameramc">Source on GitHub</a></li></ul>
+<div class="sidebar-note">Vista needs the <strong>Fabric API</strong> and nothing else. No Moonlight, no NeoForge.</div>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="index.html">Main Page</a></p>
+<div class="hero">
+<h1>Vista — screens that actually work</h1>
+<p class="lead">A television is a real display, not a decorative block: feed it a cassette and it plays, chain several TVs into one big screen, and it keeps playing while you walk away.</p>
+<p>A viewfinder lets you look through a camera from somewhere else. A mirror reflects the room in front of it, a wave gate hides whatever stands behind it, and a picture tape turns filled maps into animation frames.</p>
+<div class="quick-links"><a href="downloads.html">Download Vista</a><a href="docs/getting-started.html">Install guide</a><a href="features.html">Browse features</a><a href="https://github.com/PiBOH/cameramc/issues">Report a problem</a></div>
+</div>
+
+<h2>What is in this build</h2>
+<table class="compact"><caption>Project status</caption>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Loader</td><td><span class="status ok">Fabric</span> with the Fabric API as the only dependency</td></tr>
+<tr><td>Minecraft targets</td><td>1.21.2 – 1.21.11 and 26.2 – 26.3, one branch each</td></tr>
+<tr><td>Released jars</td><td><a href="downloads.html">releases branch</a>, one folder per mod version</td></tr>
+<tr><td>Configuration</td><td>Plain JSON in <code>config/vista-common.json</code> and <code>config/vista-client.json</code></td></tr>
+<tr><td>Optional extras</td><td>FFmpeg for video playback, downloaded once at runtime</td></tr>
+<tr><td>Original mod</td><td>MehVahdJukaar's Vista, ported and reworked</td></tr>
+</table>
+
+<h2>Start here</h2>
+<div class="grid-cards">
+<div class="card"><h3>Television</h3><p>Multi-block screens that keep playing off-screen. Insert a cassette, right click to pause, sneak to eject.</p><p><a href="docs/television.html">Television guide</a></p></div>
+<div class="card"><h3>Cassettes</h3><p>Built-in tapes, hollow cassettes that record a location, and picture tapes made of maps.</p><p><a href="docs/cassettes.html">Cassette guide</a></p></div>
+<div class="card"><h3>Viewfinder</h3><p>A camera you can look through from anywhere, lock in place, and dismount with a keypress.</p><p><a href="docs/viewfinder.html">Viewfinder guide</a></p></div>
+<div class="card"><h3>Mirrors</h3><p>Connected mirror walls that reflect the room, with silvering that fades in.</p><p><a href="docs/mirrors.html">Mirror guide</a></p></div>
+</div>
+
+<h2>Important notes</h2>
+<div class="notice warning"><strong>This is a personal port.</strong> Vista was created by MehVahdJukaar. This repository is not affiliated with or endorsed by the original author, and it is not published on Modrinth or CurseForge. Use it from the <a href="downloads.html">releases branch</a> only.</div>
+<div class="notice info"><strong>Jars are version-locked.</strong> The <code>+&lt;minecraft&gt;</code> suffix in the file name is the only Minecraft version that jar runs on. A version appears here only after its build passed.</div>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="index.html">Main Page</a><a href="features.html">Features</a><a href="downloads.html">Downloads</a><a href="docs.html">Docs</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="https://github.com/PiBOH/cameramc/issues">Contact / Issues</a></div><div class="container footer-note">Vista is distributed under the <a href="about.html#license">Supplementaries Team License v1.6</a>. Original mod by MehVahdJukaar. No analytics or tracking on this site.</div></footer>
+</body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista television guide: multi-block screens, cassette insertion, power and persistence.">
+<title>Television — Vista</title>
+<link rel="stylesheet" href="../styles.css"><link rel="icon" type="image/png" href="../icon.png"><script defer src="../script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="../index.html"><span class="brand-mark"><img src="../icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="../index.html">Main Page</a></li><li><a href="../features.html">Features</a></li><li><a href="../downloads.html">Downloads</a></li><li><a href="../docs.html" aria-current="page">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Guides</h2>
+<ul><li><a href="getting-started.html">Getting started</a></li><li><a href="television.html">Television</a></li><li><a href="cassettes.html">Cassettes</a></li><li><a href="viewfinder.html">Viewfinder</a></li><li><a href="mirrors.html">Mirrors</a></li><li><a href="wave-gate.html">Wave gate</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="../index.html">Main Page</a> / <a href="../docs.html">Documentation</a> / Television</p>
+<h1>Television</h1>
+<p class="lead">A television is a real display: it owns a framebuffer, renders into it, and keeps rendering whether or not you are looking at it.</p>
+
+<h2>Craft and place</h2>
+<p>Craft a television block, place it, and it faces the way you do. Placing several television blocks face-to-face in the same plane merges them into one screen, up to <code>max_connected_size</code> blocks per side.</p>
+<ul>
+<li>The merged screen keeps one block entity as the controller; the others follow it.</li>
+<li>Breaking any block of a multi-block screen splits it back into individual screens.</li>
+<li>The screen is a framebuffer texture, so it is not re-rendered from geometry every frame.</li>
+</ul>
+
+<h2>Play a cassette</h2>
+<table><caption>Controls</caption>
+<tr><th>Action</th><th>Result</th></tr>
+<tr><td>Right click with a cassette</td><td>Inserts it and starts playback</td></tr>
+<tr><td>Right click with a hand on a playing TV</td><td>Pauses or resumes</td></tr>
+<tr><td>Sneak + right click</td><td>Ejects the cassette</td></tr>
+</table>
+<p>The default click order is described above; <code>television.sneak_to_eject</code> in the config swaps the two right-click actions if you prefer pausing with sneak.</p>
+
+<h2>Power</h2>
+<p>A television can be switched on and off, with its own sounds and subtitles. If <code>use_furniture_electricity</code> is enabled and a compatible furniture mod is installed, the television also needs power to turn on; without that mod the setting does nothing.</p>
+
+<h2>Persistence</h2>
+<ul>
+<li>The cassette, playback position and power state are saved with the block.</li>
+<li>A screen keeps its contents after a chunk reload and keeps ticking off-screen.</li>
+<li>A cassette removed by hand, by a hopper or by the eject action returns to the world as an item.</li>
+</ul>
+
+<h2>Aspect ratio</h2>
+<p>Multi-block screens use a square aspect ratio by default, so the image is not distorted. Turning <code>television.square_aspect_ratio</code> off fills the whole rectangle instead: the picture is stretched, which looks worse but uses every pixel.</p>
+
+<h2>Tapes and video</h2>
+<p>Built-in tapes always work. A tape backed by a video file needs the optional FFmpeg binary; see <a href="../docs/cassettes.html">cassettes</a>.</p>
+
+<h2>Troubleshooting</h2>
+<p>Black screen, invisible screen or a screen that flickers: see <a href="troubleshooting.html">troubleshooting</a>. Most of those are a shader pack replacing the pipeline.</p>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="../index.html">Main Page</a><a href="../features.html">Features</a><a href="../downloads.html">Downloads</a><a href="../docs.html">Docs</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a></footer>
+</body></html>

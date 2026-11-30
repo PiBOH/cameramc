@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista troubleshooting: black screens, invisible mirrors, missing video and shader packs.">
+<title>Troubleshooting — Vista</title>
+<link rel="stylesheet" href="../styles.css"><link rel="icon" type="image/png" href="../icon.png"><script defer src="../script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="../index.html"><span class="brand-mark"><img src="../icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="../index.html">Main Page</a></li><li><a href="../features.html">Features</a></li><li><a href="../downloads.html">Downloads</a></li><li><a href="../docs.html" aria-current="page">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Guides</h2>
+<ul><li><a href="getting-started.html">Getting started</a></li><li><a href="television.html">Television</a></li><li><a href="cassettes.html">Cassettes</a></li><li><a href="viewfinder.html">Viewfinder</a></li><li><a href="mirrors.html">Mirrors</a></li><li><a href="wave-gate.html">Wave gate</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="../index.html">Main Page</a> / <a href="../docs.html">Documentation</a> / Troubleshooting</p>
+<h1>Troubleshooting</h1>
+<p class="lead">Work down this list in order. Most screen problems are a rendering mod, not Vista.</p>
+
+<h2>1. Is the jar the right one?</h2>
+<p>Compare the <code>+&lt;minecraft&gt;</code> suffix with your game version, and check that the Fabric API is the same version. A wrong pair usually fails at launch, but a mismatched API can also load and then render nothing.</p>
+
+<h2>2. Turn the shader pack off</h2>
+<p>Iris and OptiFine-style packs replace the draw pipeline that mods use for their own framebuffers. TVs, mirrors and wave gates then come out black or invisible. Disable the pack and reload the world before anything else.</p>
+<div class="notice warning"><strong>Expect a warning.</strong> When Iris or Veil is detected Vista shows an on-screen warning on purpose, because both have long-standing bugs with custom-framebuffer mods. Dismissing the warning does not fix the rendering.</div>
+
+<h2>3. Screen is black</h2>
+<ul>
+<li>Is the television powered on?</li>
+<li>Is a cassette inserted, and is it a tape this version can decode?</li>
+<li>Is the block inside a loaded chunk? Off-screen screens keep playing, unloaded chunks do not.</li>
+<li>Does the same screen work with the shader pack off? If yes, it is the pack.</li>
+</ul>
+
+<h2>4. Screen is invisible</h2>
+<ul>
+<li>A resource pack that replaces the mod's textures can leave the surface transparent.</li>
+<li>A multi-block screen built across two different block entities of the wrong type does not merge.</li>
+<li>Pressing F3 and looking at the block shows whether the block entity exists at all.</li>
+</ul>
+
+<h2>5. Video does not play</h2>
+<p>Video needs the external FFmpeg binary. Check whether you accepted the download, and whether the binary actually landed where the mod expects it. On a fresh installation the prompt appears once; declining disables video until you remove the marker file from the config folder.</p>
+
+<h2>6. Mirror looks wrong</h2>
+<ul>
+<li>A huge single plane has a coarse reflection; split it into smaller planes.</li>
+<li><code>mirror_smooth</code> changes the filtering: try the other value.</li>
+<li>A mirror that never finishes silvering is stuck because its render target failed to allocate; reduce its size.</li>
+</ul>
+
+<h2>7. Crash on startup</h2>
+<p>Read the log: <code>logs/latest.log</code>. A <code>NoClassDefFoundError</code> pointing at a Moonlight or Architectury class means an older jar is still in <code>mods/</code>; this build does not use those libraries and cannot load alongside a stale copy of the mod.</p>
+
+<h2>8. Still broken</h2>
+<p>Open an issue with the log, the jar file name, the Minecraft version, the Fabric API version and the list of other mods. Without the exact jar name and the log, a rendering bug cannot be reproduced. <a href="https://github.com/PiBOH/cameramc/issues">Report it on GitHub</a>.</p>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="../index.html">Main Page</a><a href="../features.html">Features</a><a href="../downloads.html">Downloads</a><a href="../docs.html">Docs</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a></footer>
+</body></html>
