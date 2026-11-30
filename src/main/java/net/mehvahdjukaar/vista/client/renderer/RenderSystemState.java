@@ -1,84 +1,51 @@
 package net.mehvahdjukaar.vista.client.renderer;
 
-import com.mojang.blaze3d.shaders.FogShape;
+import com.mojang.blaze3d.ProjectionType;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.VertexSorting;
-import net.minecraft.client.renderer.ShaderInstance;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
-import org.joml.Vector3f;
-import org.lwjgl.opengl.GL11C;
 
+/**
+ * The slice of global render state a feed render pushes aside.
+ * <p>
+ * 1.21.11 keeps the projection, the fog and the light directions in GPU buffers, so this hands
+ * back the same immutable {@link GpuBufferSlice} handles instead of the matrices and floats the
+ * old {@code RenderSystem} stored in fields. Nothing is copied out of the buffers: the handles are
+ * replaced with new ones by whoever draws next, which is exactly what makes capturing them cheap.
+ */
 public record RenderSystemState(
-        Matrix4f projMatrix,
+        GpuBufferSlice projectionMatrixBuffer,
+        ProjectionType projectionType,
+        GpuBufferSlice savedProjectionMatrixBuffer,
+        ProjectionType savedProjectionType,
         Matrix4f modelViewMatrix,
-        Matrix4f textureMatrix,
-        Matrix4f lastSavedProj,
-        VertexSorting vertexSorting,
-        VertexSorting lastSavedVertexSorting,
         Matrix4fStack modelViewStack,
-        int[] shaderTextures,
-        float[] shaderColor,
-        float glintAlpha,
-        float shaderFogStart,
-        float shaderFogEnd,
-        float[] shaderFogColor,
-        FogShape shaderFogShape,
-        Vector3f[] lights,
-        float shaderGameTime,
-        float lineWidth,
-        float[] clearColor,
-        ShaderInstance shader) {
+        @Nullable GpuBufferSlice shaderFog,
+        @Nullable GpuBufferSlice shaderLights) {
 
     public static RenderSystemState capture() {
-        Matrix4f proj = new Matrix4f(RenderSystem.getProjectionMatrix());
-        Matrix4f model = new Matrix4f(RenderSystem.getModelViewMatrix());
-        Matrix4f texture = new Matrix4f(RenderSystem.getTextureMatrix());
-        Matrix4f lastSavedProj = new Matrix4f(RenderSystem.savedProjectionMatrix);
-        VertexSorting lastVertexSorting = RenderSystem.getVertexSorting();
-        VertexSorting lastSavedVertexSorting = RenderSystem.savedVertexSorting;
-        Matrix4fStack modelViewStack = null;
-        try {
-            modelViewStack = (Matrix4fStack) RenderSystem.modelViewStack.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new RuntimeException(e);
-        }
-        int[] textures = RenderSystem.shaderTextures.clone();
-        float[] shaderColor = RenderSystem.getShaderColor().clone();
-        float glintAlpha = RenderSystem.getShaderGlintAlpha();
-        float shaderFogStart = RenderSystem.getShaderFogStart();
-        float shaderFogEnd = RenderSystem.getShaderFogEnd();
-        float[] shaderFogColor = RenderSystem.getShaderFogColor();
-        FogShape shaderFogShape = RenderSystem.getShaderFogShape();
-        Vector3f[] lights = RenderSystem.shaderLightDirections.clone();
-        float gameTime = RenderSystem.getShaderGameTime();
-        float lineWidth = RenderSystem.getShaderLineWidth();
-        float[] clearColor = new float[4];
-        GL11C.glGetFloatv(GL11C.GL_COLOR_CLEAR_VALUE, clearColor);
-        ShaderInstance shader = RenderSystem.getShader();
-        return new RenderSystemState(proj, model, texture, lastSavedProj, lastVertexSorting, lastSavedVertexSorting,
-                modelViewStack, textures, shaderColor, glintAlpha, shaderFogStart, shaderFogEnd, shaderFogColor,
-                shaderFogShape, lights, gameTime, lineWidth, clearColor, shader);
+        return new RenderSystemState(
+                RenderSystem.getProjectionMatrixBuffer(),
+                RenderSystem.getProjectionType(),
+                RenderSystem.savedProjectionMatrixBuffer,
+                RenderSystem.savedProjectionType,
+                new Matrix4f(RenderSystem.getModelViewMatrix()),
+                // clone() is declared on Object, so the stack has to be cast back by hand
+                (Matrix4fStack) RenderSystem.getModelViewStack().clone(),
+                RenderSystem.getShaderFog(),
+                RenderSystem.getShaderLights());
     }
 
     public void apply() {
-        if (modelViewMatrix != null) RenderSystem.modelViewStack.set(modelViewStack);
-        RenderSystem.setProjectionMatrix(projMatrix, vertexSorting);
-        RenderSystem.getModelViewMatrix().set(modelViewMatrix);
-        RenderSystem.setTextureMatrix(textureMatrix);
-        RenderSystem.savedProjectionMatrix = lastSavedProj;
-        RenderSystem.savedVertexSorting = lastSavedVertexSorting;
-        System.arraycopy(shaderTextures, 0, RenderSystem.shaderTextures, 0, shaderTextures.length);
-        System.arraycopy(shaderColor, 0, RenderSystem.getShaderColor(), 0, shaderColor.length);
-        RenderSystem.setShaderGlintAlpha(glintAlpha);
-        RenderSystem.setShaderFogStart(shaderFogStart);
-        RenderSystem.setShaderFogEnd(shaderFogEnd);
-        System.arraycopy(shaderFogColor, 0, RenderSystem.getShaderFogColor(), 0, shaderFogColor.length);
-        RenderSystem.setShaderFogShape(shaderFogShape);
-        System.arraycopy(lights, 0, RenderSystem.shaderLightDirections, 0, lights.length);
-        RenderSystem.shaderGameTime = shaderGameTime;
-        RenderSystem.lineWidth(lineWidth);
-        RenderSystem.clearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
-        RenderSystem.setShader(() -> shader);
+        RenderSystem.getModelViewStack().set(modelViewStack);
+        RenderSystem.setProjectionMatrix(projectionMatrixBuffer, projectionType);
+        if (shaderFog != null) RenderSystem.setShaderFog(shaderFog);
+        if (shaderLights != null) RenderSystem.setShaderLights(shaderLights);
+        // The backup pair is what the level renderer restores from at the end of the frame,
+        // so it has to travel with the rest of the state.
+        RenderSystem.savedProjectionMatrixBuffer = savedProjectionMatrixBuffer;
+        RenderSystem.savedProjectionType = savedProjectionType;
     }
 }
