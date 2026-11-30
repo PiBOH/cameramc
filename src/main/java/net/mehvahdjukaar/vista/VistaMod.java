@@ -3,7 +3,10 @@ package net.mehvahdjukaar.vista;
 import net.mehvahdjukaar.vista.platform.RegSupplier;
 
 import com.mojang.serialization.Codec;
-import net.mehvahdjukaar.moonlight.api.misc.*;
+import net.mehvahdjukaar.vista.util.EventCalled;
+import net.mehvahdjukaar.vista.util.HolderRef;
+import net.mehvahdjukaar.vista.platform.IAttachmentType;
+import net.mehvahdjukaar.vista.common.saved_data.WorldSavedDataType;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.platform.Registrar;
 import net.mehvahdjukaar.vista.network.VistaNetwork;

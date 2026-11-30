@@ -2,7 +2,9 @@ package net.mehvahdjukaar.vista.platform;
 
 import net.mehvahdjukaar.vista.platform.RegSupplier;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +18,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemLike;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -83,13 +85,14 @@ public final class Registrar {
     // ----------------------------------------------------------- block entities
 
     public static <T extends BlockEntity> RegSupplier<BlockEntityType<T>> registerBlockEntityType(
-            Identifier id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
+            Identifier id, FabricBlockEntityTypeBuilder.Factory<? extends T> factory,
+            Supplier<? extends Block>... blocks) {
         return register(id, () -> {
             List<Block> list = new ArrayList<>();
             for (Supplier<? extends Block> block : blocks) {
                 list.add(block.get());
             }
-            return BlockEntityType.Builder.of(factory, list.toArray(Block[]::new)).build();
+            return FabricBlockEntityTypeBuilder.create(factory, list.toArray(Block[]::new)).build();
         }, Registries.BLOCK_ENTITY_TYPE);
     }
 
@@ -98,6 +101,13 @@ public final class Registrar {
     public static <T extends AbstractContainerMenu> RegSupplier<MenuType<T>> registerMenuType(
             Identifier id, BiFunction<Integer, net.minecraft.world.entity.player.Inventory, T> factory) {
         return register(id, () -> new MenuType<>(factory::apply), Registries.MENU);
+    }
+
+    // --------------------------------------------------------- data components
+
+    public static <A> RegSupplier<net.minecraft.core.component.DataComponentType<A>> registerDataComponent(
+            Identifier id, Supplier<net.minecraft.core.component.DataComponentType<A>> factory) {
+        return register(id, factory, Registries.DATA_COMPONENT_TYPE);
     }
 
     // ------------------------------------------------------------------- sounds
@@ -223,17 +233,79 @@ public final class Registrar {
     // --------------------------------------------------- custom registries
 
     /**
-     * Creates a registry that is filled at runtime by mod code (the broadcast
-     * location types). Returned lazily: the registry itself is created during
-     * bootstrap, before any registry is frozen.
+     * Declares a datapack-loaded, client-synced registry and returns its key.
+     * Entries are JSON files under {@code data/<namespace>/<id>/}.
      */
-    public static <T> Registry<T> createDynamicRegistry(Identifier id, boolean synced) {
-        return CustomRegistries.create(id, synced);
+    public static <T> ResourceKey<Registry<T>> registerDataPackRegistry(Identifier id, Codec<T> codec,
+                                                                        Codec<T> networkCodec) {
+        // 1.21.11 carries one codec per registry entry: the same one is used for files and for the sync.
+        return CustomRegistries.datapack(id, codec);
     }
 
-    /** Declares a datapack-loaded registry (cassette tapes) and returns its key. */
-    public static <T> ResourceKey<Registry<T>> registerDatapackRegistry(Identifier id) {
-        return CustomRegistries.datapackKey(id);
+    /**
+     * Creates a registry filled from code (the broadcast location types). {@code synced}
+     * is accepted for call-site compatibility: both sides build the same entries during
+     * their static initialisers, so the ids already match and nothing is sent.
+     */
+    public static <T> Registry<T> registerRegistry(Identifier id, boolean synced) {
+        return CustomRegistries.runtime(id);
+    }
+
+    public static <T> Registry<T> createDynamicRegistry(Identifier id, boolean synced) {
+        return CustomRegistries.runtime(id);
+    }
+
+    // --------------------------------------------------- attachments
+
+    /** Builder for the options Fabric's attachment API takes. */
+    public static final class AttachmentBuilder<A> {
+
+        private final Supplier<A> initializer;
+        private Codec<A> codec;
+        private boolean copyOnDeath;
+
+        private AttachmentBuilder(Supplier<A> initializer) {
+            this.initializer = initializer;
+        }
+
+        public static <A> AttachmentBuilder<A> create(Supplier<A> initializer) {
+            return new AttachmentBuilder<>(initializer);
+        }
+
+        /** Saves the value with the holder's data. */
+        public AttachmentBuilder<A> persistent(Codec<A> codec) {
+            this.codec = codec;
+            return this;
+        }
+
+        public AttachmentBuilder<A> copyOnDeath() {
+            this.copyOnDeath = true;
+            return this;
+        }
+
+        private net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> build(Identifier id) {
+            var builder = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.<A>builder()
+                    .initializer(initializer);
+            if (codec != null) builder.persistent(codec);
+            if (copyOnDeath) builder.copyOnDeath();
+            return builder.buildAndRegister(id);
+        }
+    }
+
+    /**
+     * Registers an attachment on a kind of object. Fabric injects the attachment API into
+     * the vanilla classes it supports (entities, item stacks, levels, chunks), which is why
+     * the target only has to be named here and not implemented by the caller.
+     */
+    public static <A, T> IAttachmentType<A, T> registerDataAttachment(
+            Identifier id, Supplier<AttachmentBuilder<A>> builder, Class<T> targetClass) {
+        net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> type = builder.get().build(id);
+        return new IAttachmentType<>() {
+            @Override
+            public net.fabricmc.fabric.api.attachment.v1.AttachmentType<A> type() {
+                return type;
+            }
+        };
     }
 
     @Nullable

@@ -32,7 +32,8 @@ body.dark {
 }
 
 * { box-sizing: border-box; }
-html { background: #e9e9e9; }
+html { background: #e9e9e9; color-scheme: light; }
+html.dark { background: #101113; color-scheme: dark; }
 body {
   max-width: var(--max);
   min-height: 100vh;
@@ -54,8 +55,11 @@ pre { padding: 10px 12px; overflow-x: auto; border: 1px solid var(--line); backg
 .skip-link:focus { left: 8px; z-index: 20; }
 
 html { -webkit-text-size-adjust: 100%; }
-.site-header { border-bottom: 1px solid #8d8d8d; background: linear-gradient(#fafafa, #e4e4e4); }
-body.dark .site-header { border-bottom-color: #4d4f57; background: linear-gradient(#23252a, #1b1c20); }
+/* Flat colours, not gradients: a browser in forced-dark mode darkens flat backgrounds
+   but leaves gradients alone, which used to leave the header bright white. */
+.site-header { border-bottom: 1px solid #8d8d8d; background: var(--panel); }
+body.dark .site-header { border-bottom-color: #4d4f57; background: #1b1c20; }
+body.dark .brand-name { color: var(--text); }
 .header-main { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px; padding: 10px 14px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
 .brand:hover { color: var(--text); }
@@ -104,6 +108,19 @@ li { margin-bottom: 4px; }
 .notice.danger { border-left-color: var(--red); background: #fdf0f0; }
 body.dark .notice.warning { background: #2a2419; }
 body.dark .notice.danger { background: #2a1c1c; }
+body.dark .notice.info { background: #1b2230; }
+body.dark ::selection { color: #101113; background: #7fb2ff; }
+body.dark pre, body.dark code { background: #202227; }
+body.dark .theme-toggle, body.dark .menu-toggle, body.dark .quick-links a, body.dark .status { background: #26282e; }
+body.dark .theme-toggle:hover, body.dark .menu-toggle:hover, body.dark .quick-links a:hover { background: #303239; }
+body.dark .nav-list a:hover, body.dark .nav-list a[aria-current="page"] { background: #26282e; }
+body.dark th { background: #26282e; }
+body.dark tbody tr:nth-child(even) td { background: #1e2025; }
+body.dark .sidebar-note { background: #1e2430; }
+body.dark .hero { background: #1b222d; }
+body.dark .card { background: #1e2025; }
+body.dark .site-footer { background: #1b1c20; }
+body.dark .brand-mark { border-color: var(--line); }
 
 table { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: 12px; }
 caption { margin-bottom: 6px; color: var(--muted); font-size: 11px; text-align: left; }
