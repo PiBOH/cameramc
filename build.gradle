@@ -1,0 +1,90 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'java'
+}
+
+// version.txt is the single source of truth on this branch: mod version,
+// Minecraft target and every dependency pin. Nothing here is hard-coded twice.
+def versionFile = rootProject.file('version.txt')
+def pins = [:]
+versionFile.eachLine('UTF-8') { line ->
+    def trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) return
+    def idx = trimmed.indexOf('=')
+    if (idx <= 0) return
+    pins[trimmed.substring(0, idx).trim()] = trimmed.substring(idx + 1).trim()
+}
+
+['mod_version', 'minecraft_version', 'minecraft_dep', 'yarn_mappings',
+ 'fabric_loader_version', 'fabric_api_version', 'java_version'].each { key ->
+    if (!pins[key]) throw new GradleException("version.txt is missing '${key}'")
+}
+
+// An explicit -P<name>=... still wins, for local experiments only.
+def pin = { String key ->
+    def override = findProperty(key)
+    return override ?: pins[key]
+}
+
+def modVersion = pin('mod_version')
+def mcVersion = pin('minecraft_version')
+def mcDep = pin('minecraft_dep')
+def javaVersion = pin('java_version') as int
+
+version = "${modVersion}+${mcVersion}"
+group = 'net.mehvahdjukaar'
+
+base {
+    archivesName = 'vista'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    mappings "net.fabricmc:yarn:${pin('yarn_mappings')}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${pin('fabric_loader_version')}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${pin('fabric_api_version')}"
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/vista.accesswidener')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+    options.compilerArgs.addAll(['-Xmaxerrs', '4000'])
+}
+
+processResources {
+    inputs.property 'version', modVersion
+    inputs.property 'minecraft_dep', mcDep
+    filesMatching('fabric.mod.json') {
+        expand version: modVersion,
+                minecraft_dep: mcDep,
+                mod_id: mod_id,
+                mod_name: mod_name,
+                mod_description: mod_description,
+                mod_license: mod_license,
+                mod_authors: mod_authors,
+                mod_credits: mod_credits,
+                mod_homepage: mod_homepage,
+                mod_github: mod_github
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE.md')) {
+        rename { "${it}_vista" }
+    }
+}

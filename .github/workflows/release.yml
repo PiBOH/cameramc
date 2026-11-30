@@ -1,0 +1,117 @@
+name: release
+
+# Builds every version branch and stores the jars on the `releases` branch as
+# releases/<mod version>/vista-<mod version>+<minecraft>.jar.
+# Nothing is published anywhere else: the repository is private and the
+# upstream license forbids public distribution.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release folder on the releases branch, e.g. 6.0.0'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      branches: ${{ steps.list.outputs.branches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Discover version branches
+        id: list
+        run: |
+          set -euo pipefail
+          branches=$(git ls-remote --heads origin \
+            | awk '{print $2}' | sed 's#refs/heads/##' \
+            | grep -E '^(1\.21\.[0-9]+|26\.[0-9]+)$' | sort -V | paste -sd, -)
+          if [ -z "$branches" ]; then
+            echo "::error::no version branches found (expected names like 1.21.11 or 26.2)"
+            exit 1
+          fi
+          echo "branches=[${branches}]" >> "$GITHUB_OUTPUT"
+          echo "building: ${branches}"
+
+  build:
+    needs: targets
+    runs-on: ubuntu-latest
+    # a broken branch must never cancel the jars that do build
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJSON(needs.targets.outputs.branches) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+
+      - name: JDK toolchain
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: JDK for Gradle and Loom
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build --no-daemon -Porg.gradle.java.installations.paths=$JAVA_HOME_21_X64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.branch }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: releases
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+
+      - name: Collect jars
+        run: |
+          set -euo pipefail
+          version='${{ inputs.version }}'
+          case "$version" in
+            ''|*[!0-9A-Za-z._-]*) echo "::error::invalid version '$version'"; exit 1 ;;
+          esac
+          mkdir -p "releases/$version"
+          rm -f "releases/$version"/*.jar
+          find incoming -name '*.jar' ! -name '*-sources.jar' -exec cp {} "releases/$version/" \;
+          count=$(find "releases/$version" -name '*.jar' | wc -l)
+          if [ "$count" -eq 0 ]; then echo "::error::no jars collected"; exit 1; fi
+          echo "collected $count jars:"
+          ls -l "releases/$version"
+
+      - name: Commit to releases branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "releases/${{ inputs.version }}"
+          if git diff --cached --quiet; then
+            echo "nothing new for ${{ inputs.version }}"
+            exit 0
+          fi
+          git commit -m "v${{ inputs.version }}: jars for every supported Minecraft version"
+          git push origin releases
