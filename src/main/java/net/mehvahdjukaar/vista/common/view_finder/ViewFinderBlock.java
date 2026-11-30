@@ -183,7 +183,7 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
             if (CommonConfigs.isViewFinderGuiEnabled()) {
                 openGuiOrView(tile, level, pos, player, stack, hitResult);
-                return InteractionResult.sidedSuccess(level.isClientSide());
+                return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
             }
             // LEGACY behavior: item-based lens insertion + direct look-through, no GUI
             if (player.isSecondaryUseActive() || tile.isEmpty()) {
@@ -195,11 +195,11 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
             if (player instanceof ServerPlayer sp) {
                 //same as super but sends custom packet
                 if (isAdventureNoInteraction(sp, tile)) {
-                    return InteractionResult.sidedSuccess(level.isClientSide());
+                    return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
                 }
                 startViewing(tile, pos, sp);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
         return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -209,7 +209,7 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         // only the GUI path handles empty-hand clicks; legacy mode keeps its item-driven interaction
         if (CommonConfigs.isViewFinderGuiEnabled() && level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
             openGuiOrView(tile, level, pos, player, ItemStack.EMPTY, hitResult);
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
     }

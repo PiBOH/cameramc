@@ -189,7 +189,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (stack.is(Items.CLOCK)) {
             this.showsTime = !this.showsTime;
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide());
+            return this.level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
 
         //toggle pause
@@ -197,7 +197,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (!isEmpty && powered && pauseClick) {
             this.paused = !this.paused;
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide());
+            return this.level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
 
         if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
@@ -212,7 +212,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             this.level.addFreshEntity(itemEntity);
             this.clearContent();
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide());
+            return this.level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
 
         //add item
