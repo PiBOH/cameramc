@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista viewfinder guide: mounting a camera, looking through it, locking and dismounting.">
+<title>Viewfinder — Vista</title>
+<link rel="stylesheet" href="../styles.css"><link rel="icon" type="image/png" href="../icon.png"><script defer src="../script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="../index.html"><span class="brand-mark"><img src="../icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="../index.html">Main Page</a></li><li><a href="../features.html">Features</a></li><li><a href="../downloads.html">Downloads</a></li><li><a href="../docs.html" aria-current="page">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">Guides</h2>
+<ul><li><a href="getting-started.html">Getting started</a></li><li><a href="television.html">Television</a></li><li><a href="cassettes.html">Cassettes</a></li><li><a href="viewfinder.html">Viewfinder</a></li><li><a href="mirrors.html">Mirrors</a></li><li><a href="wave-gate.html">Wave gate</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="../index.html">Main Page</a> / <a href="../docs.html">Documentation</a> / Viewfinder</p>
+<h1>Viewfinder</h1>
+<p class="lead">A viewfinder is a camera you can look through from somewhere else: a spyglass you can mount on a wall.</p>
+
+<h2>Place and aim</h2>
+<p>Place the viewfinder on a wall or floor and right click it to look through. The view is rendered from the block's lens, not from your head, and the HUD tells you which keys do what.</p>
+
+<h2>Controls</h2>
+<table><caption>While looking through a viewfinder</caption>
+<tr><th>Control</th><th>Result</th></tr>
+<tr><td>Dismount key</td><td>Leaves the view and returns to your body</td></tr>
+<tr><td>Lock key</td><td>Locks or unlocks the viewing direction</td></tr>
+<tr><td>Mouse</td><td>Aims the lens while unlocked, within the allowed yaw and pitch</td></tr>
+<tr><td>Interact</td><td>Uses the viewfinder's own interactions, not your hands</td></tr>
+</table>
+<p>The exact keys are shown by the on-screen hint the first time you look through one, because they follow your keybinds rather than being fixed.</p>
+
+<h2>Restraints</h2>
+<p>A viewfinder can be restricted in yaw and pitch, so a camera bolted to a wall cannot turn behind itself. The restraint is part of the block's data, not a global setting.</p>
+
+<h2>Zoom and rendering</h2>
+<ul>
+<li>The zoom and the render target come from the same perspective-texture code the mirror and television use.</li>
+<li>Pixel density, vignette and noise are shared with the television look, in <code>vista-client.json</code>.</li>
+<li>Other players see you standing still: you are not teleported to the camera.</li>
+</ul>
+
+<h2>Uses</h2>
+<ul>
+<li>Security: watch a door from a hidden room.</li>
+<li>Cinematography: frame a shot without standing in it, then record with a camera mod.</li>
+<li>Redstone-free observation of farms, since you keep your own position.</li>
+</ul>
+
+<h2>Problems</h2>
+<p>If the view is black or shows the wrong place, check that the chunk with the viewfinder is loaded, then read <a href="troubleshooting.html">troubleshooting</a>. Shader packs are the usual cause.</p>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="../index.html">Main Page</a><a href="../features.html">Features</a><a href="../downloads.html">Downloads</a><a href="../docs.html">Docs</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a></footer>
+</body></html>
