@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.picture_tape;
 
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.cassette.ITvCassette;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
@@ -76,7 +76,7 @@ public class PictureTapeItem extends Item implements ITvCassette {
                 return new PictureTapeMenu(containerId, playerInventory, tapeSlot);
             }
         };
-        PlatHelper.openCustomMenu(player, menuProvider, buffer -> buffer.writeVarInt(tapeSlot));
+        VistaPlatform.openCustomMenu(player, menuProvider, buffer -> buffer.writeVarInt(tapeSlot));
     }
 
     // right-clicking the held tape onto another slot

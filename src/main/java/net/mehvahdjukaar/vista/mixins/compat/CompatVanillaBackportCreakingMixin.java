@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.mixins.compat;
 
-import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
+import net.mehvahdjukaar.vista.mixins.OptionalMixin;
 import net.mehvahdjukaar.vista.common.mob_gaze.GazeRedirect;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;

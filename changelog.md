@@ -1,1 +1,31 @@
-fixed a bunch of old github issues
+# Changelog
+
+All notable changes to Vista are recorded here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). `version.txt` on each branch is the single
+source of truth for the version; a new `## [x.y.z]` section is written in the same commit that bumps it.
+
+Developer-facing notes for the same releases live in `changelog.dev.md`.
+
+## [Unreleased]
+
+### Changed
+
+- **The mod is Fabric only.** The NeoForge build is gone, so there is one jar to install and one
+  code path to test.
+- **One dependency at most: the Fabric API.** Moonlight is no longer required, so a modpack no longer
+  has to install it alongside the mod.
+- **The mod's own settings live in plain JSON files** under `config/vista-common.json` and
+  `config/vista-client.json`. The in-game settings screen is gone with the library that drew it; edit
+  the files and restart.
+
+### Removed
+
+- The bundled Sable companion, so Create contraption support is not available.
+- WaterMedia video playback and the Mod Menu entry point.
+
+### Notes
+
+- The port targets Minecraft 1.21.11 first. The other versions in the plan are not ready yet, and a
+  jar is only listed here once it builds.

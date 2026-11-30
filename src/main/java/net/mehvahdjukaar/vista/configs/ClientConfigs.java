@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.configs;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigBuilder;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigType;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ModConfigHolder;
@@ -221,7 +221,7 @@ public class ClientConfigs {
     }
 
     public static boolean canUseWatermedia() {
-        if (PlatHelper.isDev()) return true;
+        if (VistaPlatform.isDev()) return true;
         return CompatHandler.WATERMEDIA && VIDEO_ENGINE.get() == EngineMode.USE_VLC;
     }
 

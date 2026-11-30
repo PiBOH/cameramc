@@ -3,8 +3,8 @@ package net.mehvahdjukaar.vista.client.textures.web;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.web.FFmpegMediaSession;
 import net.mehvahdjukaar.vista.client.web.IMediaSession;
@@ -34,7 +34,7 @@ public class WebTexturesManager {
     });
 
     private static final MediaCacheManager MEDIA_CACHE_MANAGER = new MediaCacheManager(
-            PlatHelper.getGamePath(), DEFAULT_CACHE_SIZE_BYTES);
+            VistaPlatform.getGamePath(), DEFAULT_CACHE_SIZE_BYTES);
 
     private static final Cache<SessionKey, IMediaSession> SESSION_CACHE = CacheBuilder.newBuilder()
             .expireAfterAccess(CACHE_EXPIRY_MINUTES, TimeUnit.MINUTES)

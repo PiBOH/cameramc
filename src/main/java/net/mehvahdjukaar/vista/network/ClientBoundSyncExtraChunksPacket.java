@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.network;
 
-import net.mehvahdjukaar.moonlight.api.platform.network.Message;
+import net.mehvahdjukaar.vista.network.Message;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.VistaModClient;
 import net.mehvahdjukaar.vista.client.chunk_tracking.ClientPinnedChunksManager;

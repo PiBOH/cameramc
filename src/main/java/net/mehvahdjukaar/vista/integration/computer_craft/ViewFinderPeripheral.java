@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.integration.computer_craft;
 
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
-import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;

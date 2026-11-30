@@ -1,14 +1,14 @@
 package net.mehvahdjukaar.vista.network;
 
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
 
 public class ModNetwork {
 
     public static void init() {
-        NetworkHelper.addNetworkRegistration(ModNetwork::registerMessages, 2);
+        VistaNetwork.addNetworkRegistration(ModNetwork::registerMessages, 2);
     }
 
-    private static void registerMessages(NetworkHelper.RegisterMessagesEvent event) {
+    private static void registerMessages(VistaNetwork.RegisterMessagesEvent event) {
         event.registerBidirectional(SyncViewFinderPacket.CODEC);
         event.registerServerBound(ServerBoundSyncWaveGatePacket.CODEC);
         event.registerClientBound(ClientBoundControlViewFinderPacket.CODEC);

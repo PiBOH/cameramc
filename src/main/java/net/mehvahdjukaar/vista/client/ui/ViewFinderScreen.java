@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.client.ui;
 
-import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.ViewFinderController;
 import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;

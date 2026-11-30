@@ -2,9 +2,9 @@ package net.mehvahdjukaar.vista;
 
 import com.mojang.serialization.Codec;
 import net.mehvahdjukaar.moonlight.api.misc.*;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.platform.Registrar;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
 import net.mehvahdjukaar.vista.common.ModLootOverrides;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastLocationType;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
@@ -83,137 +83,137 @@ public class VistaMod {
     //not synced. no need to sync to have all players synced. we just send to each players their own, not the others. hence we handle syncing manually
     //just serves as a way to store stuff on server since server needs to send chunks to players
     public static final IAttachmentType<ServerExtraChunkViewData, ServerPlayer> EXTRA_VIEW_AREAS =
-            RegHelper.registerDataAttachment(res("camera_chunks"),
-                    () -> RegHelper.AttachmentBuilder.create(ServerExtraChunkViewData::new),
+            Registrar.registerDataAttachment(res("camera_chunks"),
+                    () -> Registrar.AttachmentBuilder.create(ServerExtraChunkViewData::new),
                     ServerPlayer.class);
 
     public static final ResourceKey<Registry<CassetteTape>> CASSETTE_TAPE_REGISTRY_KEY =
-            RegHelper.registerDataPackRegistry(res("cassette_tape"),
+            Registrar.registerDataPackRegistry(res("cassette_tape"),
                     CassetteTape.DIRECT_CODEC, CassetteTape.DIRECT_CODEC);
 
     public static final Registry<BroadcastLocationType> BROADCAST_LOCATION_REGISTRY =
-            RegHelper.registerRegistry(res("broadcast_location"), true);
+            Registrar.registerRegistry(res("broadcast_location"), true);
 
     public static final Supplier<BroadcastLocationType> LEVEL_BE_BROADCAST =
-            RegHelper.register(res("level_be_location"),
+            Registrar.register(res("level_be_location"),
                     () -> LevelBEBroadcastLocation.TYPE, BROADCAST_LOCATION_REGISTRY.key());
 
 
     public static final WorldSavedDataType<BroadcastManager> VIEWFINDER_CONNECTION =
-            RegHelper.registerWorldSavedData(res("viewfinder_connection"), BroadcastManager::create,
+            Registrar.registerWorldSavedData(res("viewfinder_connection"), BroadcastManager::create,
                     () -> BroadcastManager.CODEC, () -> BroadcastManager.STREAM_CODEC, false);
 
     public static final ResourceLocation CINEMA_ADVANCEMENT = res("absolute_cinema");
 
-    public static final Supplier<Block> TV = RegHelper.registerBlock(res("television"),
+    public static final Supplier<Block> TV = Registrar.registerBlock(res("television"),
             () -> new TVBlock(Block.Properties.of()
                     .sound(SoundType.WOOD)
                     .isRedstoneConductor((blockState, blockGetter, blockPos) -> false)
                     .mapColor(MapColor.COLOR_BROWN)
                     .strength(1.5f)));
 
-    public static final Supplier<BlockItem> TV_ITEM = RegHelper.registerItem(res("television"),
+    public static final Supplier<BlockItem> TV_ITEM = Registrar.registerItem(res("television"),
             () -> new TVItem(TV.get(), new Item.Properties()));
 
-    public final static Supplier<BlockEntityType<TVBlockEntity>> TV_TILE = RegHelper.registerBlockEntityType(
+    public final static Supplier<BlockEntityType<TVBlockEntity>> TV_TILE = Registrar.registerBlockEntityType(
             res("television"), TVBlockEntity::new, TV);
 
-    public static final Supplier<Block> VIEWFINDER = RegHelper.registerBlockWithItem(res("viewfinder"),
+    public static final Supplier<Block> VIEWFINDER = Registrar.registerBlockWithItem(res("viewfinder"),
             () -> new ViewFinderBlock(Block.Properties.of()
                     .strength(1.5f)
                     .isRedstoneConductor((blockState, blockGetter, blockPos) -> false)
                     .forceSolidOff()
                     .noOcclusion()));
 
-    public static final Supplier<BlockEntityType<ViewFinderBlockEntity>> VIEWFINDER_TILE = RegHelper.registerBlockEntityType(
+    public static final Supplier<BlockEntityType<ViewFinderBlockEntity>> VIEWFINDER_TILE = Registrar.registerBlockEntityType(
             res("viewfinder"), ViewFinderBlockEntity::new, VIEWFINDER);
 
-    public static final Supplier<MenuType<ViewFinderMenu>> VIEWFINDER_MENU = RegHelper.registerMenuType(
+    public static final Supplier<MenuType<ViewFinderMenu>> VIEWFINDER_MENU = Registrar.registerMenuType(
             res("viewfinder"), ViewFinderMenu::create);
 
-    public static final Supplier<Block> MIRROR = RegHelper.registerBlockWithItem(res("mirror"),
+    public static final Supplier<Block> MIRROR = Registrar.registerBlockWithItem(res("mirror"),
             () -> new MirrorBlock(Block.Properties.of()
                     .sound(SoundType.GLASS)
                     .mapColor(MapColor.METAL)
                     .strength(0.3f)
                     .noOcclusion()), new Item.Properties().rarity(Rarity.RARE));
 
-    public static final Supplier<BlockEntityType<MirrorBlockEntity>> MIRROR_TILE = RegHelper.registerBlockEntityType(
+    public static final Supplier<BlockEntityType<MirrorBlockEntity>> MIRROR_TILE = Registrar.registerBlockEntityType(
             res("mirror"), MirrorBlockEntity::new, MIRROR);
 
     public static final RegSupplier<WaveGateBlock> WAVE_GATE =
-            RegHelper.registerBlockWithItem(VistaMod.res("wave_gate"), //wideband reciver, wideband listener, signal harvester
+            Registrar.registerBlockWithItem(VistaMod.res("wave_gate"), //wideband reciver, wideband listener, signal harvester
                     () -> new WaveGateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE)));
 
     public static final RegSupplier<BlockEntityType<WaveGateBlockEntity>> WAVE_GATE_TILE =
-            RegHelper.registerBlockEntityType(VistaMod.res("wave_gate"),
+            Registrar.registerBlockEntityType(VistaMod.res("wave_gate"),
                     WaveGateBlockEntity::new,
                     WAVE_GATE);
 
-    public static final Supplier<CassetteItem> CASSETTE = RegHelper.registerItem(res("cassette"),
+    public static final Supplier<CassetteItem> CASSETTE = Registrar.registerItem(res("cassette"),
             () -> new CassetteItem(new Item.Properties()
                     .rarity(Rarity.RARE)
                     .stacksTo(1)));
 
-    public static final Supplier<HollowCassetteItem> HOLLOW_CASSETTE = RegHelper.registerItem(res("hollow_cassette"),
+    public static final Supplier<HollowCassetteItem> HOLLOW_CASSETTE = Registrar.registerItem(res("hollow_cassette"),
             () -> new HollowCassetteItem(new Item.Properties()
                     .rarity(Rarity.RARE)
                     .stacksTo(1)));
 
-    public static final Supplier<DataComponentType<PictureTapeContent>> PICTURE_TAPE_CONTENT = RegHelper.registerDataComponent(
+    public static final Supplier<DataComponentType<PictureTapeContent>> PICTURE_TAPE_CONTENT = Registrar.registerDataComponent(
             res("picture_tape"), () ->
                     DataComponentType.<PictureTapeContent>builder()
                             .persistent(PictureTapeContent.CODEC)
                             .networkSynchronized(PictureTapeContent.STREAM_CODEC)
                             .build());
 
-    public static final Supplier<PictureTapeItem> PICTURE_TAPE = RegHelper.registerItem(res("picture_tape"),
+    public static final Supplier<PictureTapeItem> PICTURE_TAPE = Registrar.registerItem(res("picture_tape"),
             () -> new PictureTapeItem(new Item.Properties()
                     .stacksTo(1)
                     .component(PICTURE_TAPE_CONTENT.get(), PictureTapeContent.EMPTY)));
 
-    public static final Supplier<MenuType<PictureTapeMenu>> PICTURE_TAPE_MENU = RegHelper.registerMenuType(
+    public static final Supplier<MenuType<PictureTapeMenu>> PICTURE_TAPE_MENU = Registrar.registerMenuType(
             res("picture_tape"), PictureTapeMenu::fromBuffer);
 
 
-    public static final Supplier<DataComponentType<UUID>> LINKED_FEED_COMPONENT = RegHelper.registerDataComponent(
+    public static final Supplier<DataComponentType<UUID>> LINKED_FEED_COMPONENT = Registrar.registerDataComponent(
             res("linked_feed"), () ->
                     DataComponentType.<UUID>builder()
                             .persistent(UUIDUtil.CODEC)
                             .networkSynchronized(UUIDUtil.STREAM_CODEC)
                             .build());
 
-    public static final Supplier<DataComponentType<Holder<CassetteTape>>> CASSETTE_TAPE_COMPONENT = RegHelper.registerDataComponent(
+    public static final Supplier<DataComponentType<Holder<CassetteTape>>> CASSETTE_TAPE_COMPONENT = Registrar.registerDataComponent(
             res("cassette_tape"), () ->
                     DataComponentType.<Holder<CassetteTape>>builder()
                             .persistent(RegistryFixedCodec.create(VistaMod.CASSETTE_TAPE_REGISTRY_KEY))
                             .networkSynchronized(ByteBufCodecs.holderRegistry(VistaMod.CASSETTE_TAPE_REGISTRY_KEY))
                             .build());
 
-    public static final IAttachmentType<Boolean, EnderMan> ENDERMAN_CAP = RegHelper.registerDataAttachment(
+    public static final IAttachmentType<Boolean, EnderMan> ENDERMAN_CAP = Registrar.registerDataAttachment(
             res("angered_from_tv"),
-            () -> RegHelper.AttachmentBuilder.create(() -> Boolean.FALSE).persistent(Codec.BOOL),
+            () -> Registrar.AttachmentBuilder.create(() -> Boolean.FALSE).persistent(Codec.BOOL),
             EnderMan.class
     );
 
-    public static final Supplier<LootItemConditionType> TV_ENDERMAN_CONDITION = RegHelper.registerLootCondition(
+    public static final Supplier<LootItemConditionType> TV_ENDERMAN_CONDITION = Registrar.registerLootCondition(
             VistaMod.res("angered_from_tv"), () -> AngeredFromTvCondition.CODEC
     );
 
-    public static final RegSupplier<SoundEvent> CASSETTE_INSERT_SOUND = RegHelper.registerSound(res("block.television.insert"));
-    public static final RegSupplier<SoundEvent> CASSETTE_EJECT_SOUND = RegHelper.registerSound(res("block.television.eject"));
-    public static final RegSupplier<SoundEvent> CASSETTE_LINK_SOUND = RegHelper.registerSound(res("item.hollow_cassette.link"));
-    public static final RegSupplier<SoundEvent> TV_STATIC_SOUND = RegHelper.registerSound(res("block.television.static"));
-    public static final RegSupplier<SoundEvent> TV_TURN_ON_SOUND = RegHelper.registerSound(res("block.television.turn_on"));
-    public static final RegSupplier<SoundEvent> TV_TURN_OFF_SOUND = RegHelper.registerSound(res("block.television.turn_off"));
-    public static final RegSupplier<SoundEvent> SOJOURN_DISC_SOUND = RegHelper.registerSound(res("music_disc.sojourn"));
-    public static final RegSupplier<SoundEvent> TV_SPEAKER_SOUND = RegHelper.registerSound(res("block.television.speaker"));
+    public static final RegSupplier<SoundEvent> CASSETTE_INSERT_SOUND = Registrar.registerSound(res("block.television.insert"));
+    public static final RegSupplier<SoundEvent> CASSETTE_EJECT_SOUND = Registrar.registerSound(res("block.television.eject"));
+    public static final RegSupplier<SoundEvent> CASSETTE_LINK_SOUND = Registrar.registerSound(res("item.hollow_cassette.link"));
+    public static final RegSupplier<SoundEvent> TV_STATIC_SOUND = Registrar.registerSound(res("block.television.static"));
+    public static final RegSupplier<SoundEvent> TV_TURN_ON_SOUND = Registrar.registerSound(res("block.television.turn_on"));
+    public static final RegSupplier<SoundEvent> TV_TURN_OFF_SOUND = Registrar.registerSound(res("block.television.turn_off"));
+    public static final RegSupplier<SoundEvent> SOJOURN_DISC_SOUND = Registrar.registerSound(res("music_disc.sojourn"));
+    public static final RegSupplier<SoundEvent> TV_SPEAKER_SOUND = Registrar.registerSound(res("block.television.speaker"));
     public static final HolderRef<JukeboxSong> SOJOURN_DISC_SONG = HolderRef.of(
             res("sojourn"), Registries.JUKEBOX_SONG);
     public static final int STATIC_SOUND_DURATION = 4 * 20; //4 seconds
 
     public static final Supplier<LootItemFunctionType<CassetteTapeLootFunction>> CASSETTE_TAPE_LOOT_FUNCTION =
-            RegHelper.registerLootFunction(res("random_tape"), CassetteTapeLootFunction.CODEC);
+            Registrar.registerLootFunction(res("random_tape"), CassetteTapeLootFunction.CODEC);
 
     public static final TagKey<CassetteTape> SUPPORTER_TAPES_TAG = TagKey.create(
             CASSETTE_TAPE_REGISTRY_KEY, res("supporter_tapes"));
@@ -229,12 +229,12 @@ public class VistaMod {
     public static final TagKey<EntityType<?>> CANT_SEE_THROUGH_TV = TagKey.create(
             Registries.ENTITY_TYPE, res("cant_see_through_tv"));
 
-    public static final Supplier<Item> SOJOURN_MUSIC_DISC = RegHelper.registerItem(res("music_disc_sojourn"),
+    public static final Supplier<Item> SOJOURN_MUSIC_DISC = Registrar.registerItem(res("music_disc_sojourn"),
             () -> new Item(new Item.Properties()
                     .jukeboxPlayable(SOJOURN_DISC_SONG.getKey())
                     .stacksTo(1).rarity(Rarity.RARE)));
 
-    public static final Supplier<Item> CRYSTALLINE = RegHelper.registerItem(res("crystalline"),
+    public static final Supplier<Item> CRYSTALLINE = Registrar.registerItem(res("crystalline"),
             () -> new Item(new Item.Properties()
                     .rarity(Rarity.RARE)
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
@@ -275,8 +275,8 @@ public class VistaMod {
         ModLootOverrides.init();
         CompatHandler.init();
 
-        RegHelper.addItemsToTabsRegistration(VistaMod::addItemsToTabs);
-        RegHelper.registerSimpleRecipeCondition(VistaMod.res("flag"),
+        Registrar.addItemsToTabsRegistration(VistaMod::addItemsToTabs);
+        Registrar.registerSimpleRecipeCondition(VistaMod.res("flag"),
                 s -> {
                     if (Objects.equals(s, "wave_gate")) return CommonConfigs.isWaveGateCraftable();
                     if (Objects.equals(s, "mirror")) return CommonConfigs.isMirrorEnabled();
@@ -284,9 +284,9 @@ public class VistaMod {
                     return true;
                 });
 
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             VistaModClient.init();
-            PlatHelper.addReloadableCommonSetup((ra, dataReload) -> {
+            VistaPlatform.addReloadableCommonSetup((ra, dataReload) -> {
                 // if (!dataReload) CassetteTexturesMaterials.onWorldReload();
             });
         }
@@ -295,7 +295,7 @@ public class VistaMod {
     private static final TagKey<Item> C_MUSIC_DISCS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(
             "c", "music_discs"));
 
-    private static void addItemsToTabs(RegHelper.ItemToTabEvent event) {
+    private static void addItemsToTabs(Registrar.ItemToTabEvent event) {
         event.add(CreativeModeTabs.REDSTONE_BLOCKS, VIEWFINDER.get());
         event.add(CreativeModeTabs.REDSTONE_BLOCKS, TV.get());
         if (CommonConfigs.isMirrorEnabled()) {
@@ -341,7 +341,7 @@ public class VistaMod {
 
     //TODO: move logic out of here
     public static void onPlayerLoggedIn(ServerPlayer sp) {
-        NetworkHelper.sendToClientPlayer(sp, new ClientBoundSyncExtraChunksPacket(new ExtraChunkViewData()));
+        VistaNetwork.sendToClientPlayer(sp, new ClientBoundSyncExtraChunksPacket(new ExtraChunkViewData()));
     }
 
     public static void onServerPlayerTick(ServerPlayer p) {

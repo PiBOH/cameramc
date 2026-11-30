@@ -1,8 +1,8 @@
 package net.mehvahdjukaar.vista.client;
 
 import net.mehvahdjukaar.moonlight.api.client.PostShadersHelper;
-import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
-import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.util.EventCalled;
+import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.minecraft.client.Camera;

@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.integration.joy_of_painting;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeEntries;
 import net.minecraft.world.item.ItemStack;
 import xerca.xercapaint.item.ItemCanvas;
@@ -12,7 +12,7 @@ public class JoyOfPaintingCompat {
         // let the picture tape store painted canvases too
         PictureTapeEntries.register(JoyOfPaintingCompat::isCanvas);
 
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             JoyOfPaintingCompatClient.init();
         }
     }

@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.client.util.LOD;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.client.textures.ScreenFit;
 import net.mehvahdjukaar.vista.client.textures.TvScreenVertexConsumers;
 import net.mehvahdjukaar.vista.client.textures.perspective.LiveFeedTexturesManager;
@@ -44,7 +44,7 @@ public class TvBlockEntityRenderer implements BlockEntityRenderer<TVBlockEntity>
 
     @Override
     public boolean shouldRenderOffScreen(TVBlockEntity blockEntity) {
-        return PlatHelper.getPlatform().isFabric();
+        return VistaPlatform.getPlatform().isFabric();
     }
 
     @VirtualOverride("neoforge")

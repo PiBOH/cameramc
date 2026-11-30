@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common;
 
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
+import net.mehvahdjukaar.vista.platform.Registrar;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +21,7 @@ public class ModLootOverrides {
     private static final ResourceLocation ELDER_GUARDIAN_TABLE = ResourceLocation.withDefaultNamespace("entities/elder_guardian");
 
     public static void init() {
-        RegHelper.addLootTableInjects(ModLootOverrides::addLootMod);
+        Registrar.addLootTableInjects(ModLootOverrides::addLootMod);
         VALID_CHESTS.add(ResourceLocation.parse("minecraft:archaeology/trail_ruins_rare"));
         VALID_CHESTS.add(ResourceLocation.parse("minecraft:chests/bastion_hoglin_stable"));
         VALID_CHESTS.add(ResourceLocation.parse("minecraft:chests/igloo_chest"));
@@ -34,7 +34,7 @@ public class ModLootOverrides {
         VALID_CHESTS.add(ResourceLocation.parse("minecraft:chests/trial_chambers/reward_ominous_rare"));
     }
 
-    private static void addLootMod(RegHelper.LootInjectEvent event) {
+    private static void addLootMod(Registrar.LootInjectEvent event) {
         ResourceLocation key = event.getTable();
         if (CommonConfigs.CHEST_DROP.get() && VALID_CHESTS.contains(key)) {
             event.addTableReference(CHEST_LOOT);

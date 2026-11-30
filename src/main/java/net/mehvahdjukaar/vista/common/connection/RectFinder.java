@@ -1,8 +1,8 @@
 package net.mehvahdjukaar.vista.common.connection;
 
-import net.mehvahdjukaar.moonlight.api.util.math.Direction2D;
-import net.mehvahdjukaar.moonlight.api.util.math.Rect2D;
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.util.Direction2D;
+import net.mehvahdjukaar.vista.util.Rect2D;
+import net.mehvahdjukaar.vista.util.Vec2i;
 
 import java.util.*;
 

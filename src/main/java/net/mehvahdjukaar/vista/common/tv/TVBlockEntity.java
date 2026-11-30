@@ -2,10 +2,10 @@ package net.mehvahdjukaar.vista.common.tv;
 
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.util.Utils;
-import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.util.Utils;
+import net.mehvahdjukaar.vista.util.MthUtils;
+import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.VistaPlatStuff;
 import net.mehvahdjukaar.vista.client.video_source.IVideoSource;
@@ -245,7 +245,7 @@ public class TVBlockEntity extends ItemDisplayTile {
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
-        if (PlatHelper.getPlatform().isFabric()) {
+        if (VistaPlatform.getPlatform().isFabric()) {
             ServerCameraChunkManager.trackTv(this);
         }
     }
@@ -253,7 +253,7 @@ public class TVBlockEntity extends ItemDisplayTile {
     @Override
     public void setRemoved() {
         super.setRemoved();
-        if (PlatHelper.getPlatform().isFabric()) {
+        if (VistaPlatform.getPlatform().isFabric()) {
             ServerCameraChunkManager.untrackTv(this);
         }
         if (level.isClientSide) {

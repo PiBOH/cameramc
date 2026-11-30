@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.cassette;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.VistaModClient;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
@@ -59,7 +59,7 @@ public class HollowCassetteItem extends Item implements  ITvCassette {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
         UUID feedId = stack.get(VistaMod.LINKED_FEED_COMPONENT.get());
         if (feedId != null) {
-            if (PlatHelper.getPhysicalSide().isClient()) {
+            if (VistaPlatform.side().isClient()) {
                 var mode = ClientConfigs.LINKED_FEED_DISPLAY_MODE.get();
                 if (mode == ClientConfigs.LinkedFeedDisplayMode.HIDDEN) return;
 

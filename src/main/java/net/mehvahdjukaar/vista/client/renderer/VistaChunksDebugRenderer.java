@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaModClient;
 import net.mehvahdjukaar.vista.client.chunk_tracking.ClientPinnedChunksManager;
 import net.mehvahdjukaar.vista.common.chunk_tracking.ExtraChunkViewData;
@@ -43,7 +43,7 @@ public class VistaChunksDebugRenderer implements DebugRenderer.SimpleDebugRender
 
         VertexConsumer lines = buf.getBuffer(RenderType.lines());
 
-        MinecraftServer server = PlatHelper.getCurrentServer();
+        MinecraftServer server = VistaPlatform.getCurrentServer();
         ServerLevel sl = (server != null) ? server.getLevel(mc.level.dimension()) : null;
 
         for (int dx = -SCAN_RADIUS; dx <= SCAN_RADIUS; dx++) {

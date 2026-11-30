@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.mixins.compat;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
+import net.mehvahdjukaar.vista.mixins.OptionalMixin;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
 import net.mehvahdjukaar.vista.integration.iris.IrisCompat;
 import net.minecraft.client.renderer.GameRenderer;

@@ -3,7 +3,7 @@ package net.mehvahdjukaar.vista.client.textures;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureCollager;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
-import net.mehvahdjukaar.moonlight.api.util.math.Rect2D;
+import net.mehvahdjukaar.vista.util.Rect2D;
 
 import static net.mehvahdjukaar.vista.client.textures.ScalingMode.FIT_HEIGHT;
 import static net.mehvahdjukaar.vista.client.textures.ScalingMode.FIT_WIDTH;

@@ -3,9 +3,9 @@ package net.mehvahdjukaar.vista.common.tv;
 
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.block.IOptionalEntityBlock;
-import net.mehvahdjukaar.moonlight.api.util.Utils;
-import net.mehvahdjukaar.moonlight.api.util.math.Rect2D;
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.util.Utils;
+import net.mehvahdjukaar.vista.util.Rect2D;
+import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.connection.*;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;

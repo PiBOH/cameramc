@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
-import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
+import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;

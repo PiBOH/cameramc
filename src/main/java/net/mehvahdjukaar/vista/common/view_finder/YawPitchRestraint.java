@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
-import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.minecraft.core.Direction;
 import org.joml.Quaternionf;
 

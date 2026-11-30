@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
 import net.mehvahdjukaar.vista.common.broadcast.IBroadcastLocation;
 import net.mehvahdjukaar.vista.common.broadcast.LevelBEBroadcastLocation;
@@ -30,7 +30,7 @@ public class FeedConnectionDebugRenderer implements DebugRenderer.SimpleDebugRen
 
         renderAll(poseStack, buffer, camX, camY, camZ, level, level, 0.9f, 0.9f, 0.1f, 0);
 
-        MinecraftServer server = PlatHelper.getCurrentServer();
+        MinecraftServer server = VistaPlatform.getCurrentServer();
         if (server != null) {
             Level serverLevel = server.getLevel(level.dimension());
 

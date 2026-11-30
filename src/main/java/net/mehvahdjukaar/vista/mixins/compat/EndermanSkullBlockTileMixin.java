@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.mixins.compat;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
+import net.mehvahdjukaar.vista.mixins.OptionalMixin;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.EndermanSkullBlockTile;
 import net.mehvahdjukaar.vista.common.mob_gaze.GazeRedirect;
 import net.minecraft.core.BlockPos;

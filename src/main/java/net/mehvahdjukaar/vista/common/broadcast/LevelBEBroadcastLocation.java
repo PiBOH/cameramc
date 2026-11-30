@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.broadcast;
 
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaModClient;
 import net.mehvahdjukaar.vista.common.cassette.IBroadcastSource;
 import net.mehvahdjukaar.vista.integration.sable.SableCompat;
@@ -60,7 +60,7 @@ public final class LevelBEBroadcastLocation implements IBroadcastLocation {
 
     @Override
     public TriResult<IBroadcastSource> get(boolean isClient) {
-        MinecraftServer server = PlatHelper.getCurrentServer();
+        MinecraftServer server = VistaPlatform.getCurrentServer();
         Level otherLevel = isClient
                 ? VistaModClient.getLocalLevelByDimension(globalPos.dimension())
                 : (server == null ? null : server.getLevel(globalPos.dimension()));
@@ -93,7 +93,7 @@ public final class LevelBEBroadcastLocation implements IBroadcastLocation {
 
     @Override
     public @Nullable GlobalPos getChunkSendPosition() {
-        MinecraftServer server = PlatHelper.getCurrentServer();
+        MinecraftServer server = VistaPlatform.getCurrentServer();
         Level level = server == null ? null : server.getLevel(globalPos.dimension());
         if (level == null || !SableCompat.isOnSubLevel(level, globalPos.pos())) {
             return globalPos; // normal in-world block entity: fast path

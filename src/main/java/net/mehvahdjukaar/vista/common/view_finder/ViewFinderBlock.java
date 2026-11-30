@@ -3,11 +3,11 @@ package net.mehvahdjukaar.vista.common.view_finder;
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.block.IAnalogRotatable;
 import net.mehvahdjukaar.moonlight.api.block.IRotatable;
-import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
-import net.mehvahdjukaar.moonlight.api.util.Utils;
-import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
+import net.mehvahdjukaar.vista.util.RotHlpr;
+import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
+import net.mehvahdjukaar.vista.util.Utils;
+import net.mehvahdjukaar.vista.util.MthUtils;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
 import net.mehvahdjukaar.vista.common.broadcast.LevelBEBroadcastLocation;
@@ -236,7 +236,7 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
     private static void startViewing(ViewFinderBlockEntity tile, BlockPos pos, ServerPlayer sp) {
         if (tile.canBeUsedBy(pos, sp)) {
             tile.setCurrentUser(sp.getUUID());
-            NetworkHelper.sendToClientPlayer(sp, new ClientBoundControlViewFinderPacket(TileOrEntityTarget.of(tile)));
+            VistaNetwork.sendToClientPlayer(sp, new ClientBoundControlViewFinderPacket(TileOrEntityTarget.of(tile)));
         }
     }
 

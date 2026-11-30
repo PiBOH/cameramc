@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.configs;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigBuilder;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigType;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ModConfigHolder;
@@ -38,7 +38,7 @@ public class CommonConfigs {
     static {
         ConfigBuilder builder = ConfigBuilder.create(VistaMod.MOD_ID, ConfigType.COMMON_SYNCED);
 
-        boolean fabric = PlatHelper.getPlatform().isFabric();
+        boolean fabric = VistaPlatform.getPlatform().isFabric();
 
         builder.icon("television").push("television");
         TV_MAX_CONNECTED_TV_SIZE = builder

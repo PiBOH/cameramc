@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 
 /**
  * Platform queries and hooks, backed only by Fabric Loader and Fabric API.
- * Replaces what the mod used to take from Moonlight's PlatHelper.
+ * Replaces what the mod used to take from Moonlight's VistaPlatform.
  */
 public final class VistaPlatform {
 
@@ -28,6 +28,32 @@ public final class VistaPlatform {
 
     public static boolean isClient() {
         return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
+    }
+
+    /** The physical side this game instance runs on. */
+    public static PhysicalSide side() {
+        return new PhysicalSide(isClient());
+    }
+
+    /** The mod loader this build runs on, which is always Fabric here. */
+    public static Loader platform() {
+        return new Loader();
+    }
+
+    public record PhysicalSide(boolean isClient) {
+        public boolean isDedicatedServer() {
+            return !isClient;
+        }
+    }
+
+    public record Loader() {
+        public boolean isFabric() {
+            return true;
+        }
+
+        public String name() {
+            return "fabric";
+        }
     }
 
     public static boolean isDev() {

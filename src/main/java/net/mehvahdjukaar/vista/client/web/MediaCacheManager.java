@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.client.web;
 
-import net.mehvahdjukaar.moonlight.api.util.FileDownloadUtils;
+import net.mehvahdjukaar.vista.util.FileDownloadUtils;
 import net.mehvahdjukaar.vista.VistaMod;
 import org.jetbrains.annotations.Nullable;
 

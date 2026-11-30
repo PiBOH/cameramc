@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.tv;
 
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
 import net.mehvahdjukaar.vista.integration.refurbished_furniture.RefurbishedFurnitureCompatClient;
 import net.minecraft.network.chat.Component;
@@ -22,7 +22,7 @@ public class TVItem extends BlockItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        if (CommonConfigs.isTvElectricityEnabled() && PlatHelper.getPhysicalSide().isClient()) {
+        if (CommonConfigs.isTvElectricityEnabled() && VistaPlatform.side().isClient()) {
             RefurbishedFurnitureCompatClient.addRequiresPowerTooltip(lines);
         }
         super.appendHoverText(stack, context, lines, flag);

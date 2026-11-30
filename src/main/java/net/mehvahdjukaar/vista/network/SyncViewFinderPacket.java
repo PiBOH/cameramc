@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.network;
 
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
-import net.mehvahdjukaar.moonlight.api.platform.network.Message;
+import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
+import net.mehvahdjukaar.vista.network.Message;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.minecraft.core.BlockPos;

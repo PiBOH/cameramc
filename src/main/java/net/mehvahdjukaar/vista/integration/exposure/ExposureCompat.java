@@ -4,7 +4,7 @@ import io.github.mortuusars.exposure.world.item.AlbumItem;
 import io.github.mortuusars.exposure.world.item.PhotographItem;
 import io.github.mortuusars.exposure.world.item.StackedPhotographsItem;
 import io.github.mortuusars.exposure.world.item.component.StackedPhotographs;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeEntries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public class ExposureCompat {
         // a pile of photographs goes in as its individual photographs instead
         PictureTapeEntries.registerUnpacker(ExposureCompat::unpackPhotographStack);
 
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             ExposureCompatClient.init();
         }
     }

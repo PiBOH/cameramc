@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.mixins.compat;
 //
-//import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+//import net.mehvahdjukaar.vista.platform.VistaPlatform;
 //import net.minecraft.client.Camera;
 //import org.spongepowered.asm.mixin.Mixin;
 //import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +21,7 @@ package net.mehvahdjukaar.vista.mixins.compat;
 //
 //    @Inject(method = "setRotation(FF)V", at = @At("TAIL"))
 //    public void vista$hackFixSableIssue_1563(float yRot, float xRot, CallbackInfo ci) {
-//        if (PlatHelper.isDev()) return; //off in dev so we notice when upstream fixes it
+//        if (VistaPlatform.isDev()) return; //off in dev so we notice when upstream fixes it
 //        this.yRot = yRot;
 //        this.xRot = xRot;
 //    }

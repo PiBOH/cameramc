@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.chunk_tracking;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
 import net.mehvahdjukaar.vista.common.broadcast.IBroadcastLocation;
@@ -49,7 +49,7 @@ public class ServerCameraChunkManager {
     public static void onServerPlayerTick(ServerPlayer player) {
         int zoneRadius = CommonConfigs.SEND_CHUNKS_VIEWED_BY_VIEW_FINDER.get();
         boolean sendsChunks = zoneRadius > 0;
-        boolean forceLoadsChunks = CommonConfigs.LOAD_CHUNKS_VIEWED_BY_VIEW_FINDER.get() || PlatHelper.isDev();
+        boolean forceLoadsChunks = CommonConfigs.LOAD_CHUNKS_VIEWED_BY_VIEW_FINDER.get() || VistaPlatform.isDev();
         if (!sendsChunks && !forceLoadsChunks) return;
 
         long staggeredTime = player.serverLevel().getGameTime() + player.getId();
@@ -90,7 +90,7 @@ public class ServerCameraChunkManager {
             }
         }
 
-        NetworkHelper.sendToClientPlayer(player, new ClientBoundSyncExtraChunksPacket(viewData));
+        VistaNetwork.sendToClientPlayer(player, new ClientBoundSyncExtraChunksPacket(viewData));
         VistaMod.LOGGER.debug("{} now watches {} view finders, {} in its dimension",
                 player.getName().getString(), wanted.size(), viewData.getZones().size());
     }

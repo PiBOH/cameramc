@@ -1,8 +1,8 @@
 package net.mehvahdjukaar.vista.integration;
 
 import net.mehvahdjukaar.candlelight.api.PlatformImpl;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.platform.Registrar;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigBuilder;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.integration.computer_craft.CCCompat;
@@ -18,29 +18,29 @@ import java.util.regex.Pattern;
 
 public class CompatHandler {
 
-    public static final boolean EXPOSURE = PlatHelper.isModLoaded("exposure");
-    public static final boolean DISTANT_HORIZONS = PlatHelper.isModLoaded("distanthorizons");
-    public static final boolean COMPUTER_CRAFT = PlatHelper.isModLoaded("computercraft");
-    public static final boolean SUPPLEMENTARIES = PlatHelper.isModLoaded("supplementaries");
-    public static final boolean IRIS = PlatHelper.isModLoaded("iris") || PlatHelper.isModLoaded("oculus");
-    public static final boolean SODIUM = PlatHelper.isModLoaded("sodium") || PlatHelper.isModLoaded("embeddium");
-    public static final boolean ENTITYCULLING = PlatHelper.isModLoaded("entityculling");
-    public static final boolean ALEX_CAVES = PlatHelper.isModLoaded("alexs-caves");
-    public static final boolean FLASHBACK = PlatHelper.isModLoaded("flashback");
-    public static final boolean VEIL = PlatHelper.isModLoaded("veil");
-    public static final boolean VEIL_BONK = PlatHelper.isModLoaded("veil_bonk");
-    public static final boolean IRIS_BONK = PlatHelper.isModLoaded("iris_bonk");
-    public static final boolean VAMPIRISM = PlatHelper.isModLoaded("vampirism");
-    public static final boolean SUPERNATURAL = PlatHelper.isModLoaded("supernatural");
-    public static final boolean CREATE = PlatHelper.isModLoaded("create");
-    public static final boolean JOY_OF_PAINTING = PlatHelper.isModLoaded("xercapaint");
-    public static final boolean REFURBISHED_FURNITURE = PlatHelper.isModLoaded("refurbished_furniture");
-    public static final boolean CAMERA_MOD = PlatHelper.isModLoaded("camera");
+    public static final boolean EXPOSURE = VistaPlatform.isModLoaded("exposure");
+    public static final boolean DISTANT_HORIZONS = VistaPlatform.isModLoaded("distanthorizons");
+    public static final boolean COMPUTER_CRAFT = VistaPlatform.isModLoaded("computercraft");
+    public static final boolean SUPPLEMENTARIES = VistaPlatform.isModLoaded("supplementaries");
+    public static final boolean IRIS = VistaPlatform.isModLoaded("iris") || VistaPlatform.isModLoaded("oculus");
+    public static final boolean SODIUM = VistaPlatform.isModLoaded("sodium") || VistaPlatform.isModLoaded("embeddium");
+    public static final boolean ENTITYCULLING = VistaPlatform.isModLoaded("entityculling");
+    public static final boolean ALEX_CAVES = VistaPlatform.isModLoaded("alexs-caves");
+    public static final boolean FLASHBACK = VistaPlatform.isModLoaded("flashback");
+    public static final boolean VEIL = VistaPlatform.isModLoaded("veil");
+    public static final boolean VEIL_BONK = VistaPlatform.isModLoaded("veil_bonk");
+    public static final boolean IRIS_BONK = VistaPlatform.isModLoaded("iris_bonk");
+    public static final boolean VAMPIRISM = VistaPlatform.isModLoaded("vampirism");
+    public static final boolean SUPERNATURAL = VistaPlatform.isModLoaded("supernatural");
+    public static final boolean CREATE = VistaPlatform.isModLoaded("create");
+    public static final boolean JOY_OF_PAINTING = VistaPlatform.isModLoaded("xercapaint");
+    public static final boolean REFURBISHED_FURNITURE = VistaPlatform.isModLoaded("refurbished_furniture");
+    public static final boolean CAMERA_MOD = VistaPlatform.isModLoaded("camera");
     public static final boolean WATERMEDIA = isWatermediaCompatible();
 
     private static boolean isWatermediaCompatible() {
-        if (!PlatHelper.isModLoaded("watermedia")) return false;
-        String version = PlatHelper.getModVersion("watermedia");
+        if (!VistaPlatform.isModLoaded("watermedia")) return false;
+        String version = VistaPlatform.getModVersion("watermedia");
         if (!isVersionAtLeast3(version)) {
             VistaMod.LOGGER.warn("Detected WaterMedia {}. Vista needs WaterMedia 3.0.0 or newer, its compatibility has been disabled", version);
             return false;
@@ -60,7 +60,7 @@ public class CompatHandler {
         if (SUPPLEMENTARIES) SuppCompat.init();
         if (COMPUTER_CRAFT) CCCompat.init();
         if (JOY_OF_PAINTING) JoyOfPaintingCompat.init();
-        PlatHelper.addCommonSetup(() -> {
+        VistaPlatform.addCommonSetup(() -> {
             if (COMPUTER_CRAFT) CCCompat.setup();
             setupPlat();
         });
@@ -76,7 +76,7 @@ public class CompatHandler {
         throw new AssertionError();
     }
 
-    public static void addItemsToTabs(RegHelper.ItemToTabEvent event) {
+    public static void addItemsToTabs(Registrar.ItemToTabEvent event) {
     }
 
     public static void addConfigs(ConfigBuilder builder) {

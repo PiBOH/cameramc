@@ -8,9 +8,9 @@ import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.DynamicClientResourceProvider;
 import net.mehvahdjukaar.moonlight.api.resources.pack.PackGenerationStrategy;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
-import net.mehvahdjukaar.moonlight.api.util.math.ColorUtils;
-import net.mehvahdjukaar.moonlight.api.util.math.colors.HSVColor;
-import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
+import net.mehvahdjukaar.vista.util.ColorUtils;
+import net.mehvahdjukaar.vista.util.HSVColor;
+import net.mehvahdjukaar.vista.util.RGBColor;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.world.item.DyeColor;
 

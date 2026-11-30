@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.integration.supplementaries;
 
 import com.google.common.base.Suppliers;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.supplementaries.client.MobHeadShadersManager;
 import net.mehvahdjukaar.supplementaries.common.items.BlackboardItem;
 import net.mehvahdjukaar.supplementaries.common.items.components.BlackboardData;
@@ -28,7 +28,7 @@ public class SuppCompat {
         // let the picture tape store drawn blackboards too
         PictureTapeEntries.register(SuppCompat::isDrawnBlackboard);
 
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             SuppCompatClient.init();
         }
     }

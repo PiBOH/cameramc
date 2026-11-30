@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
+import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;

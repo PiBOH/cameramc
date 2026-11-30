@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
+import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
 import net.mehvahdjukaar.vista.network.SyncViewFinderPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -22,12 +22,12 @@ public interface ReferenceFrame {
 
     //override when theres no block entity to target, like on create contraptions
     default void syncToServer(Quaternionf localRot, int zoom, boolean locked, boolean removeOwner, Player player) {
-        NetworkHelper.sendToServer(new SyncViewFinderPacket(
+        VistaNetwork.sendToServer(new SyncViewFinderPacket(
                 localRot, zoom, locked, removeOwner, makeNetworkTarget(), player.getUUID()));
     }
 
     default void syncToCLients(ServerLevel level, Quaternionf localRot, int zoom, boolean locked) {
-        NetworkHelper.sendToAllClientPlayersInDefaultRange(level, BlockPos.containing(position(1)),
+        VistaNetwork.sendToAllClientPlayersInDefaultRange(level, BlockPos.containing(position(1)),
                 new SyncViewFinderPacket(localRot, zoom, locked, false, makeNetworkTarget(), null));
     }
 }

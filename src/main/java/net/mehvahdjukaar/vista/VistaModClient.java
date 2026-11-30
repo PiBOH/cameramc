@@ -5,11 +5,11 @@ import com.mojang.blaze3d.audio.Channel;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.mehvahdjukaar.moonlight.api.client.CoreShaderContainer;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
-import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
+import net.mehvahdjukaar.vista.util.EventCalled;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
-import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
+import net.mehvahdjukaar.vista.platform.Registrar;
+import net.mehvahdjukaar.vista.util.Utils;
 import net.mehvahdjukaar.vista.client.ViewFinderController;
 import net.mehvahdjukaar.vista.client.VistaDynamicResources;
 import net.mehvahdjukaar.vista.client.chunk_tracking.ClientPinnedChunksManager;
@@ -186,7 +186,7 @@ public class VistaModClient {
 
         ClientHelper.addClientReloadListener(() -> CassetteTexturesManager.INSTANCE, VistaMod.res("gif_manager"));
 
-        RegHelper.registerDynamicResourceProvider(new VistaDynamicResources());
+        Registrar.registerDynamicResourceProvider(new VistaDynamicResources());
 
 
         ClientHelper.addClientSetup(VistaModClient::onClientSetup);
@@ -210,8 +210,8 @@ public class VistaModClient {
                     ClientConfigs::turnOffFFmpeg
             );
         }
-        if (!PlatHelper.isDev()) {
-            if (CompatHandler.VEIL && !CompatHandler.VEIL_BONK && !PlatHelper.getPlatform().isFabric()
+        if (!VistaPlatform.isDev()) {
+            if (CompatHandler.VEIL && !CompatHandler.VEIL_BONK && !VistaPlatform.getPlatform().isFabric()
                     && !ClientConfigs.NO_VEIL_WARN.get()) {
                 newScreen = ModWarningScreen.createVeil(newScreen);
             }

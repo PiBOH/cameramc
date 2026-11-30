@@ -4,7 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.chunk_tracking.ServerCameraChunkManager;
 public class VistaFabric implements ModInitializer {
@@ -13,7 +13,7 @@ public class VistaFabric implements ModInitializer {
     public void onInitialize() {
         VistaMod.init();
         // Create integration lives in :neoforge only; see integration.CompatHandler#CREATE
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             VistaFabricClient.init();
         }
 

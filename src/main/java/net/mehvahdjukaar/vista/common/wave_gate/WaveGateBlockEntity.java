@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.wave_gate;
 
 import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.ui.WaveGateScreen;
 import net.mehvahdjukaar.vista.client.video_source.IVideoSource;
@@ -92,7 +92,7 @@ public class WaveGateBlockEntity extends BlockEntity implements IScreenProvider,
     public void setUrl(String url) {
         this.url = url;
 
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (VistaPlatform.side().isClient()) {
             this.videoSource = (url.isBlank() || !ClientConfigs.isSafeUrl(url)) ? IVideoSource.NO_SIGNAL :
                     new WebUrlVideoSource(url);
         }

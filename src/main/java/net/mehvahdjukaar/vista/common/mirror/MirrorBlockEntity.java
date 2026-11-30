@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.mirror;
 
-import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

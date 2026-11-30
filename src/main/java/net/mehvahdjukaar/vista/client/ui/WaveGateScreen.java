@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.client.ui;
 
-import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
+import net.mehvahdjukaar.vista.network.VistaNetwork;
 import net.mehvahdjukaar.vista.VistaModClient;
 import net.mehvahdjukaar.vista.client.textures.web.WebTexturesManager;
 import net.mehvahdjukaar.vista.common.wave_gate.WaveGateBlockEntity;
@@ -77,7 +77,7 @@ public class WaveGateScreen extends Screen {
         //update this client immediately
         String str = this.editBox.getValue();
         //  this.tile.setUrl(str); updated by packet layer
-        NetworkHelper.sendToServer(new ServerBoundSyncWaveGatePacket(this.tile.getBlockPos(), str));
+        VistaNetwork.sendToServer(new ServerBoundSyncWaveGatePacket(this.tile.getBlockPos(), str));
     }
 
     private void onDone() {

@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.network;
 
-import net.mehvahdjukaar.moonlight.api.platform.network.Message;
+import net.mehvahdjukaar.vista.network.Message;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.wave_gate.WaveGateBlockEntity;
 import net.minecraft.core.BlockPos;

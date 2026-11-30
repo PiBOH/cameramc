@@ -3,7 +3,7 @@ package net.mehvahdjukaar.vista.common.cassette;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.mehvahdjukaar.moonlight.api.util.math.ColorUtils;
+import net.mehvahdjukaar.vista.util.ColorUtils;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;

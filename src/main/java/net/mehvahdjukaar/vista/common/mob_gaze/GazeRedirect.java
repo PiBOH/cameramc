@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.mob_gaze;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.client.renderer.ViewFinderBlockEntityRenderer;
 import net.mehvahdjukaar.vista.common.broadcast.BroadcastManager;
 import net.mehvahdjukaar.vista.common.mirror.MirrorBlock;
@@ -177,7 +177,7 @@ public final class GazeRedirect {
         Vec3 dir = camera.getPixelRayDirection(uv.x, uv.y);
         Vec3 origin = camera.getCameraEyePos(1).add(dir.scale(LENS_EXIT_OFFSET));
         Ray ray = new Ray(origin, dir, tv);
-        if (PlatHelper.getPhysicalSide().isClient() && ClientConfigs.rendersDebug()) {
+        if (VistaPlatform.side().isClient() && ClientConfigs.rendersDebug()) {
             ViewFinderBlockEntityRenderer.debugLastCameraRay = ray;
         }
         return ray;
