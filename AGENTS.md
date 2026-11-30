@@ -59,15 +59,24 @@ java_version=21
 
 ## 4. Build, run, verify
 
-The wrapper is checked in (Gradle 9.8.1). Loom refuses to run on the target's
-JVM, so Gradle and Loom run on **JDK 25** while the project pins the target
-toolchain (21 for 1.21.x, 25 for 26.x):
+**Nothing is installed or written outside this repository.** Gradle's user home,
+the wrapper distribution, the module cache, the Loom Minecraft cache and the dev
+run directory all live in `.ignore/`, which is gitignored. The system drive is
+only read (the JDKs). Always build through the wrapper script:
 
 ```shell
-export JAVA_HOME=/path/to/jdk-25
-./gradlew build --no-daemon -Porg.gradle.java.installations.paths=/path/to/jdk-21
-./gradlew runClient
+scripts/build.sh compileJava
+scripts/build.sh build
+scripts/build.sh runClient
 ```
+
+`scripts/build.sh` sets `GRADLE_USER_HOME=.ignore/gradle-home` and passes
+`--no-daemon`; the first run downloads Gradle and Minecraft into `.ignore`. If
+the JDKs are not already in `JAVA_HOME` / on `PATH`, point the script at them
+with `VISTA_JDK25` (Gradle and Loom) and `VISTA_JDK21` (the pinned toolchain).
+Loom refuses to run on the target's JVM, so Gradle and Loom need **JDK 25**
+while the project pins the target toolchain (21 for 1.21.x, 25 for 26.x).
+Never run `./gradlew` directly: it would put caches back on the system drive.
 
 - A row in `version.txt` counts as supported only after `./gradlew build` has
   actually passed on that combination.

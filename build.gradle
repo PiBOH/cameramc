@@ -44,7 +44,9 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${mcVersion}"
-    mappings "net.fabricmc:yarn:${pin('yarn_mappings')}:v2"
+    // The sources are written against the official (Mojang) names, the same names
+    // the unobfuscated 26.x branches use, so no Yarn remapping is involved.
+    mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${pin('fabric_loader_version')}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${pin('fabric_api_version')}"
 }
@@ -63,7 +65,7 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = javaVersion
-    options.compilerArgs.addAll(['-Xmaxerrs', '4000'])
+    options.compilerArgs.addAll(['-Xmaxerrs', '400'])
 }
 
 processResources {

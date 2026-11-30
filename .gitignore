@@ -24,3 +24,8 @@ classes/
 /forge/build/
 /build/
 /treegen/
+
+# Everything the build writes lives here: Gradle home, caches, Loom caches,
+# dev run directory. Nothing is installed on the system drive.
+/.ignore/
+/compile.log
