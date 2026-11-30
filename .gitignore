@@ -28,5 +28,6 @@ classes/
 # Everything the build writes lives here: Gradle home, caches, Loom caches,
 # dev run directory. Nothing is installed on the system drive.
 /.ignore/
+/.freebuff/
 /compile.log
 /build-run.log
