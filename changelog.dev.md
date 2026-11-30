@@ -78,5 +78,50 @@ One entry per release or per porting milestone, newest first.
     pipeline or the render pass.
   - the post-processing chain (`PostShadersHelper`, `ShaderInstance`-based) became render targets plus
     pipelines, which is the single largest remaining piece.
-- The access widener is empty on purpose: entries are re-added one at a time, each verified against
-  1.21.11.
+- The access widener now carries only entries that were checked against 1.21.11: the
+  `GameRenderer` camera/post-effect/distance fields and the `LevelRenderer` frustum fields the feed
+  renderer swaps to draw a second view. Both classpaths resolve from Loom; an entry that resolves to
+  nothing is still the fastest way to lose the whole Minecraft classpath, so entries are added one
+  at a time.
+
+### 1.21.11 render engine: what actually changed
+
+Measured against the mapped jar with `javap`, not guessed:
+
+| Before | 1.21.11 |
+| --- | --- |
+| `RenderType.create(name, format, mode, size, …, CompositeState)` | `RenderType` is built from a `RenderSetup` (pipeline, texture bindings, layering, output target, outline) and a `RenderPipeline` built with `RenderPipeline.builder()` |
+| `ShaderInstance`, `ShaderStateShard` | gone; a pipeline names `assets/<ns>/shaders/core/*.json` through `withVertexShader` / `withFragmentShader` and declares samplers and uniforms |
+| `GlStateManager` for blend/depth/cull | the pipeline (`withBlend`, `withDepthTestFunction`, `withCull`, `withColorWrite`, `withDepthWrite`) |
+| `RenderSystem.setShaderTexture`, `setShader` | texture bindings in the `RenderSetup`; samplers are declared on the pipeline |
+| `RenderSystem` shader uniforms, fog and light arrays | `GpuBufferSlice` uniform buffers (`setShaderFog`, `setShaderLights`, `setProjectionMatrix`) |
+| `LevelRenderer.translucentTarget`, `weatherTarget`, `itemEntityTarget`, … | one `LevelTargetBundle` of `ResourceHandle<RenderTarget>` (`translucent`, `itemEntity`, `particles`, `weather`, `clouds`, `entityOutline`) |
+| `PostChain.process(float)` | `PostChain.addToFrame(FrameGraphBuilder, width, height, TargetBundle)` |
+| `net.minecraft.client.renderer.ShaderInstance` | `net.minecraft.client.renderer.ShaderManager` + `ShaderDefines` |
+
+A few renames outside the GPU layer, applied in the same pass and safe to reuse when the older
+branches are opened:
+
+| Before | 1.21.11 |
+| --- | --- |
+| `level.isClientSide` (field) | `level.isClientSide()` |
+| `camera.entity` | `camera.entity()` |
+| `gameRenderer.mainCamera` | `gameRenderer.getMainCamera()` |
+| `minecraft.getTimer()` | `minecraft.getDeltaTracker()` (`DeltaTracker`) |
+| `camera.setRotation/setPosition` (protected) | still protected; reached through the access widener or a subclass |
+| `InteractionResult.sidedSuccess(client)` | `client ? InteractionResult.SUCCESS : InteractionResult.CONSUME` |
+| `InteractionResultHolder<ItemStack>` | `InteractionResult` (the holder class is gone) |
+| `CompoundTag.putUUID/getUUID/hasUUID` | `vista.util.NbtUtils` (four-int array form) |
+| `Direction.getNormal()` | `Direction.getUnitVec3()` / `getUnitVec3i()` |
+| `Minecraft.ON_OSX` | `Util.getPlatform() == Util.OS.OSX` |
+| `RenderType.lines()` | `RenderTypes.lines()` |
+
+### Repository and release model
+
+- The repository is public by owner decision. `LICENSE.md` still forbids redistribution published
+  elsewhere, so no jar goes to Modrinth, CurseForge or the GitHub releases page.
+- `releases` is **one** branch for every version of the mod: `releases/<mod version>/vista-<mod
+  version>+<minecraft>.jar`, one jar per Minecraft version in the same folder, written only by
+  `.github/workflows/release.yml`.
+- `.website/` on `main` is the site; `.github/workflows/pages.yml` mirrors it onto `gh-pages` and
+  GitHub Pages serves it.

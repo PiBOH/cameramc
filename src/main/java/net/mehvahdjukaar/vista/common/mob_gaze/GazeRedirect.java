@@ -78,7 +78,7 @@ public final class GazeRedirect {
 
     @Nullable
     public static ScreenGaze findWatcherThroughScreens(Level level, Entity watched) {
-        if (level.isClientSide) return null;
+        if (level.isClientSide()) return null;
         boolean cameraNear = hasCameraNear(level, watched.blockPosition());
         for (Player player : level.players()) {
             boolean onlyReachableByCamera = player.distanceToSqr(watched) > MAX_DISTANCE * MAX_DISTANCE;
@@ -144,7 +144,7 @@ public final class GazeRedirect {
             if (hit.getDirection() != facing) return null;
 
             Vec3 worldHit = SableCompat.projectOutOfSubLevel(level, hit.getLocation());
-            Vec3 localNormal = Vec3.atLowerCornerOf(facing.getNormal());
+            Vec3 localNormal = facing.getUnitVec3();
             Vec3 normal = SableCompat.projectOutOfSubLevel(level, hit.getLocation().add(localNormal))
                     .subtract(worldHit).normalize();
             Vec3 reflectedDir = dir.subtract(normal.scale(2 * dir.dot(normal))).normalize();
@@ -166,7 +166,7 @@ public final class GazeRedirect {
     private static Ray cameraRayThroughScreen(Level level, TVBlockEntity tv, Vec3 screenHit) {
         UUID feed = tv.getViewingFeedId();
         if (feed == null) return null;
-        if (!(BroadcastManager.getInstance(level).getBroadcast(feed, level.isClientSide)
+        if (!(BroadcastManager.getInstance(level).getBroadcast(feed, level.isClientSide())
                 instanceof ViewFinderBlockEntity camera)) {
             return null;
         }

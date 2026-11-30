@@ -55,7 +55,7 @@ public record SyncViewFinderPacket(
             return;
         }
         //trusted
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             viewFinder.setTrustedInternalAttributes(this.localRot, this.zoomLevel, this.locked);
             if (stopControlling) {
                 viewFinder.setCurrentUser(null);

@@ -112,7 +112,7 @@ public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, 
     @Override
     protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
         if (id == 1) {
-            if (level.isClientSide) {
+            if (level.isClientSide()) {
                 if (level.getBlockEntity(pos) instanceof TVBlockEntity tile) {
                     tile.endermanLook.onBlockEvent(param);
                     return true;

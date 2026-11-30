@@ -3,6 +3,7 @@ package net.mehvahdjukaar.vista.common.view_finder;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.vista.common.block.IOneUserInteractable;
 import net.mehvahdjukaar.vista.common.block.ItemDisplayTile;
+import net.mehvahdjukaar.vista.util.NbtUtils;
 import net.mehvahdjukaar.vista.util.OrientationRig;
 import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
@@ -100,7 +101,7 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        this.myUUID = tag.getUUID("UUID");
+        this.myUUID = NbtUtils.getUUID(tag, "UUID");
         this.locked = tag.getBoolean("locked");
         this.setZoomLevel(tag.getInt("zoom"));
         this.powerLevelWantedZoom = tag.getInt("power_level_zoom");
@@ -130,7 +131,7 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         // wanted, not interpolated: the rig only catches up on tick and the chunk might not be ticking
         tag.put("orientation", ExtraCodecs.QUATERNIONF.encodeStart(NbtOps.INSTANCE,
                 orientation.getWantedRotation()).getOrThrow());
-        tag.putUUID("UUID", this.myUUID);
+        NbtUtils.putUUID(tag, "UUID", this.myUUID);
         tag.putBoolean("locked", this.locked);
         tag.putInt("zoom", this.zoom);
         tag.putInt("power_level_zoom", this.powerLevelWantedZoom);

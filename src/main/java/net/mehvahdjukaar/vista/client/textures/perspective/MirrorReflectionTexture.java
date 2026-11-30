@@ -112,7 +112,7 @@ public class MirrorReflectionTexture extends PerspectiveTexture {
         Direction dir = mirror.getBlockState().getValue(MirrorBlock.FACING);
         BlockPos pos = mirror.getBlockPos();
         double recession = MirrorBlock.surfaceRecession(mirror.getBlockState());
-        Vec3 normal = Vec3.atLowerCornerOf(dir.getNormal());
+        Vec3 normal = dir.getUnitVec3();
 
         Vec3 worldUp = new Vec3(0, 1, 0);
         Vec3 camRight = normal.cross(worldUp).normalize();

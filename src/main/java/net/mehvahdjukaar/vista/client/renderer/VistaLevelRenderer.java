@@ -226,7 +226,7 @@ public class VistaLevelRenderer {
         }
 
         Camera camera = acquireDummyCamera(depth);
-        Camera mainCamera = mc.gameRenderer.mainCamera;
+        Camera mainCamera = mc.gameRenderer.getMainCamera();
         mc.gameRenderer.mainCamera = camera;
 
         // save old state
@@ -253,7 +253,7 @@ public class VistaLevelRenderer {
                 textureRecursionDepth, textureParentChain));
 
         try {
-            float partialTicks = mc.getTimer().getGameTimeDeltaPartialTick(true);
+            float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
             cameraSetup.setup(camera, partialTicks);
 
             canvas.bindWrite(true);
@@ -288,7 +288,7 @@ public class VistaLevelRenderer {
                 RenderSystem.disableBlend();
                 RenderSystem.disableDepthTest();
                 RenderSystem.resetTextureMatrix();
-                DeltaTracker deltaTracker = mc.getTimer();
+                DeltaTracker deltaTracker = mc.getDeltaTracker();
                 mc.gameRenderer.postEffect.process(deltaTracker.getGameTimeDeltaTicks());
             }
         } finally {
@@ -327,7 +327,7 @@ public class VistaLevelRenderer {
     //same as game renderer render level but simplified
     private static void renderLevel(Minecraft mc, RenderTarget target, Camera camera, float fov,
                                     @Nullable Matrix4f customProjection) {
-        DeltaTracker deltaTracker = mc.getTimer();
+        DeltaTracker deltaTracker = mc.getDeltaTracker();
         GameRenderer gr = mc.gameRenderer;
         LevelRenderer lr = mc.levelRenderer;
         Matrix4f oldProjectionMatrix = new Matrix4f(RenderSystem.getProjectionMatrix());

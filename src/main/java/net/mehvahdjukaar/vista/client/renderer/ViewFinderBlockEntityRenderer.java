@@ -17,6 +17,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.Identifier;
@@ -186,7 +187,7 @@ public class ViewFinderBlockEntityRenderer implements BlockEntityRenderer<ViewFi
             Vec3 pos = ray.origin().subtract(Vec3.atLowerCornerOf(tile.getBlockPos()));
             poseStack.translate(pos.x, pos.y, pos.z);
             PoseStack.Pose pose = poseStack.last();
-            VertexConsumer vc = bufferSource.getBuffer(RenderType.lines());
+            VertexConsumer vc = bufferSource.getBuffer(RenderTypes.lines());
             vc.addVertex(pose, 0, 0, 0)
                     .setColor(255, 0, 255, 255)
                     .setNormal(pose, 0, 1, 0);

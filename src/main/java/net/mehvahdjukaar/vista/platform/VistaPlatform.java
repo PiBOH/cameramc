@@ -40,6 +40,11 @@ public final class VistaPlatform {
         return new Loader();
     }
 
+    /** Same as {@link #platform()}, kept for the call sites the port inherited. */
+    public static Loader getPlatform() {
+        return platform();
+    }
+
     public record PhysicalSide(boolean isClient) {
         public boolean isDedicatedServer() {
             return !isClient;

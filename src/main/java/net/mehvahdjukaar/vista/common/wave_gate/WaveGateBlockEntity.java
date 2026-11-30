@@ -10,6 +10,7 @@ import net.mehvahdjukaar.vista.common.broadcast.LevelBEBroadcastLocation;
 import net.mehvahdjukaar.vista.common.cassette.IBroadcastSource;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
+import net.mehvahdjukaar.vista.util.NbtUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -68,7 +69,7 @@ public class WaveGateBlockEntity extends BlockEntity implements IScreenProvider,
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.myUUID = tag.getUUID("UUID");
+        this.myUUID = NbtUtils.getUUID(tag, "UUID");
         this.setUrl(tag.getString("url"));
         if (level != null) this.ensureLinked(level, LevelBEBroadcastLocation.of(this));
     }
@@ -76,7 +77,7 @@ public class WaveGateBlockEntity extends BlockEntity implements IScreenProvider,
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putUUID("UUID", myUUID);
+        NbtUtils.putUUID(tag, "UUID", myUUID);
         tag.putString("url", url);
     }
 

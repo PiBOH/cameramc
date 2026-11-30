@@ -37,13 +37,13 @@ public class HollowCassetteItem extends Item implements  ITvCassette {
         Level level = context.getLevel();
         BlockEntity be = level.getBlockEntity(context.getClickedPos());
         if (be instanceof IBroadcastSource feed) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
 
                 ItemStack stack = context.getItemInHand();
                 stack.set(VistaMod.LINKED_FEED_COMPONENT.get(), feed.getBroadcastUUID());
                 level.playSound(null, context.getClickedPos(), VistaMod.CASSETTE_LINK_SOUND.get(), SoundSource.PLAYERS, 1, 1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
         return super.useOn(context);
     }

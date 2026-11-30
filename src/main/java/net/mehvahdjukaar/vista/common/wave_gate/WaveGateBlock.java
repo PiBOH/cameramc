@@ -124,7 +124,7 @@ public class WaveGateBlock extends WaterBlock implements EntityBlock {
             if (player instanceof ServerPlayer serverPlayer) {
                 Utils.openGuiIfPossible(tile, serverPlayer, stack, hitResult.getDirection(), hitResult.getLocation());
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }

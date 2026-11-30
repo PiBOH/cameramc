@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.vista.common.mirror;
 
+import net.mehvahdjukaar.vista.util.NbtUtils;
 import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ public class MirrorBlockEntity extends BlockEntity {
     @Override
     public void setChanged() {
         super.setChanged();
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
         }
     }
@@ -62,8 +63,8 @@ public class MirrorBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.hasUUID("id")) {
-            this.id = tag.getUUID("id");
+        if (NbtUtils.hasUUID(tag, "id")) {
+            this.id = NbtUtils.getUUID(tag, "id");
         }
         this.connectedMirrorsAmount = new Vec2i(
                 Math.max(1, tag.getInt("ConnectionWidth")),
@@ -73,7 +74,7 @@ public class MirrorBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putUUID("id", id);
+        NbtUtils.putUUID(tag, "id", id);
         tag.putInt("ConnectionWidth", connectedMirrorsAmount.x());
         tag.putInt("ConnectionHeight", connectedMirrorsAmount.y());
     }

@@ -75,11 +75,11 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
         LOD lod = LOD.at(blockEntity);
         if (!onSubLevel && lod.isPlaneCulled(dir, (float) (0.5 - recession), 1.5f, 0f)) return;
 
-        Vec3 normal = Vec3.atLowerCornerOf(dir.getNormal());
+        Vec3 normal = dir.getUnitVec3();
         Vec3 planePoint = Vec3.atCenterOf(blockEntity.getBlockPos()).add(normal.scale(0.5 - recession));
 
         Minecraft mc = Minecraft.getInstance();
-        Camera mainCamera = mc.gameRenderer.mainCamera;
+        Camera mainCamera = mc.gameRenderer.getMainCamera();
         Vec3 eyeLocal = SableCompatClient.projectIntoSubLevel(blockEntity, mainCamera.getPosition(), partialTick);
         MirrorReflection reflection = MirrorReflection.compute(planePoint, normal, eyeLocal);
 

@@ -67,7 +67,7 @@ public class ItemDisplayTile extends BlockEntity implements Container {
     public void setItem(int slot, ItemStack stack) {
         items.set(0, stack);
         setChanged();
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
         }
     }
@@ -120,7 +120,7 @@ public class ItemDisplayTile extends BlockEntity implements Container {
 
     /** Drops the displayed item at the block, used when the block is broken. */
     public void dropDisplayedItem() {
-        if (level != null && !level.isClientSide && !isEmpty()) {
+        if (level != null && !level.isClientSide() && !isEmpty()) {
             net.minecraft.world.Containers.dropItemStack(level, getBlockPos().getX(), getBlockPos().getY(),
                     getBlockPos().getZ(), getDisplayedItem());
             clearContent();

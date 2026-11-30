@@ -78,7 +78,7 @@ public class VistaRenderTypes extends RenderType {
         ShaderInstance shader = VistaModClient.CAMERA_VIEW_SHADER.get();
         shader.safeGetUniform("SpriteDimensions").set(key.frameW, key.frameH);
         shader.safeGetUniform("OverlayIndex").set(key.overlay.ordinal());
-        float pt = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float pt = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         //float max = 24000;
         //float myTime = ((Minecraft.getInstance().level.getGameTime() % max) + pt)/max;
         //shader.safeGetUniform("Time").set(myTime);

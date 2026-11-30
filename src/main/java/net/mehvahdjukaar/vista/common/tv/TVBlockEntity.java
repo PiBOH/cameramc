@@ -189,7 +189,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (stack.is(Items.CLOCK)) {
             this.showsTime = !this.showsTime;
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide());
         }
 
         //toggle pause
@@ -197,7 +197,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (!isEmpty && powered && pauseClick) {
             this.paused = !this.paused;
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide());
         }
 
         if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
@@ -212,7 +212,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             this.level.addFreshEntity(itemEntity);
             this.clearContent();
             this.setChanged();
-            return InteractionResult.sidedSuccess(this.level.isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide());
         }
 
         //add item
@@ -253,7 +253,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (VistaPlatform.getPlatform().isFabric()) {
             ServerCameraChunkManager.untrackTv(this);
         }
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             this.videoSource.updateAudio(this, false);
             this.tickNearbyDancers(false);
         }
@@ -320,7 +320,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         //both sides
 
         // energy lives on the server only, the client just reads the synced powered flag
-        if (!world.isClientSide && CommonConfigs.doesTvConsumeForgeEnergy()) {
+        if (!world.isClientSide() && CommonConfigs.doesTvConsumeForgeEnergy()) {
             VistaPlatStuff.tickEnergy(tv);
         }
         if (powered) {
@@ -331,7 +331,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         }
 
         tv.wasScreenOn = powered;
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             boolean playing = tv.isPlaying();
             tv.videoSource.updateAudio(tv, playing);
             tv.tickNearbyDancers(playing);
@@ -395,7 +395,7 @@ public class TVBlockEntity extends ItemDisplayTile {
         if (this.isPaused() || !this.getBlockState().getValue(TVBlock.POWER_STATE).isOn()) {
             return null;
         }
-        if (level != null && level.isClientSide) {
+        if (level != null && level.isClientSide()) {
             return this.videoSource instanceof IBroadcastSource bc ? bc.getBroadcastUUID() : null;
         } else {
             if (!hasEnergy()) return null;

@@ -10,6 +10,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -91,7 +92,7 @@ public class FeedConnectionDebugRenderer implements DebugRenderer.SimpleDebugRen
         double g = d + (double) 1.0F + (double) 4.0F * bias;
         double h = e + (double) 1.0F + (double) 4.0F * bias;
         double i = f + (double) 1.0F + (double) 4.0F * bias;
-        LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.lines()), d, e, f, g, h, i, red, green, blue, 0.4F);
+        LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderTypes.lines()), d, e, f, g, h, i, red, green, blue, 0.4F);
     }
 
 

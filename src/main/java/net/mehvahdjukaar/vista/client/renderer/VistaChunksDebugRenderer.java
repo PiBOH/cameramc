@@ -12,6 +12,7 @@ import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -41,7 +42,7 @@ public class VistaChunksDebugRenderer implements DebugRenderer.SimpleDebugRender
         int pcz = (int) Math.floor(camZ) >> 4;
         int viewDist = mc.options.renderDistance().get();
 
-        VertexConsumer lines = buf.getBuffer(RenderType.lines());
+        VertexConsumer lines = buf.getBuffer(RenderTypes.lines());
 
         MinecraftServer server = VistaPlatform.getCurrentServer();
         ServerLevel sl = (server != null) ? server.getLevel(mc.level.dimension()) : null;

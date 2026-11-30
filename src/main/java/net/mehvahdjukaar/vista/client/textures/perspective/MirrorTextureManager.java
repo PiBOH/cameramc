@@ -65,7 +65,7 @@ public class MirrorTextureManager {
     }
 
     public static int distanceLod(MirrorBlockEntity mirror) {
-        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera;
+        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
         if (SableCompatClient.isOnSubLevel(mirror)) {
             return distanceLod(SableCompatClient.projectIntoSubLevel(mirror, camera.getPosition()), mirror.getBlockPos());
         }
