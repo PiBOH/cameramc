@@ -29,3 +29,4 @@ classes/
 # dev run directory. Nothing is installed on the system drive.
 /.ignore/
 /compile.log
+/build-run.log
