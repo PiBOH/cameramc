@@ -7,17 +7,17 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class PictureTapeReelWidget extends AbstractWidget {
 
-    private static final ResourceLocation REEL_BACKGROUND = VistaMod.res("picture_tape/reel_background");
-    private static final ResourceLocation REEL_FOREGROUND = VistaMod.res("picture_tape/reel_foreground");
-    private static final ResourceLocation REEL_NEW = VistaMod.res("picture_tape/reel_new");
-    private static final ResourceLocation REEL_LEFT = VistaMod.res("picture_tape/reel_left");
-    private static final ResourceLocation REEL_RIGHT = VistaMod.res("picture_tape/reel_right");
+    private static final Identifier REEL_BACKGROUND = VistaMod.res("picture_tape/reel_background");
+    private static final Identifier REEL_FOREGROUND = VistaMod.res("picture_tape/reel_foreground");
+    private static final Identifier REEL_NEW = VistaMod.res("picture_tape/reel_new");
+    private static final Identifier REEL_LEFT = VistaMod.res("picture_tape/reel_left");
+    private static final Identifier REEL_RIGHT = VistaMod.res("picture_tape/reel_right");
 
     private static final int REEL_W = 40;
     private static final int REEL_H = 52;
@@ -97,7 +97,7 @@ public class PictureTapeReelWidget extends AbstractWidget {
             int cy = getY();
             if (cx + REEL_W < getX() || cx > getX() + width) continue;
 
-            ResourceLocation base = i == filled ? REEL_NEW : REEL_BACKGROUND;
+            Identifier base = i == filled ? REEL_NEW : REEL_BACKGROUND;
             g.blitSprite(base, cx, cy, REEL_W, REEL_H);
             if (i < filled) {
                 PictureTapeRenderers.render(g, menu.getTapeContent().getItem(i), cx + 1, cy + 7, 38); //frame hides the bleed

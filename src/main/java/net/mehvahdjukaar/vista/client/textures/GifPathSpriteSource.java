@@ -14,7 +14,7 @@ import net.minecraft.client.resources.metadata.animation.AnimationFrame;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceMetadata;
@@ -56,7 +56,7 @@ public class GifPathSpriteSource implements SpriteSource {
     public void run(ResourceManager resourceManager, SpriteSource.Output output) {
         FileToIdConverter fileToIdConverter = new FileToIdConverter("textures/" + this.sourcePath, ".gif");
         fileToIdConverter.listMatchingResources(resourceManager).forEach((resourceLocation, resource) -> {
-            ResourceLocation id = fileToIdConverter.fileToId(resourceLocation).withPrefix(this.idPrefix);
+            Identifier id = fileToIdConverter.fileToId(resourceLocation).withPrefix(this.idPrefix);
             Optional<Resource> optional = resourceManager.getResource(resourceLocation);
             if (optional.isEmpty()) {
                 VistaMod.LOGGER.warn("Unable to find texture {}", id);
@@ -73,7 +73,7 @@ public class GifPathSpriteSource implements SpriteSource {
     }
 
 
-    public static @Nullable SpriteContents loadGifContent(ResourceLocation id, Resource resource) {
+    public static @Nullable SpriteContents loadGifContent(Identifier id, Resource resource) {
         try (InputStream inputStream = resource.open();
              ImageInputStream imageStream = ImageIO.createImageInputStream(inputStream)) {
 

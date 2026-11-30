@@ -53,7 +53,28 @@ One entry per release or per porting milestone, newest first.
   replacement yet; they are render-framework sized pieces, not shims.
 - The two config files are rewritten on `VistaConfig` (dotted JSON keys, `Supplier`-shaped settings,
   ranges enforced on read and write). The in-game settings screen is gone with `ConfigScreenExtensions`.
-- The tree does not compile yet. `./gradlew compileJava` still stops at the 400-error cap, and the
-  remaining errors are the framework pieces above plus 1.21.11 API drift (item model definitions, GPU
-  render pipeline, `NativeImage` changes). The access widener is empty on purpose: entries are
-  re-added one at a time, each verified against 1.21.11.
+- 1.21.11 renamed or moved a set of classes the whole tree used. These are mechanical and already
+  applied (single `sed` pass, no behaviour change), but they are also the reason no old branch can be
+  cherry-picked onto this one:
+
+  | before | 1.21.11 |
+  | --- | --- |
+  | `net.minecraft.resources.ResourceLocation` | `net.minecraft.resources.Identifier` |
+  | `net.minecraft.Util` | `net.minecraft.util.Util` |
+  | `net.minecraft.client.renderer.RenderType` | `net.minecraft.client.renderer.rendertype.RenderType` |
+  | `net.minecraft.client.player.Input` | `net.minecraft.world.entity.player.Input` |
+
+  `RenderTypes` (the vanilla factory) moved with it, `ItemInteractionResult` no longer exists, and
+  `SpriteSourceType` moved out of the sprite-source package.
+- The tree does not compile yet, but the errors are no longer classpath noise: the count went from 77
+  to 54 failing files once the renames landed, and the biggest file went from 42 to about a dozen
+  errors. What is left needs judgement, not search and replace:
+  - `ShaderInstance` and `ShaderStateShard` are gone; 1.21.11 talks about `com.mojang.blaze3d.pipeline.RenderPipeline`
+    (a `RenderType` is now built from one). Every custom render type in `VistaRenderTypes`,
+    `TvScreenVertexConsumers` and `FabulousDeferredState` has to be re-expressed this way.
+  - `GlStateManager` is no longer the way to touch GL state; the calls that used it have to move to the
+    pipeline or the render pass.
+  - the post-processing chain (`PostShadersHelper`, `ShaderInstance`-based) became render targets plus
+    pipelines, which is the single largest remaining piece.
+- The access widener is empty on purpose: entries are re-added one at a time, each verified against
+  1.21.11.

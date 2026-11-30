@@ -16,7 +16,7 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -51,7 +51,7 @@ public class WebUrlVideoSource implements IVideoSource {
         }
 
         if (state == MediaStatus.FAILED) {
-            ResourceLocation errorScreen = errorScreen(texture.getError());
+            Identifier errorScreen = errorScreen(texture.getError());
             if (errorScreen != null) {
                 return TvScreenVertexConsumers.getErrorVc(buffer, pixelEffectRes, errorScreen, switchAnim);
             }
@@ -84,7 +84,7 @@ public class WebUrlVideoSource implements IVideoSource {
             return TvScreenVertexConsumers.getAudioOnlyVc(buffer, pixelEffectRes, videoAnimationTick, overlay, switchAnim);
         }
 
-        ResourceLocation textureId = texture.getTextureLocation();
+        Identifier textureId = texture.getTextureLocation();
 
         return TvScreenVertexConsumers.getSingleTextureVC(buffer, textureId, overlay, pixelEffectRes, switchAnim, staticAnim);
 
@@ -112,7 +112,7 @@ public class WebUrlVideoSource implements IVideoSource {
     }
 
     @Nullable
-    private static ResourceLocation errorScreen(MediaError error) {
+    private static Identifier errorScreen(MediaError error) {
         return switch (error) {
             case FORBIDDEN -> VistaModClient.FORBIDDEN_SCREEN;
             case NOT_FOUND -> VistaModClient.NOT_FOUND_SCREEN;

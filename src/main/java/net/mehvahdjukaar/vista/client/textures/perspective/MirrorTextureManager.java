@@ -11,7 +11,7 @@ import net.mehvahdjukaar.vista.integration.sable.SableCompatClient;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,9 +23,9 @@ public class MirrorTextureManager {
     private static final Map<String, Pending> PENDING = new HashMap<>();
 
     @Nullable
-    private static AdaptiveUpdateScheduler<ResourceLocation> scheduler;
+    private static AdaptiveUpdateScheduler<Identifier> scheduler;
 
-    public static final Supplier<AdaptiveUpdateScheduler<ResourceLocation>> SCHEDULER = () -> {
+    public static final Supplier<AdaptiveUpdateScheduler<Identifier>> SCHEDULER = () -> {
         if (scheduler == null) {
             scheduler = AdaptiveUpdateScheduler.builder()
                     .maxUpdatesPerSecond(ClientConfigs.MIRROR_MAX_UPDATE_FPS.get())
@@ -92,7 +92,7 @@ public class MirrorTextureManager {
         int w = scaledResolution(screenSize.x(), 0, lod);
         int h = scaledResolution(screenSize.y(), 0, lod);
         // size is part of the id, so crossing a LOD band just resolves to a different cached texture
-        ResourceLocation textureId = VistaMod.res(
+        Identifier textureId = VistaMod.res(
                 "mirror_" + uuid + "_" + w + "x" + h);
         return DynamicTextureRenderer.requestTexture(textureId, () ->
                 new MirrorReflectionTexture(textureId, w, h, uuid, 0, List.of()));
@@ -104,7 +104,7 @@ public class MirrorTextureManager {
         int w = scaledResolution(screenSize.x(), depth, 0);
         int h = scaledResolution(screenSize.y(), depth, 0);
         String name = "mirror_chain_" + chainKey(uuid, parentChain) + "_" + w + "x" + h + "_d" + depth;
-        ResourceLocation textureId = VistaMod.res(name);
+        Identifier textureId = VistaMod.res(name);
         final List<UUID> capturedChain = List.copyOf(parentChain);
         return DynamicTextureRenderer.requestTexture(textureId, () ->
                 new MirrorReflectionTexture(textureId, w, h, uuid, depth, capturedChain));

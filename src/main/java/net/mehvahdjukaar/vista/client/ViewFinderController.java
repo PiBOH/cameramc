@@ -8,12 +8,12 @@ import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.Input;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -294,7 +294,7 @@ public class ViewFinderController {
 
     private static void setupPostShaders() {
         if (isActive()) {
-            ResourceLocation lensShader = viewFinder.getLensShader();
+            Identifier lensShader = viewFinder.getLensShader();
             PostShadersHelper.toggleEffect(lensShader, LENSES_GROUP);
         } else {
             PostShadersHelper.toggleEffect(null, LENSES_GROUP);

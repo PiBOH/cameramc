@@ -5,7 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +15,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class PaintingTapeEntryRenderer implements TapeEntryRenderer {
 
-    private static final ResourceLocation FALLBACK_TEXTURE =
-            ResourceLocation.withDefaultNamespace("textures/item/painting.png");
+    private static final Identifier FALLBACK_TEXTURE =
+            Identifier.withDefaultNamespace("textures/item/painting.png");
 
     @Override
     public boolean matches(ItemStack stack) {
@@ -24,7 +24,7 @@ public class PaintingTapeEntryRenderer implements TapeEntryRenderer {
     }
 
     @Override
-    public ResourceLocation getTexture(ItemStack stack) {
+    public Identifier getTexture(ItemStack stack) {
         PaintingVariant variant = resolveVariant(stack);
         return variant == null ? FALLBACK_TEXTURE : textureOf(variant);
     }
@@ -35,7 +35,7 @@ public class PaintingTapeEntryRenderer implements TapeEntryRenderer {
         return variant == null ? 1 : (float) variant.width() / variant.height();
     }
 
-    private static ResourceLocation textureOf(PaintingVariant variant) {
+    private static Identifier textureOf(PaintingVariant variant) {
         return variant.assetId().withPrefix("textures/painting/").withSuffix(".png");
     }
 
@@ -47,7 +47,7 @@ public class PaintingTapeEntryRenderer implements TapeEntryRenderer {
 
         CustomData data = stack.get(DataComponents.ENTITY_DATA);
         if (data != null) {
-            ResourceLocation id = ResourceLocation.tryParse(data.copyTag().getString("variant"));
+            Identifier id = Identifier.tryParse(data.copyTag().getString("variant"));
             if (id != null) {
                 PaintingVariant stored = registry.get(id);
                 if (stored != null) return stored;

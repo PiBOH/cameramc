@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.client.ui.picture_tape;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -10,7 +10,7 @@ public interface TapeEntryRenderer {
     boolean matches(ItemStack stack);
 
     @Nullable
-    ResourceLocation getTexture(ItemStack stack);
+    Identifier getTexture(ItemStack stack);
 
     /**
      * Width over height of the picture, used to fit it onto a TV screen of a different shape.
@@ -20,7 +20,7 @@ public interface TapeEntryRenderer {
     }
 
     default void render(GuiGraphics graphics, ItemStack stack, int x, int y, int size) {
-        ResourceLocation texture = getTexture(stack);
+        Identifier texture = getTexture(stack);
         if (texture == null) {
             renderUnknown(graphics, stack, x, y, size);
             return;
@@ -29,7 +29,7 @@ public interface TapeEntryRenderer {
     }
 
     // fits the picture inside the square cell the gallery gives it, keeping its own shape
-    static void blitCentered(GuiGraphics graphics, ResourceLocation texture, int x, int y, int size, float aspectRatio) {
+    static void blitCentered(GuiGraphics graphics, Identifier texture, int x, int y, int size, float aspectRatio) {
         int width = size;
         int height = size;
         if (aspectRatio > 1) {

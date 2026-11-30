@@ -7,7 +7,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.sounds.SoundBufferLibrary;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -22,7 +22,7 @@ public class VistaClientPlatStuffImpl {
     public static TvSpeakerSoundInstance createTvSpeakerSound(FFmpegAudioTrack track, Vec3 pos, double startSeconds) {
         return new TvSpeakerSoundInstance(track, pos, startSeconds) {
             @Override
-            public CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary loader, ResourceLocation id, boolean repeatInstantly) {
+            public CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary loader, Identifier id, boolean repeatInstantly) {
                 return CompletableFuture.completedFuture(this);
             }
         };

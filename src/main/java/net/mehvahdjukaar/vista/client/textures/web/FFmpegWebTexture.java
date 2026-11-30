@@ -11,7 +11,7 @@ import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +21,7 @@ public class FFmpegWebTexture extends DynamicTexture implements IWebTexture {
     private static final double AUDIO_RESYNC_THRESHOLD = 0.3;
 
     private final FFmpegMediaSession session;
-    private final ResourceLocation textureLocation;
+    private final Identifier textureLocation;
 
 
     @Nullable
@@ -33,7 +33,7 @@ public class FFmpegWebTexture extends DynamicTexture implements IWebTexture {
     private double videoClockOffset = NOT_STARTED;
     private double audioClockOffset;
 
-    public FFmpegWebTexture(ResourceLocation textureLocation, FFmpegMediaSession session, int width, int height) {
+    public FFmpegWebTexture(Identifier textureLocation, FFmpegMediaSession session, int width, int height) {
         super(width, height, false);
         this.session = session;
         this.textureLocation = textureLocation;
@@ -45,7 +45,7 @@ public class FFmpegWebTexture extends DynamicTexture implements IWebTexture {
     }
 
     @Override
-    public ResourceLocation getTextureLocation() {
+    public Identifier getTextureLocation() {
         return textureLocation;
     }
 

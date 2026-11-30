@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,12 +21,12 @@ public class ScrollBarWidget extends AbstractWidget {
     private static final int DEFAULT_TEXT_COLOR = 0xFFFFFFFF;
 
     private final Orientation orientation;
-    private final ResourceLocation handleSprite;
+    private final Identifier handleSprite;
     private final int handleWidth;
     private final int handleHeight;
 
     @Nullable
-    private ResourceLocation disabledSprite;
+    private Identifier disabledSprite;
     @Nullable
     private BooleanSupplier usableCheck;
     @Nullable
@@ -45,7 +45,7 @@ public class ScrollBarWidget extends AbstractWidget {
     private boolean dragging;
 
     public ScrollBarWidget(Orientation orientation, int x, int y, int width, int height,
-                           ResourceLocation handleSprite, int handleWidth, int handleHeight) {
+                           Identifier handleSprite, int handleWidth, int handleHeight) {
         super(x, y, width, height, Component.empty());
         this.orientation = orientation;
         this.handleSprite = handleSprite;
@@ -53,7 +53,7 @@ public class ScrollBarWidget extends AbstractWidget {
         this.handleHeight = handleHeight;
     }
 
-    public ScrollBarWidget disabledSprite(ResourceLocation sprite) {
+    public ScrollBarWidget disabledSprite(Identifier sprite) {
         this.disabledSprite = sprite;
         return this;
     }
@@ -151,7 +151,7 @@ public class ScrollBarWidget extends AbstractWidget {
 
     @Override
     protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        ResourceLocation sprite = usable() || disabledSprite == null ? handleSprite : disabledSprite;
+        Identifier sprite = usable() || disabledSprite == null ? handleSprite : disabledSprite;
         int hx = handleX();
         int hy = handleY();
         g.blitSprite(sprite, hx, hy, handleWidth, handleHeight);

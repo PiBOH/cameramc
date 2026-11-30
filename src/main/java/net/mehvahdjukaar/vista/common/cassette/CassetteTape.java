@@ -10,18 +10,18 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFileCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 
 import java.util.Optional;
 
-public record CassetteTape(ResourceLocation assetId, int color, Optional<Holder<SoundEvent>> soundEvent,
+public record CassetteTape(Identifier assetId, int color, Optional<Holder<SoundEvent>> soundEvent,
                            Optional<Integer> soundDuration, int comparatorOutput) {
 
     public static final Codec<CassetteTape> DIRECT_CODEC = RecordCodecBuilder.<CassetteTape>create((instance) -> instance.group(
-                    ResourceLocation.CODEC.fieldOf("asset_id").forGetter(CassetteTape::assetId),
+                    Identifier.CODEC.fieldOf("asset_id").forGetter(CassetteTape::assetId),
                     ColorUtils.CODEC.fieldOf("color").forGetter(CassetteTape::color),
                     SoundEvent.CODEC.optionalFieldOf("sound").forGetter(CassetteTape::soundEvent),
                     ExtraCodecs.POSITIVE_INT.optionalFieldOf("sound_duration").forGetter(CassetteTape::soundDuration),
@@ -36,7 +36,7 @@ public record CassetteTape(ResourceLocation assetId, int color, Optional<Holder<
 
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CassetteTape> DIRECT_STREAM_CODEC =
-            StreamCodec.composite(ResourceLocation.STREAM_CODEC, CassetteTape::assetId,
+            StreamCodec.composite(Identifier.STREAM_CODEC, CassetteTape::assetId,
                     ByteBufCodecs.VAR_INT, CassetteTape::color,
                     ByteBufCodecs.optional(SoundEvent.STREAM_CODEC), CassetteTape::soundEvent,
                     ByteBufCodecs.optional(ByteBufCodecs.VAR_INT), CassetteTape::soundDuration,

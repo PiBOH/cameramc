@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client.textures.perspective;
 
 import net.mehvahdjukaar.moonlight.api.client.texture_renderer.RenderableDynamicTexture;
 import net.mehvahdjukaar.vista.client.renderer.LevelRendererFrustumState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -15,7 +15,7 @@ public abstract class PerspectiveTexture extends RenderableDynamicTexture {
     private final UUID associatedUUID;
     private final LevelRendererFrustumState rendererState = new LevelRendererFrustumState();
 
-    protected PerspectiveTexture(ResourceLocation res, int width, int height, UUID id) {
+    protected PerspectiveTexture(Identifier res, int width, int height, UUID id) {
         super(res, width, height, REFRESH_DISPATCH);
         this.associatedUUID = id;
     }

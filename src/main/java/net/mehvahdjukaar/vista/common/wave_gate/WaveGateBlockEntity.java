@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.vista.common.wave_gate;
 
-import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
+import net.mehvahdjukaar.vista.client.IScreenProvider;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.ui.WaveGateScreen;

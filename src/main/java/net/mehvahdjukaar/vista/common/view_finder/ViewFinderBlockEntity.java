@@ -1,9 +1,9 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
 import com.mojang.math.Axis;
-import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
-import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
-import net.mehvahdjukaar.moonlight.api.misc.OrientationRig;
+import net.mehvahdjukaar.vista.common.block.IOneUserInteractable;
+import net.mehvahdjukaar.vista.common.block.ItemDisplayTile;
+import net.mehvahdjukaar.vista.util.OrientationRig;
 import net.mehvahdjukaar.vista.util.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.video_source.IVideoSource;
@@ -20,7 +20,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ExtraCodecs;
@@ -160,7 +160,7 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         return locked;
     }
 
-    public @Nullable ResourceLocation getLensShader() {
+    public @Nullable Identifier getLensShader() {
         return videoSource.getPostShader();
     }
 

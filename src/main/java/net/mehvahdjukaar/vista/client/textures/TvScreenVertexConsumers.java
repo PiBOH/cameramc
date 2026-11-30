@@ -13,9 +13,9 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
@@ -24,9 +24,9 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class TvScreenVertexConsumers {
-    private static final ResourceLocation DUMMY_TEXTURE = VistaMod.res("textures/cassette_tape/color_bars_static.png");
+    private static final Identifier DUMMY_TEXTURE = VistaMod.res("textures/cassette_tape/color_bars_static.png");
 
-    private static final Map<Smile, ResourceLocation> SMILES = Map.of(
+    private static final Map<Smile, Identifier> SMILES = Map.of(
             Smile.HAPPY, VistaModClient.SMILE_SCREEN,
             Smile.NEUTRAL, VistaModClient.NEUTRAL_SCREEN,
             Smile.SAD, VistaModClient.SAD_SCREEN
@@ -49,7 +49,7 @@ public class TvScreenVertexConsumers {
 
     public static VertexConsumer getTapeVC(MultiBufferSource buffer, @NotNull Holder<CassetteTape> tapeHolder, Vec2i scale,
                                            int tickCount, CrtOverlay overlay, IntAnimationState switchAnim) {
-        ResourceLocation tapeTexture = tapeHolder.value().assetId();
+        Identifier tapeTexture = tapeHolder.value().assetId();
         return createAnimatedStripVC(buffer, tapeTexture, scale, tickCount, overlay, switchAnim);
     }
 
@@ -72,7 +72,7 @@ public class TvScreenVertexConsumers {
     }
 
     // full screen error card: black screen with just the symbol
-    public static @NotNull VertexConsumer getErrorVc(MultiBufferSource buffer, Vec2i scale, ResourceLocation screen, IntAnimationState switchAnim) {
+    public static @NotNull VertexConsumer getErrorVc(MultiBufferSource buffer, Vec2i scale, Identifier screen, IntAnimationState switchAnim) {
         return createAnimatedStripVC(buffer, screen, scale, 0, CrtOverlay.NONE, switchAnim);
     }
 
@@ -89,19 +89,19 @@ public class TvScreenVertexConsumers {
         return createAnimatedStripVC(buffer, VistaModClient.BARS_SCREEN, scale, 0, CrtOverlay.NONE, switchAnim);
     }
 
-    public static VertexConsumer getChannelVC(MultiBufferSource buffer, ResourceLocation assetId, Vec2i scale, int tickCount) {
+    public static VertexConsumer getChannelVC(MultiBufferSource buffer, Identifier assetId, Vec2i scale, int tickCount) {
         return createAnimatedStripVC(buffer, assetId, scale, tickCount, CrtOverlay.NONE, IntAnimationState.NO_ANIM);
     }
 
     public static VertexConsumer getSmileTapeVC(MultiBufferSource buffer, LivingEntity player) {
         Smile smile = Smile.fromHealth(player);
-        ResourceLocation id = SMILES.get(smile);
+        Identifier id = SMILES.get(smile);
         Vec2i scale = new Vec2i(12, 12);//always on a 1x1 tv
         return createAnimatedStripVC(buffer, id, scale, player.tickCount, CrtOverlay.NONE, IntAnimationState.NO_ANIM);
     }
 
     private static VertexConsumer createAnimatedStripVC(MultiBufferSource buffer,
-                                                        ResourceLocation id,
+                                                        Identifier id,
                                                         Vec2i scale, int tickCount,
                                                         CrtOverlay overlay,
                                                         IntAnimationState switchAnim) {
@@ -109,7 +109,7 @@ public class TvScreenVertexConsumers {
     }
 
     private static VertexConsumer createProgressStripVC(MultiBufferSource buffer,
-                                                        ResourceLocation id,
+                                                        Identifier id,
                                                         Vec2i scale, int progressPercent,
                                                         CrtOverlay overlay,
                                                         IntAnimationState switchAnim) {
@@ -117,7 +117,7 @@ public class TvScreenVertexConsumers {
     }
 
     private static VertexConsumer createStripVC(MultiBufferSource buffer,
-                                                ResourceLocation id,
+                                                Identifier id,
                                                 Vec2i scale, int value,
                                                 CrtOverlay overlay,
                                                 IntAnimationState switchAnim,
@@ -127,7 +127,7 @@ public class TvScreenVertexConsumers {
             return getNoiseVC(buffer, scale, switchAnim); //missing
         }
 
-        ResourceLocation textureId = animatedStrip.getTextureLocation();
+        Identifier textureId = animatedStrip.getTextureLocation();
         AnimationStripData stripData = animatedStrip.getStripData();
         int frameIndex = directFrameIndex ? progressToFrameIndex(stripData, value) : value;
 
@@ -143,7 +143,7 @@ public class TvScreenVertexConsumers {
     }
 
     public static VertexConsumer getSingleTextureVC(MultiBufferSource buffer,
-                                                    ResourceLocation textureId,
+                                                    Identifier textureId,
                                                     CrtOverlay overlay,
                                                     Vec2i scale,
                                                     IntAnimationState switchAnim,
@@ -152,7 +152,7 @@ public class TvScreenVertexConsumers {
                 overlay, switchAnim, noiseAnim, buffer::getBuffer);
     }
 
-    public static VertexConsumer createVC(ResourceLocation texture,
+    public static VertexConsumer createVC(Identifier texture,
                                           Vec2i scale, float frameW, float frameH,
                                           CrtOverlay overlay,
                                           IntAnimationState switchAnim,

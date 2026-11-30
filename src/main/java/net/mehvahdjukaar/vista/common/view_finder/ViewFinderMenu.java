@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
 import com.google.common.base.Preconditions;
-import net.mehvahdjukaar.moonlight.api.misc.IContainerProvider;
+import net.mehvahdjukaar.vista.common.block.IContainerProvider;
 import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.network.FriendlyByteBuf;

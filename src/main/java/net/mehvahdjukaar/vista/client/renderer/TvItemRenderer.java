@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.moonlight.api.client.ItemStackRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRenderer;
 import net.mehvahdjukaar.vista.client.textures.TvScreenVertexConsumers;
 import net.mehvahdjukaar.vista.common.tv.TVItem;
 import net.minecraft.client.Minecraft;
@@ -15,11 +15,11 @@ import net.minecraft.world.level.block.Block;
 
 import static net.mehvahdjukaar.vista.client.renderer.TvBlockEntityRenderer.addQuad;
 
-public class TvItemRenderer extends ItemStackRenderer {
+public class TvItemRenderer implements BuiltinItemRenderer {
 
     @Override
-    public void renderByItem(ItemStack itemStack, ItemDisplayContext itemDisplayContext, PoseStack poseStack,
-                             MultiBufferSource buffer, int light, int overlay) {
+    public void render(ItemStack itemStack, ItemDisplayContext itemDisplayContext, PoseStack poseStack,
+                       MultiBufferSource buffer, int light, int overlay) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
         renderTvHead(itemStack, itemDisplayContext, poseStack, buffer, light, overlay,

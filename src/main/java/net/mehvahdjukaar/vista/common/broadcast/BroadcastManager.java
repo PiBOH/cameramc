@@ -2,8 +2,8 @@ package net.mehvahdjukaar.vista.common.broadcast;
 
 import com.google.common.collect.HashBiMap;
 import com.mojang.serialization.Codec;
-import net.mehvahdjukaar.moonlight.api.misc.WorldSavedData;
-import net.mehvahdjukaar.moonlight.api.misc.WorldSavedDataType;
+import net.mehvahdjukaar.vista.common.saved_data.WorldSavedData;
+import net.mehvahdjukaar.vista.common.saved_data.WorldSavedDataType;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.common.cassette.IBroadcastSource;
 import net.minecraft.core.UUIDUtil;

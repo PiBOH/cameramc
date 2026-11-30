@@ -9,16 +9,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 public class ViewFinderHud implements LayeredDraw.Layer {
 
-    private static final ResourceLocation BAR_SPRITE = VistaMod.res("hud/bar");
-    private static final ResourceLocation INDICATOR_SPRITE = VistaMod.res("hud/indicator");
-    private static final ResourceLocation LOCKED_INDICATOR_SPRITE = VistaMod.res("hud/lock");
-    private static final ResourceLocation OVERLAY = VistaMod.res("textures/gui/viewfinder_scope.png");
+    private static final Identifier BAR_SPRITE = VistaMod.res("hud/bar");
+    private static final Identifier INDICATOR_SPRITE = VistaMod.res("hud/indicator");
+    private static final Identifier LOCKED_INDICATOR_SPRITE = VistaMod.res("hud/lock");
+    private static final Identifier OVERLAY = VistaMod.res("textures/gui/viewfinder_scope.png");
 
     public static final ViewFinderHud INSTANCE = new ViewFinderHud();
 

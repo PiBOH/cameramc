@@ -1,8 +1,8 @@
 package net.mehvahdjukaar.vista.common.view_finder;
 
 import com.mojang.serialization.MapCodec;
-import net.mehvahdjukaar.moonlight.api.block.IAnalogRotatable;
-import net.mehvahdjukaar.moonlight.api.block.IRotatable;
+import net.mehvahdjukaar.vista.common.block.IAnalogRotatable;
+import net.mehvahdjukaar.vista.common.block.IRotatable;
 import net.mehvahdjukaar.vista.util.RotHlpr;
 import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
 import net.mehvahdjukaar.vista.network.VistaNetwork;

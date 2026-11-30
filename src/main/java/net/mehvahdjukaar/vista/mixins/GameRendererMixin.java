@@ -10,7 +10,7 @@ import net.mehvahdjukaar.vista.client.renderer.VistaLevelRenderer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -30,7 +30,7 @@ public class GameRendererMixin {
     }
 
     @Inject(method = "loadEffect", at = @At("HEAD"), cancellable = true)
-    public void vista$blockNewEffects(ResourceLocation resourceLocation, CallbackInfo ci) {
+    public void vista$blockNewEffects(Identifier resourceLocation, CallbackInfo ci) {
         if (VistaLevelRenderer.isRenderingLiveFeed()) {
             ci.cancel();
         }

@@ -3,10 +3,12 @@ package net.mehvahdjukaar.vista;
 import com.google.common.collect.MapMaker;
 import com.mojang.blaze3d.audio.Channel;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.mehvahdjukaar.moonlight.api.client.CoreShaderContainer;
-import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
+import net.mehvahdjukaar.vista.client.CoreShaderContainer;
 import net.mehvahdjukaar.vista.util.EventCalled;
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
 import net.mehvahdjukaar.vista.platform.Registrar;
 import net.mehvahdjukaar.vista.util.Utils;
@@ -32,18 +34,18 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.mehvahdjukaar.vista.configs.CommonConfigs;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
 import net.mehvahdjukaar.vista.integration.joy_of_painting.CanvasTapeTextures;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.Input;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -58,7 +60,7 @@ import static net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS
 
 public class VistaModClient {
 
-    private static final ResourceLocation SHULKER_SHEET = ResourceLocation.withDefaultNamespace("textures/atlas/shulker_boxes.png");
+    private static final Identifier SHULKER_SHEET = Identifier.withDefaultNamespace("textures/atlas/shulker_boxes.png");
 
     public static final CoreShaderContainer POSTERIZE_SHADER = new CoreShaderContainer(GameRenderer::getPositionTexColorShader);
     public static final CoreShaderContainer CAMERA_VIEW_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
@@ -70,39 +72,39 @@ public class VistaModClient {
     public static final ModelLayerLocation VIEWFINDER_MODEL = loc("viewfinder");
     public static final Material WAVE_EFFECT = new Material(LOCATION_BLOCKS, VistaMod.res("block/wave_gate/wave"));
 
-    public static final ResourceLocation MIRROR_UNDERLAY = VistaMod.res("textures/block/mirror/underlay.png");
-    public static final ResourceLocation MIRROR_OVERLAY = VistaMod.res("textures/block/mirror/overlay.png");
-    public static final ResourceLocation LL_OVERLAY = VistaMod.res("textures/cassette_tape/liveleak.png");
-    public static final ResourceLocation PAUSE_OVERLAY = VistaMod.res("textures/cassette_tape/pause.png");
-    public static final ResourceLocation PAUSE_PLAY_OVERLAY = VistaMod.res("textures/cassette_tape/pause_play.png");
-    public static final ResourceLocation DISCONNECT_OVERLAY = VistaMod.res("textures/cassette_tape/disconnect.png");
-    public static final ResourceLocation LOADING_OVERLAY = VistaMod.res("textures/cassette_tape/loading_dots.png");
-    public static final ResourceLocation BLACK_LOADING_SCREEN = VistaMod.res("loading_dots_black");
-    public static final ResourceLocation RETRYING_SCREEN = VistaMod.res("loading_dots_orange");
+    public static final Identifier MIRROR_UNDERLAY = VistaMod.res("textures/block/mirror/underlay.png");
+    public static final Identifier MIRROR_OVERLAY = VistaMod.res("textures/block/mirror/overlay.png");
+    public static final Identifier LL_OVERLAY = VistaMod.res("textures/cassette_tape/liveleak.png");
+    public static final Identifier PAUSE_OVERLAY = VistaMod.res("textures/cassette_tape/pause.png");
+    public static final Identifier PAUSE_PLAY_OVERLAY = VistaMod.res("textures/cassette_tape/pause_play.png");
+    public static final Identifier DISCONNECT_OVERLAY = VistaMod.res("textures/cassette_tape/disconnect.png");
+    public static final Identifier LOADING_OVERLAY = VistaMod.res("textures/cassette_tape/loading_dots.png");
+    public static final Identifier BLACK_LOADING_SCREEN = VistaMod.res("loading_dots_black");
+    public static final Identifier RETRYING_SCREEN = VistaMod.res("loading_dots_orange");
 
-    public static final ResourceLocation BARS_SCREEN = VistaMod.res("color_bars");
-    public static final ResourceLocation FORBIDDEN_SCREEN = VistaMod.res("forbidden");
-    public static final ResourceLocation NOT_FOUND_SCREEN = VistaMod.res("not_found");
-    public static final ResourceLocation BAD_LINK_SCREEN = VistaMod.res("bad_link");
-    public static final ResourceLocation NO_ENERGY_SCREEN = VistaMod.res("no_power");
-    public static final ResourceLocation AUDIO_ONLY_SCREEN = VistaMod.res("audio_only");
-    public static final ResourceLocation SMILE_SCREEN = VistaMod.res("smile");
-    public static final ResourceLocation NEUTRAL_SCREEN = VistaMod.res("neutral");
-    public static final ResourceLocation SAD_SCREEN = VistaMod.res("sad");
-    public static final ResourceLocation DOWNLOADING_SCREEN = VistaMod.res("download_bar");
+    public static final Identifier BARS_SCREEN = VistaMod.res("color_bars");
+    public static final Identifier FORBIDDEN_SCREEN = VistaMod.res("forbidden");
+    public static final Identifier NOT_FOUND_SCREEN = VistaMod.res("not_found");
+    public static final Identifier BAD_LINK_SCREEN = VistaMod.res("bad_link");
+    public static final Identifier NO_ENERGY_SCREEN = VistaMod.res("no_power");
+    public static final Identifier AUDIO_ONLY_SCREEN = VistaMod.res("audio_only");
+    public static final Identifier SMILE_SCREEN = VistaMod.res("smile");
+    public static final Identifier NEUTRAL_SCREEN = VistaMod.res("neutral");
+    public static final Identifier SAD_SCREEN = VistaMod.res("sad");
+    public static final Identifier DOWNLOADING_SCREEN = VistaMod.res("download_bar");
 
-    public static final ResourceLocation REFRESH_ICON = VistaMod.res("icon/refresh");
+    public static final Identifier REFRESH_ICON = VistaMod.res("icon/refresh");
 
     public static final Material VIEW_FINDER_MATERIAL = new Material(SHULKER_SHEET,
             VistaMod.res("entity/view_finder/viewfinder"));
 
-    public static final Function<Item, ResourceLocation> VIEW_FINDER_LENS_TEXTURES = Util.memoize(item -> {
-        ResourceLocation id = Utils.getID(item);
+    public static final Function<Item, Identifier> VIEW_FINDER_LENS_TEXTURES = Util.memoize(item -> {
+        Identifier id = Utils.getID(item);
         return VistaMod.res("textures/entity/view_finder/lenses/" + id.getPath() + ".png");
     });
 
-    public static final Function<Item, @Nullable ResourceLocation> VIEW_FINDER_LENS_EMISSIVE_TEXTURES = Util.memoize(item -> {
-        ResourceLocation id = Utils.getID(item);
+    public static final Function<Item, @Nullable Identifier> VIEW_FINDER_LENS_EMISSIVE_TEXTURES = Util.memoize(item -> {
+        Identifier id = Utils.getID(item);
         if (id.getPath().equals("spider_head") || id.getPath().equals("dragon_head") || id.getPath().equals("enderman_head")) {
             return VistaMod.res("textures/entity/view_finder/lenses/" + id.getPath() + "_emissive.png");
         }
@@ -177,19 +179,29 @@ public class VistaModClient {
         //init instantly if it's already available without downloading (local binaries or system PATH)
         if (ClientConfigs.canUseFFmpeg()) tryReadyWithoutDownload();
 
-        ClientHelper.addBlockEntityRenderersRegistration(VistaModClient::registerBlockEntityRenderers);
-        ClientHelper.addShaderRegistration(VistaModClient::registerShaders);
-        ClientHelper.addModelLayerRegistration(VistaModClient::registerModelLayers);
-        ClientHelper.addItemColorsRegistration(VistaModClient::registerItemColors);
-        ClientHelper.addItemRenderersRegistration(VistaModClient::registerItemRenderers);
-        ClientHelper.addMenuScreensRegistration(VistaModClient::registerMenuScreens);
+        BlockEntityRendererRegistry.register(VistaMod.TV_TILE.get(), TvBlockEntityRenderer::new);
+        BlockEntityRendererRegistry.register(VistaMod.VIEWFINDER_TILE.get(), ViewFinderBlockEntityRenderer::new);
+        BlockEntityRendererRegistry.register(VistaMod.WAVE_GATE_TILE.get(), WaveGateBlockEntityRenderer::new);
+        BlockEntityRendererRegistry.register(VistaMod.MIRROR_TILE.get(), MirrorBlockEntityRenderer::new);
 
-        ClientHelper.addClientReloadListener(() -> CassetteTexturesManager.INSTANCE, VistaMod.res("gif_manager"));
+        EntityModelLayerRegistry.registerModelLayer(VIEWFINDER_MODEL, ViewFinderBlockEntityRenderer::createMesh);
+
+        BuiltinItemRendererRegistry.INSTANCE.register(VistaMod.TV_ITEM.get(), new TvItemRenderer());
+
+        ColorProviderRegistry.ITEM.register((itemStack, i) -> {
+            if (i == 1) {
+                var tape = itemStack.get(VistaMod.CASSETTE_TAPE_COMPONENT.get());
+                if (tape == null) return -1;
+                return tape.value().color();
+            }
+            return -1;
+        }, VistaMod.CASSETTE.get());
 
         Registrar.registerDynamicResourceProvider(new VistaDynamicResources());
 
-
-        ClientHelper.addClientSetup(VistaModClient::onClientSetup);
+        //TODO: cassette gif reload listener (CassetteTexturesManager) and custom shader loading arrive with
+        // the render pipeline port; the vanilla core shaders above are used meanwhile.
+        onClientSetup();
     }
 
     private static void onClientSetup() {
@@ -197,7 +209,6 @@ public class VistaModClient {
                 VistaMod.res("creative"),
                 (stack, world, entity, s) -> CommonConfigs.isWaveGateCraftable() ? 0 : 1
         );
-        ConfigScreenExtensions.registerShowcase(VistaMod.MOD_ID, TvShowcaseWidget.INSTANCE);
     }
 
     @EventCalled
@@ -223,43 +234,6 @@ public class VistaModClient {
     }
 
 
-    private static void registerItemRenderers(ClientHelper.ItemRendererEvent event) {
-        event.register(VistaMod.TV_ITEM.get(), new TvItemRenderer());
-    }
-
-    private static void registerMenuScreens(ClientHelper.MenuScreenEvent event) {
-        event.register(VistaMod.VIEWFINDER_MENU.get(), ViewFinderScreen::new);
-        event.register(VistaMod.PICTURE_TAPE_MENU.get(), PictureTapeScreen::new);
-    }
-
-    private static void registerItemColors(ClientHelper.ItemColorEvent event) {
-        event.register((itemStack, i) -> {
-            if (i == 1) {
-                var tape = itemStack.get(VistaMod.CASSETTE_TAPE_COMPONENT.get());
-                if (tape == null) return -1;
-                return tape.value().color();
-            }
-            return -1;
-        }, VistaMod.CASSETTE.get());
-    }
-
-    private static void registerBlockEntityRenderers(ClientHelper.BlockEntityRendererEvent event) {
-        event.register(VistaMod.TV_TILE.get(), TvBlockEntityRenderer::new);
-        event.register(VistaMod.VIEWFINDER_TILE.get(), ViewFinderBlockEntityRenderer::new);
-        event.register(VistaMod.WAVE_GATE_TILE.get(), WaveGateBlockEntityRenderer::new);
-        event.register(VistaMod.MIRROR_TILE.get(), MirrorBlockEntityRenderer::new);
-    }
-
-    private static void registerShaders(ClientHelper.ShaderEvent event) {
-        event.register(VistaMod.res("static_noise"), DefaultVertexFormat.NEW_ENTITY, STATIC_SHADER::assign);
-        event.register(VistaMod.res("camera_view"), DefaultVertexFormat.NEW_ENTITY, CAMERA_VIEW_SHADER::assign);
-        event.register(VistaMod.res("mirror_material"), DefaultVertexFormat.NEW_ENTITY, MIRROR_MATERIAL_SHADER::assign);
-        event.register(VistaMod.res("wave_gate"), DefaultVertexFormat.NEW_ENTITY, WAVE_GATE_SHADER::assign);
-    }
-
-    private static void registerModelLayers(ClientHelper.ModelLayerEvent event) {
-        event.register(VIEWFINDER_MODEL, ViewFinderBlockEntityRenderer::createMesh);
-    }
 
     public static void onClientDisconnect() {
         LiveFeedTexturesManager.clear();

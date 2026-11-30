@@ -4,7 +4,7 @@ import com.google.common.base.Suppliers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -16,51 +16,51 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class CassetteTexturesManager extends SimplePreparableReloadListener<Map<ResourceLocation, ResourceLocation>> {
+public class CassetteTexturesManager extends SimplePreparableReloadListener<Map<Identifier, Identifier>> {
     public static final CassetteTexturesManager INSTANCE = new CassetteTexturesManager("textures/cassette_tape");
 
     private final String directory;
-    private final Map<ResourceLocation, Supplier<AnimatedStripTexture>> knowAnimations = new HashMap<>();
+    private final Map<Identifier, Supplier<AnimatedStripTexture>> knowAnimations = new HashMap<>();
 
     protected CassetteTexturesManager(String directory) {
         this.directory = directory;
     }
 
     @Override
-    protected Map<ResourceLocation, ResourceLocation> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected Map<Identifier, Identifier> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         //close all
         for (var texture : knowAnimations.entrySet()) {
             Minecraft.getInstance().getTextureManager().release(makeManagerKey(texture.getKey()));
         }
 
-        Map<ResourceLocation, ResourceLocation> map = new HashMap<>();
+        Map<Identifier, Identifier> map = new HashMap<>();
         FileToIdConverter fileToIdConverter = new FileToIdConverter(directory, ".gif");
 
-        for (Map.Entry<ResourceLocation, Resource> entry : fileToIdConverter.listMatchingResources(resourceManager).entrySet()) {
-            ResourceLocation resourceLocation = entry.getKey();
-            ResourceLocation resourceLocation2 = fileToIdConverter.fileToId(resourceLocation);
+        for (Map.Entry<Identifier, Resource> entry : fileToIdConverter.listMatchingResources(resourceManager).entrySet()) {
+            Identifier resourceLocation = entry.getKey();
+            Identifier resourceLocation2 = fileToIdConverter.fileToId(resourceLocation);
             map.put(resourceLocation2, resourceLocation);
         }
 
         fileToIdConverter = new FileToIdConverter(directory, ".png");
-        for (Map.Entry<ResourceLocation, Resource> entry : fileToIdConverter.listMatchingResources(resourceManager).entrySet()) {
-            ResourceLocation resourceLocation = entry.getKey();
-            ResourceLocation resourceLocation2 = fileToIdConverter.fileToId(resourceLocation);
+        for (Map.Entry<Identifier, Resource> entry : fileToIdConverter.listMatchingResources(resourceManager).entrySet()) {
+            Identifier resourceLocation = entry.getKey();
+            Identifier resourceLocation2 = fileToIdConverter.fileToId(resourceLocation);
             map.put(resourceLocation2, resourceLocation);
         }
         return map;
     }
 
-    private @NotNull ResourceLocation makeManagerKey(ResourceLocation id) {
+    private @NotNull Identifier makeManagerKey(Identifier id) {
         return id.withPrefix(this.directory + "/");
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, ResourceLocation> object, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, Identifier> object, ResourceManager resourceManager, ProfilerFiller profiler) {
         TextureManager manager = Minecraft.getInstance().getTextureManager();
         for (var entry : object.entrySet()) {
-            ResourceLocation id = entry.getKey();
-            ResourceLocation resLoc = entry.getValue();
+            Identifier id = entry.getKey();
+            Identifier resLoc = entry.getValue();
             try {
                 knowAnimations.put(
                         id, Suppliers.memoize(() -> {
@@ -77,7 +77,7 @@ public class CassetteTexturesManager extends SimplePreparableReloadListener<Map<
     }
 
     @Nullable
-    public AnimatedStripTexture getAnimatedTexture(ResourceLocation id) {
+    public AnimatedStripTexture getAnimatedTexture(Identifier id) {
         return knowAnimations.getOrDefault(id, () -> null).get();
     }
 

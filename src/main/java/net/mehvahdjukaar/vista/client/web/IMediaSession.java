@@ -1,13 +1,13 @@
 package net.mehvahdjukaar.vista.client.web;
 
 import net.mehvahdjukaar.vista.client.textures.web.IWebTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 //one instance per url
 //can create multiple texture views
 public interface IMediaSession extends AutoCloseable {
 
-    IWebTexture createTextureView(ResourceLocation resourceLocation);
+    IWebTexture createTextureView(Identifier resourceLocation);
 
     boolean shouldRefreshTexture(IWebTexture tt);
 

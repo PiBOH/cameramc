@@ -11,7 +11,7 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.client.Camera;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -41,11 +41,11 @@ public class MirrorReflectionTexture extends PerspectiveTexture {
     private final int recursionDepth;
     private final List<UUID> parentChain;
 
-    public MirrorReflectionTexture(ResourceLocation resourceLocation, int width, int height, UUID id) {
+    public MirrorReflectionTexture(Identifier resourceLocation, int width, int height, UUID id) {
         this(resourceLocation, width, height, id, 0, List.of());
     }
 
-    public MirrorReflectionTexture(ResourceLocation resourceLocation, int width, int height,
+    public MirrorReflectionTexture(Identifier resourceLocation, int width, int height,
                                    UUID id, int recursionDepth, List<UUID> parentChain) {
         super(resourceLocation, width, height, id);
         this.recursionDepth = recursionDepth;

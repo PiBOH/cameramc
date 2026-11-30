@@ -7,7 +7,7 @@ import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 public interface IWebTexture extends AutoCloseable {
@@ -15,7 +15,7 @@ public interface IWebTexture extends AutoCloseable {
     //same curve as vanilla linear attenuation
     int SPEAKER_RANGE = 16;
 
-    ResourceLocation getTextureLocation();
+    Identifier getTextureLocation();
 
     default void register() {
         Minecraft.getInstance().getTextureManager().register(this.getTextureLocation(), (AbstractTexture) this);

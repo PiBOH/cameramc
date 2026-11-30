@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceMetadata;
@@ -30,11 +30,11 @@ import static net.mehvahdjukaar.vista.client.textures.GifPathSpriteSource.loadGi
 
 public class AnimatedStripTexture extends AbstractTexture implements Dumpable {
 
-    private final ResourceLocation fileLocation;
-    private final ResourceLocation textureLocation;
+    private final Identifier fileLocation;
+    private final Identifier textureLocation;
     private AnimationStripData stripData = AnimationStripData.EMPTY;
 
-    public AnimatedStripTexture(ResourceLocation location) {
+    public AnimatedStripTexture(Identifier location) {
         this.fileLocation = location;
         //remove extension
         this.textureLocation = location.withPath(p ->
@@ -46,7 +46,7 @@ public class AnimatedStripTexture extends AbstractTexture implements Dumpable {
         return stripData;
     }
 
-    public ResourceLocation getTextureLocation() {
+    public Identifier getTextureLocation() {
         return textureLocation;
     }
 
@@ -83,7 +83,7 @@ public class AnimatedStripTexture extends AbstractTexture implements Dumpable {
 
 
     @Override
-    public void dumpContents(ResourceLocation resourceLocation, Path path) throws IOException {
+    public void dumpContents(Identifier resourceLocation, Path path) throws IOException {
         SpriteContents spriteContents = this.loadContent(Minecraft.getInstance().getResourceManager());
         if (spriteContents == null) return;
         String string = resourceLocation.toDebugFileName() + ".png";
@@ -93,7 +93,7 @@ public class AnimatedStripTexture extends AbstractTexture implements Dumpable {
 
 
     //same as default logic but with reshaping capability
-    public static @Nullable SpriteContents loadPngReshaping(ResourceLocation resourceLocation, Resource resource) {
+    public static @Nullable SpriteContents loadPngReshaping(Identifier resourceLocation, Resource resource) {
 
         ResourceMetadata resourceMetadata;
         try {

@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client.ui.picture_tape;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
@@ -17,7 +17,7 @@ public class SherdTapeEntryRenderer implements TapeEntryRenderer {
 
     @Override
     @Nullable
-    public ResourceLocation getTexture(ItemStack stack) {
+    public Identifier getTexture(ItemStack stack) {
         ResourceKey<DecoratedPotPattern> key = DecoratedPotPatterns.getPatternFromItem(stack.getItem());
         if (key == null) return null;
         DecoratedPotPattern pattern = BuiltInRegistries.DECORATED_POT_PATTERN.get(key);

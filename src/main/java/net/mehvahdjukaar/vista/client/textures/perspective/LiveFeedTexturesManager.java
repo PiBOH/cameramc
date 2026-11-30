@@ -7,7 +7,7 @@ import net.mehvahdjukaar.vista.client.AdaptiveUpdateScheduler;
 import net.mehvahdjukaar.vista.client.renderer.ScreenDebugText;
 import net.mehvahdjukaar.vista.client.renderer.VistaLevelRenderer;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.VisibleForDebug;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,10 +17,10 @@ import java.util.function.Supplier;
 public class LiveFeedTexturesManager {
 
     @Nullable
-    private static AdaptiveUpdateScheduler<ResourceLocation> scheduler;
+    private static AdaptiveUpdateScheduler<Identifier> scheduler;
 
     @VisibleForDebug
-    public static final Supplier<AdaptiveUpdateScheduler<ResourceLocation>> SCHEDULER = () -> {
+    public static final Supplier<AdaptiveUpdateScheduler<Identifier>> SCHEDULER = () -> {
         if (scheduler == null) {
             scheduler = AdaptiveUpdateScheduler.builder()
                     .maxUpdatesPerSecond(ClientConfigs.MAX_UPDATE_FPS.get())
@@ -39,7 +39,7 @@ public class LiveFeedTexturesManager {
 
     public static class Handle {
 
-        private final ResourceLocation textureId;
+        private final Identifier textureId;
         private final UUID uuid;
         private final Vec2i screenSize;
 
@@ -50,7 +50,7 @@ public class LiveFeedTexturesManager {
         }
 
         @Nullable
-        public LiveFeedTexture getTexture(@Nullable ResourceLocation postShader, boolean requiresUpdate, boolean showsTime) {
+        public LiveFeedTexture getTexture(@Nullable Identifier postShader, boolean requiresUpdate, boolean showsTime) {
 
             LiveFeedTexture texture = DynamicTextureRenderer.requestTexture(textureId, () ->
                     new LiveFeedTexture(textureId,

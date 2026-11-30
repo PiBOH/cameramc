@@ -23,7 +23,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
@@ -44,10 +44,10 @@ public class LiveFeedTexture extends PerspectiveTexture {
             VistaMod.res("0"), 1
     );
 
-    private static final ResourceLocation CAMERA_POST_PIPELINE = VistaMod.res("shaders/post/posterize_camera.json");
+    private static final Identifier CAMERA_POST_PIPELINE = VistaMod.res("shaders/post/posterize_camera.json");
 
     @Nullable
-    private ResourceLocation extraPostChainID;
+    private Identifier extraPostChainID;
     private PostChain postChain;
     private boolean disconnected = false;
     private boolean showsTime = false;
@@ -60,7 +60,7 @@ public class LiveFeedTexture extends PerspectiveTexture {
     private final SlidingWindowCounter<RefType> references =
             new SlidingWindowCounter<>(Duration.ofSeconds(3), Duration.ofSeconds(1));
 
-    public LiveFeedTexture(ResourceLocation resourceLocation, int width, int height, UUID id) {
+    public LiveFeedTexture(Identifier resourceLocation, int width, int height, UUID id) {
         super(resourceLocation, width, height, id);
         this.extraPostChainID = null;
         //can cause flicker?
@@ -187,8 +187,8 @@ public class LiveFeedTexture extends PerspectiveTexture {
         }
     }
 
-    public boolean setPostChain(@Nullable ResourceLocation newPostChainId) {
-        ResourceLocation currentShader = this.extraPostChainID;
+    public boolean setPostChain(@Nullable Identifier newPostChainId) {
+        Identifier currentShader = this.extraPostChainID;
         if (Objects.equals(currentShader, newPostChainId)) {
             return false;
         }
@@ -237,7 +237,7 @@ public class LiveFeedTexture extends PerspectiveTexture {
         oldTarget.bindWrite(true);
     }
 
-    private static void drawOverlay(LiveFeedTexture target, ResourceLocation overlayTexture) {
+    private static void drawOverlay(LiveFeedTexture target, Identifier overlayTexture) {
         Minecraft mc = Minecraft.getInstance();
         RenderTarget oldTarget = mc.getMainRenderTarget();
         target.getRenderTarget().bindWrite(true);

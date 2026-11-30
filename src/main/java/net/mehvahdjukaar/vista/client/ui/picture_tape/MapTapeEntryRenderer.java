@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.material.MapColor;
@@ -22,7 +22,7 @@ import java.util.Map;
 public class MapTapeEntryRenderer implements TapeEntryRenderer {
 
     private static final int MAP_SIZE = 128;
-    private static final Map<Integer, ResourceLocation> CACHE = new HashMap<>();
+    private static final Map<Integer, Identifier> CACHE = new HashMap<>();
 
     @Override
     public boolean matches(ItemStack stack) {
@@ -53,14 +53,14 @@ public class MapTapeEntryRenderer implements TapeEntryRenderer {
 
     @Override
     @Nullable
-    public ResourceLocation getTexture(ItemStack stack) {
+    public Identifier getTexture(ItemStack stack) {
         MapId mapId = stack.get(DataComponents.MAP_ID);
         if (mapId == null) return null;
-        ResourceLocation cached = CACHE.get(mapId.id());
+        Identifier cached = CACHE.get(mapId.id());
         if (cached != null) return cached;
         MapItemSavedData data = savedData(mapId);
         if (data == null) return null;
-        ResourceLocation created = build(mapId.id(), data);
+        Identifier created = build(mapId.id(), data);
         CACHE.put(mapId.id(), created);
         return created;
     }
@@ -72,7 +72,7 @@ public class MapTapeEntryRenderer implements TapeEntryRenderer {
         return MapItem.getSavedData(mapId, mc.level);
     }
 
-    private static ResourceLocation build(int id, MapItemSavedData data) {
+    private static Identifier build(int id, MapItemSavedData data) {
         DynamicTexture texture = new DynamicTexture(MAP_SIZE, MAP_SIZE, true);
         NativeImage image = texture.getPixels();
         for (int y = 0; y < MAP_SIZE; y++) {
@@ -86,7 +86,7 @@ public class MapTapeEntryRenderer implements TapeEntryRenderer {
 
     public static void clear() {
         Minecraft mc = Minecraft.getInstance();
-        for (ResourceLocation loc : CACHE.values()) {
+        for (Identifier loc : CACHE.values()) {
             mc.getTextureManager().release(loc);
         }
         CACHE.clear();

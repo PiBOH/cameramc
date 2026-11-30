@@ -4,7 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.function.Function;
@@ -32,7 +32,7 @@ public interface Message extends CustomPacketPayload {
     }
 
     static <T extends Message> TypeAndCodec<RegistryFriendlyByteBuf, T> makeType(
-            ResourceLocation id, Function<FriendlyByteBuf, T> decoder) {
+            Identifier id, Function<FriendlyByteBuf, T> decoder) {
         CustomPacketPayload.Type<T> type = new CustomPacketPayload.Type<>(id);
         return new TypeAndCodec<>() {
             @Override

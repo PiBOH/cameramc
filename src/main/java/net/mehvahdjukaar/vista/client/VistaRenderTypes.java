@@ -13,13 +13,13 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
 import net.mehvahdjukaar.vista.integration.iris.IrisCompat;
 import net.mehvahdjukaar.vista.integration.supplementaries.SuppCompat;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.function.Function;
@@ -36,14 +36,14 @@ public class VistaRenderTypes extends RenderType {
     private static final ShaderStateShard MIRROR_MATERIAL_SHADER_STATE = new ShaderStateShard(VistaModClient.MIRROR_MATERIAL_SHADER);
     private static final ShaderStateShard WAVE_GATE_SHADER_STATE = new ShaderStateShard(VistaModClient.WAVE_GATE_SHADER);
 
-    private record CrtKey(ResourceLocation texture, float frameW, float frameH, Vec2i scale,
+    private record CrtKey(Identifier texture, float frameW, float frameH, Vec2i scale,
                           IntAnimationState turnOnAnim, IntAnimationState staticAnim,
                           CrtOverlay overlay) {
     }
 
 
     public static RenderType crtRenderType(
-            ResourceLocation id, Vec2i scale, float frameW, float frameH,
+            Identifier id, Vec2i scale, float frameW, float frameH,
             IntAnimationState turnOnAnim, IntAnimationState staticAnim, CrtOverlay overlay) {
         CrtKey key = new CrtKey(id, frameW, frameH, scale, turnOnAnim, staticAnim, overlay);
         return CRT_RENDER_TYPE.apply(key);
@@ -95,10 +95,10 @@ public class VistaRenderTypes extends RenderType {
         setFloat(shader, "FadeAnimation", key.turnOnAnim.getValue(pt));
     }
 
-    private record MirrorKey(ResourceLocation reflectionTexture, int wTiles, int hTiles, boolean smooth) {
+    private record MirrorKey(Identifier reflectionTexture, int wTiles, int hTiles, boolean smooth) {
     }
 
-    public static RenderType mirrorMaterial(ResourceLocation reflectionTexture, int wTiles, int hTiles) {
+    public static RenderType mirrorMaterial(Identifier reflectionTexture, int wTiles, int hTiles) {
         return MIRROR_MATERIAL_RENDER_TYPE.apply(
                 new MirrorKey(reflectionTexture, wTiles, hTiles, ClientConfigs.MIRROR_SMOOTH.get()));
     }
@@ -158,7 +158,7 @@ public class VistaRenderTypes extends RenderType {
         shader.safeGetUniform(name).set(v1, v2);
     }
 
-    public static ResourceLocation getColoredShader(DyeColor c) {
+    public static Identifier getColoredShader(DyeColor c) {
         return VistaMod.res("shaders/post/" + c.getSerializedName() + "_tint.json");
     }
 

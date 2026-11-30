@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client;
 
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.VistaModClient;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public enum CrtOverlay {
     NONE(VistaMod.res("missing")),
@@ -11,9 +11,9 @@ public enum CrtOverlay {
     LOADING(VistaModClient.LOADING_OVERLAY),
     DISCONNECT(VistaModClient.DISCONNECT_OVERLAY);
 
-    public final ResourceLocation texture;
+    public final Identifier texture;
 
-    CrtOverlay(ResourceLocation texture) {
+    CrtOverlay(Identifier texture) {
         this.texture = texture;
     }
 }

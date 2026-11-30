@@ -6,7 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -42,7 +42,7 @@ public final class Registrar {
     }
 
     /** Registers into any vanilla registry and returns a supplier for the result. */
-    public static <T> RegSupplier<T> register(ResourceLocation id, Supplier<? extends T> factory,
+    public static <T> RegSupplier<T> register(Identifier id, Supplier<? extends T> factory,
                                               ResourceKey<Registry<T>> registryKey) {
         Registry<T> registry = registryOf(registryKey);
         T value = factory.get();
@@ -57,15 +57,15 @@ public final class Registrar {
 
     // ------------------------------------------------------------------- blocks
 
-    public static <T extends Block> RegSupplier<T> registerBlock(ResourceLocation id, Supplier<T> factory) {
+    public static <T extends Block> RegSupplier<T> registerBlock(Identifier id, Supplier<T> factory) {
         return register(id, factory, Registries.BLOCK);
     }
 
-    public static <T extends Block> RegSupplier<T> registerBlockWithItem(ResourceLocation id, Supplier<T> factory) {
+    public static <T extends Block> RegSupplier<T> registerBlockWithItem(Identifier id, Supplier<T> factory) {
         return registerBlockWithItem(id, factory, new Item.Properties());
     }
 
-    public static <T extends Block> RegSupplier<T> registerBlockWithItem(ResourceLocation id, Supplier<T> factory,
+    public static <T extends Block> RegSupplier<T> registerBlockWithItem(Identifier id, Supplier<T> factory,
                                                                         Item.Properties properties) {
         RegSupplier<T> block = registerBlock(id, factory);
         registerItem(id, () -> new BlockItem(block.get(), properties));
@@ -74,14 +74,14 @@ public final class Registrar {
 
     // -------------------------------------------------------------------- items
 
-    public static <T extends Item> RegSupplier<T> registerItem(ResourceLocation id, Supplier<T> factory) {
+    public static <T extends Item> RegSupplier<T> registerItem(Identifier id, Supplier<T> factory) {
         return register(id, factory, Registries.ITEM);
     }
 
     // ----------------------------------------------------------- block entities
 
     public static <T extends BlockEntity> RegSupplier<BlockEntityType<T>> registerBlockEntityType(
-            ResourceLocation id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
+            Identifier id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
         return register(id, () -> {
             List<Block> list = new ArrayList<>();
             for (Supplier<? extends Block> block : blocks) {
@@ -94,26 +94,26 @@ public final class Registrar {
     // -------------------------------------------------------------------- menus
 
     public static <T extends AbstractContainerMenu> RegSupplier<MenuType<T>> registerMenuType(
-            ResourceLocation id, BiFunction<Integer, net.minecraft.world.entity.player.Inventory, T> factory) {
+            Identifier id, BiFunction<Integer, net.minecraft.world.entity.player.Inventory, T> factory) {
         return register(id, () -> new MenuType<>(factory::apply), Registries.MENU);
     }
 
     // ------------------------------------------------------------------- sounds
 
-    public static RegSupplier<SoundEvent> registerSound(ResourceLocation id) {
+    public static RegSupplier<SoundEvent> registerSound(Identifier id) {
         return register(id, () -> SoundEvent.createVariableRangeEvent(id), Registries.SOUND_EVENT);
     }
 
     // ------------------------------------------------------------------- loot
 
     public static <T extends net.minecraft.world.level.storage.loot.functions.LootItemFunction>
-    RegSupplier<LootItemFunctionType<T>> registerLootFunction(ResourceLocation id,
+    RegSupplier<LootItemFunctionType<T>> registerLootFunction(Identifier id,
                                                               com.mojang.serialization.MapCodec<T> codec) {
         return register(id, () -> new LootItemFunctionType<>(codec), Registries.LOOT_FUNCTION_TYPE);
     }
 
     public static <T extends net.minecraft.world.level.storage.loot.predicates.LootItemCondition>
-    RegSupplier<LootItemConditionType> registerLootCondition(ResourceLocation id,
+    RegSupplier<LootItemConditionType> registerLootCondition(Identifier id,
                                                              com.mojang.serialization.MapCodec<T> codec) {
         return register(id, () -> new LootItemConditionType(codec), Registries.LOOT_CONDITION_TYPE);
     }
@@ -130,7 +130,7 @@ public final class Registrar {
                                   LootTable.Builder builder,
                                   net.minecraft.core.HolderLookup.Provider registries) {
 
-        public ResourceLocation id() {
+        public Identifier id() {
             return id.location();
         }
 
@@ -225,12 +225,12 @@ public final class Registrar {
      * location types). Returned lazily: the registry itself is created during
      * bootstrap, before any registry is frozen.
      */
-    public static <T> Registry<T> createDynamicRegistry(ResourceLocation id, boolean synced) {
+    public static <T> Registry<T> createDynamicRegistry(Identifier id, boolean synced) {
         return CustomRegistries.create(id, synced);
     }
 
     /** Declares a datapack-loaded registry (cassette tapes) and returns its key. */
-    public static <T> ResourceKey<Registry<T>> registerDatapackRegistry(ResourceLocation id) {
+    public static <T> ResourceKey<Registry<T>> registerDatapackRegistry(Identifier id) {
         return CustomRegistries.datapackKey(id);
     }
 
@@ -239,7 +239,7 @@ public final class Registrar {
         return registry.key();
     }
 
-    public static <T> Function<ResourceLocation, ResourceKey<Registry<T>>> registryKeyFactory() {
+    public static <T> Function<Identifier, ResourceKey<Registry<T>>> registryKeyFactory() {
         return id -> ResourceKey.createRegistryKey(id);
     }
 }

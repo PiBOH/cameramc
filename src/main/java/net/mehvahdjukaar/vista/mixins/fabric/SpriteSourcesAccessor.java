@@ -3,7 +3,7 @@ package net.mehvahdjukaar.vista.mixins.fabric;
 import com.google.common.collect.BiMap;
 import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
 import net.minecraft.client.renderer.texture.atlas.SpriteSources;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface SpriteSourcesAccessor {
 
     @Accessor("TYPES")
-    static BiMap<ResourceLocation, SpriteSourceType> getTYPES() {
+    static BiMap<Identifier, SpriteSourceType> getTYPES() {
         throw new AssertionError();
     }
 }

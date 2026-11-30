@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.client.ui.picture_tape;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +32,7 @@ public class PictureTapeRenderers {
     }
 
     @Nullable
-    public static ResourceLocation getFrameTexture(ItemStack stack) {
+    public static Identifier getFrameTexture(ItemStack stack) {
         TapeEntryRenderer renderer = find(stack);
         return renderer == null ? null : renderer.getTexture(stack);
     }

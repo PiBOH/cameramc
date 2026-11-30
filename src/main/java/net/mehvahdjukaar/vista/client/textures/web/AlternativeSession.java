@@ -2,7 +2,7 @@ package net.mehvahdjukaar.vista.client.textures.web;
 
 import net.mehvahdjukaar.vista.client.web.IMediaSession;
 import net.mehvahdjukaar.vista.client.web.MediaError;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
@@ -30,7 +30,7 @@ public class AlternativeSession implements IMediaSession {
     }
 
     @Override
-    public IWebTexture createTextureView(ResourceLocation resourceLocation) {
+    public IWebTexture createTextureView(Identifier resourceLocation) {
         return getActiveSession().createTextureView(resourceLocation);
     }
 

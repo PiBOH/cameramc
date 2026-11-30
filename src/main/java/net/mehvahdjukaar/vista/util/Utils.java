@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.util;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -13,22 +13,22 @@ public final class Utils {
     }
 
     /** The registry id of an item, or {@code minecraft:air} when it is unregistered. */
-    public static ResourceLocation getID(ItemLike item) {
+    public static Identifier getID(ItemLike item) {
         return BuiltInRegistries.ITEM.getKey(item.asItem());
     }
 
-    public static ResourceLocation getID(ItemStack stack) {
+    public static Identifier getID(ItemStack stack) {
         return BuiltInRegistries.ITEM.getKey(stack.getItem());
     }
 
     /** Parses a namespace-path id, falling back to {@code minecraft} for a bare path. */
-    public static ResourceLocation parseId(String value) {
+    public static Identifier parseId(String value) {
         return value.contains(":")
-                ? ResourceLocation.parse(value)
-                : ResourceLocation.withDefaultNamespace(value);
+                ? Identifier.parse(value)
+                : Identifier.withDefaultNamespace(value);
     }
 
-    public static Item itemOrNull(ResourceLocation id) {
+    public static Item itemOrNull(Identifier id) {
         return BuiltInRegistries.ITEM.get(id);
     }
 }

@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.vista.client.video_source;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
+import net.mehvahdjukaar.vista.util.BlocksColorAPI;
 import net.mehvahdjukaar.vista.util.Vec2i;
 import net.mehvahdjukaar.vista.client.CrtOverlay;
 import net.mehvahdjukaar.vista.client.VistaRenderTypes;
@@ -14,7 +14,7 @@ import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
 import net.mehvahdjukaar.vista.integration.supplementaries.SuppCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +26,7 @@ public class LiveFeedVideoSource implements IVideoSource {
     private final ViewFinderBlockEntity viewFinder;
     private LiveFeedTexturesManager.Handle textureHandle;
     private Vec2i lastScreenSize = Vec2i.ZERO;
-    private ResourceLocation postShader = null;
+    private Identifier postShader = null;
 
     public LiveFeedVideoSource(ViewFinderBlockEntity viewFinder) {
         this.viewFinder = viewFinder;
@@ -48,7 +48,7 @@ public class LiveFeedVideoSource implements IVideoSource {
     }
 
     @Nullable
-    public ResourceLocation getPostShader() {
+    public Identifier getPostShader() {
         return postShader;
     }
 
@@ -70,7 +70,7 @@ public class LiveFeedVideoSource implements IVideoSource {
         VertexConsumer vc = null;
         if (tex != null && tex.hasRendered()) {
             CrtOverlay overlay = tex.getOverlay(paused);
-            ResourceLocation textureLocation = tex.getTextureLocation();
+            Identifier textureLocation = tex.getTextureLocation();
             vc = TvScreenVertexConsumers.getSingleTextureVC(buffer, textureLocation,
                     overlay, pixelEffectRes, switchAnim, staticAnim);
         }

@@ -11,18 +11,18 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import org.joml.Quaternionf;
 
 public class ViewFinderScreen extends VistaContainerScreen<ViewFinderMenu> {
 
-    private static final ResourceLocation BACKGROUND = VistaMod.res("textures/gui/viewfinder.png");
-    private static final ResourceLocation VIEW_SPRITE = VistaMod.res("viewfinder/view");
-    private static final ResourceLocation VIEW_HOVERED_SPRITE = VistaMod.res("viewfinder/view_highlighted");
-    private static final ResourceLocation VIEW_DISABLED_SPRITE = VistaMod.res("viewfinder/view_disabled");
-    private static final ResourceLocation ZOOM_HANDLE_SPRITE = VistaMod.res("viewfinder/zoom_scroller");
+    private static final Identifier BACKGROUND = VistaMod.res("textures/gui/viewfinder.png");
+    private static final Identifier VIEW_SPRITE = VistaMod.res("viewfinder/view");
+    private static final Identifier VIEW_HOVERED_SPRITE = VistaMod.res("viewfinder/view_highlighted");
+    private static final Identifier VIEW_DISABLED_SPRITE = VistaMod.res("viewfinder/view_disabled");
+    private static final Identifier ZOOM_HANDLE_SPRITE = VistaMod.res("viewfinder/zoom_scroller");
 
     private NumberEditBox pitchSelector;
     private NumberEditBox yawSelector;
@@ -116,7 +116,7 @@ public class ViewFinderScreen extends VistaContainerScreen<ViewFinderMenu> {
 
         @Override
         protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float f) {
-            ResourceLocation texture = this.active
+            Identifier texture = this.active
                     ? (this.isHovered() ? VIEW_HOVERED_SPRITE : VIEW_SPRITE)
                     : VIEW_DISABLED_SPRITE;
             guiGraphics.blitSprite(texture, this.getX(), this.getY(), this.width, this.height);

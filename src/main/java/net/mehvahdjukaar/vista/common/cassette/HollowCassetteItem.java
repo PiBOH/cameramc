@@ -9,7 +9,7 @@ import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -26,7 +26,7 @@ import java.util.UUID;
 
 public class HollowCassetteItem extends Item implements  ITvCassette {
 
-    private static final ResourceLocation ALT_FONT = ResourceLocation.withDefaultNamespace("alt");
+    private static final Identifier ALT_FONT = Identifier.withDefaultNamespace("alt");
 
     public HollowCassetteItem(Properties properties) {
         super(properties);

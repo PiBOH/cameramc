@@ -9,7 +9,7 @@ import net.mehvahdjukaar.vista.client.textures.web.IWebTexture;
 import net.mehvahdjukaar.vista.client.web.audio.FFmpegAudioTrack;
 import net.mehvahdjukaar.vista.client.web.ffmpeg.FFmpeg;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -264,7 +264,7 @@ public class FFmpegMediaSession implements IMediaSession {
     }
 
     @Override
-    public FFmpegWebTexture createTextureView(ResourceLocation resourceLocation) {
+    public FFmpegWebTexture createTextureView(Identifier resourceLocation) {
         return new FFmpegWebTexture(resourceLocation, this, targetWidth, targetHeight);
     }
 

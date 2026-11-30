@@ -6,7 +6,7 @@ import net.mehvahdjukaar.vista.client.ui.VistaContainerScreen;
 import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
@@ -14,10 +14,10 @@ import net.minecraft.world.item.ItemStack;
 
 public class PictureTapeScreen extends VistaContainerScreen<PictureTapeMenu> {
 
-    private static final ResourceLocation BACKGROUND = VistaMod.res("textures/gui/picture_tape.png");
-    private static final ResourceLocation SCROLLER = VistaMod.res("picture_tape/scroller");
-    private static final ResourceLocation SCROLLER_DISABLED = VistaMod.res("picture_tape/scroller_disabled");
-    private static final ResourceLocation SPEED_HANDLE = VistaMod.res("picture_tape/scroller_speed");
+    private static final Identifier BACKGROUND = VistaMod.res("textures/gui/picture_tape.png");
+    private static final Identifier SCROLLER = VistaMod.res("picture_tape/scroller");
+    private static final Identifier SCROLLER_DISABLED = VistaMod.res("picture_tape/scroller_disabled");
+    private static final Identifier SPEED_HANDLE = VistaMod.res("picture_tape/scroller_speed");
 
     private PictureTapeReelWidget reelStrip;
     private ScrollBarWidget speedBar;

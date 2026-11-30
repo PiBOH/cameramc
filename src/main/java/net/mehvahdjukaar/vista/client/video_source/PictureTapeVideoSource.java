@@ -12,7 +12,7 @@ import net.mehvahdjukaar.vista.common.tv.IntAnimationState;
 import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -42,7 +42,7 @@ public class PictureTapeVideoSource implements IVideoSource {
         }
         int index = (videoAnimationTick / playSpeed) % pictures.size();
         this.shownPicture = pictures.get(index);
-        ResourceLocation texture = PictureTapeRenderers.getFrameTexture(shownPicture);
+        Identifier texture = PictureTapeRenderers.getFrameTexture(shownPicture);
         if (texture == null) {
             return TvScreenVertexConsumers.getNoiseVC(buffer, pixelEffectRes, switchAnim);
         }

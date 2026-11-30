@@ -45,7 +45,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -75,8 +75,8 @@ public class VistaMod {
     public static final String MOD_ID = "vista";
     public static final Logger LOGGER = LogManager.getLogger("Vista");
 
-    public static ResourceLocation res(String name) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, name);
+    public static Identifier res(String name) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, name);
     }
 
 
@@ -103,7 +103,7 @@ public class VistaMod {
             Registrar.registerWorldSavedData(res("viewfinder_connection"), BroadcastManager::create,
                     () -> BroadcastManager.CODEC, () -> BroadcastManager.STREAM_CODEC, false);
 
-    public static final ResourceLocation CINEMA_ADVANCEMENT = res("absolute_cinema");
+    public static final Identifier CINEMA_ADVANCEMENT = res("absolute_cinema");
 
     public static final Supplier<Block> TV = Registrar.registerBlock(res("television"),
             () -> new TVBlock(Block.Properties.of()
@@ -219,7 +219,7 @@ public class VistaMod {
             CASSETTE_TAPE_REGISTRY_KEY, res("supporter_tapes"));
 
     public static final TagKey<Item> GLASS_PANES_TAG = TagKey.create(
-            Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "glass_panes"));
+            Registries.ITEM, Identifier.fromNamespaceAndPath("c", "glass_panes"));
 
     public static final TagKey<Block> TV_SPEAKERS_TAG = TagKey.create(Registries.BLOCK, res("tv_speakers"));
 
@@ -292,7 +292,7 @@ public class VistaMod {
         }
     }
 
-    private static final TagKey<Item> C_MUSIC_DISCS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(
+    private static final TagKey<Item> C_MUSIC_DISCS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(
             "c", "music_discs"));
 
     private static void addItemsToTabs(Registrar.ItemToTabEvent event) {

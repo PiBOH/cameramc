@@ -1,12 +1,12 @@
 package net.mehvahdjukaar.vista.common.cassette;
 
-import net.mehvahdjukaar.moonlight.api.resources.assets.LangBuilder;
+import net.mehvahdjukaar.vista.util.LangBuilder;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
@@ -68,7 +68,7 @@ public class CassetteItem extends Item implements ITvCassette {
         var tape = stack.get(VistaMod.CASSETTE_TAPE_COMPONENT.get());
         if (tape != null) {
             tape.unwrapKey().ifPresent((resourceKey) -> {
-                ResourceLocation location = resourceKey.location();
+                Identifier location = resourceKey.location();
                 if (tape.is(VistaMod.SUPPORTER_TAPES_TAG)) {
                     tooltipComponents.add(Component.literal(LangBuilder.getReadableName(location.getPath()))
                             .withStyle(ChatFormatting.GRAY));
