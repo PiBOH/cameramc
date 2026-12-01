@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contact": {
+    "homepage": "${mod_homepage}",
+    "sources": "${mod_github}"
+  },
+  "accessWidener": "moonlight.accesswidener",
+  "license": "${mod_license}",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.mehvahdjukaar.moonlight.platform.MoonlightFabric"
+    ],
+    "client": [
+      "net.mehvahdjukaar.moonlight.platform.MoonlightFabricClient"
+    ],
+    "server": [
+      "net.mehvahdjukaar.moonlight.platform.MoonlightFabric"
+    ],
+    "modmenu": [
+      "net.mehvahdjukaar.moonlight.api.integration.mod_menu.ModMenuCompat"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}-common.mixins.json"
+  ],
+  "depends": {
+    "fabric-api": ">=0.155.2+26.1.2",
+    "minecraft": "=${minecraft_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["library"]
+    }
+  }
+}

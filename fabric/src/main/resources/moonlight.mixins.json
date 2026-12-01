@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.mehvahdjukaar.moonlight.core.mixins.platform",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BlockEntityMixin",
+    "ClientLanguagesMixin",
+    "CreateWorldScreenMixin",
+    "EntityRendererMixin",
+    "ItemRendererMixin",
+    "LocalPlayerMixin",
+    "ParticleEngineMixin",
+    "RenderPipelinesAccessor",
+    "SelfIExtraModelDataProvider",
+    "TextureAtlasMixin"
+  ],
+  "mixins": [
+    "HoldingPlayerMixin",
+    "HolderReferenceInvoker",
+    "FireBlockMixin",
+    "MappedRegistryAccessor",
+    "MinecraftServerMixin",
+    "PackRepositoryAccessor",
+    "PistonStructureResolverMixin",
+    "PoiTypeAccessor",
+    "RegistryMixin",
+    "ServerPackSourceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

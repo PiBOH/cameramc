@@ -1,0 +1,491 @@
+package net.mehvahdjukaar.moonlight.api.fluids;
+
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.mehvahdjukaar.candlelight.api.PlatformImpl;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * instance this fluid tank in your tile entity
+ */
+@SuppressWarnings("unused")
+public class SoftFluidTank {
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SoftFluidTank> STREAM_CODEC = new StreamCodec<>() {
+        @Override
+        public SoftFluidTank decode(RegistryFriendlyByteBuf object) {
+            int capacity = ByteBufCodecs.INT.decode(object);
+            SoftFluidStack stack = SoftFluidStack.STREAM_CODEC.decode(object);
+            return SoftFluidTank.create(stack, capacity, object.registryAccess()
+                    .lookup(SoftFluidRegistry.KEY).get());
+        }
+
+        @Override
+        public void encode(RegistryFriendlyByteBuf object, SoftFluidTank object2) {
+            ByteBufCodecs.INT.encode(object, object2.getCapacity());
+            SoftFluidStack.STREAM_CODEC.encode(object, object2.getFluid());
+        }
+    };
+
+    private static final Codec<Pair<SoftFluidStack, Integer>> CONTENT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            SoftFluidStack.CODEC.fieldOf("fluid").forGetter(Pair::getFirst),
+            Codec.INT.fieldOf("capacity").forGetter(Pair::getSecond)
+    ).apply(instance, Pair::of));
+
+    public static final Codec<SoftFluidTank> CODEC = new Codec<>() {
+
+        @Override
+        public <T> DataResult<Pair<SoftFluidTank, T>> decode(DynamicOps<T> ops, T input) {
+            if (ops instanceof RegistryOps<?> registryOps) {
+                var reg = registryOps.getter(SoftFluidRegistry.KEY);
+                if (reg.isEmpty()) {
+                    return DataResult.error(() -> "Failed to find registry from registry lookup!");
+                }
+                var content = CONTENT_CODEC.decode(ops, input);
+                var c = content.getOrThrow().getFirst();
+                return content.map(p -> Pair.of(SoftFluidTank.create(c.getFirst(), c.getSecond(), reg.get()), p.getSecond()));
+            } else {
+                return DataResult.error(() -> "Registry ops required!");
+            }
+        }
+
+        @Override
+        public <T> DataResult<T> encode(SoftFluidTank input, DynamicOps<T> ops, T prefix) {
+            return CONTENT_CODEC.encode(Pair.of(input.getFluid(), input.getCapacity()), ops, prefix);
+        }
+    };
+
+    public static final int BOTTLE_COUNT = 1;
+    public static final int BOWL_COUNT = 2;
+    public static final int BUCKET_COUNT = 4;
+
+
+    //so we don't need to ask for this on every darn operation
+    private final HolderGetter<SoftFluid> fluidReg;
+
+    protected final int capacity;
+    protected @NotNull SoftFluidStack fluidStack;
+
+    //Minor optimization. Caches the tint colors for the fluid. Only ever filled in by SoftFluidColors, client side
+    protected final TintCache tintCache = new TintCache();
+
+    protected SoftFluidTank(int capacity, HolderLookup.Provider registries) {
+        this(capacity, registries.lookupOrThrow(SoftFluidRegistry.KEY));
+    }
+
+    protected SoftFluidTank(int capacity, HolderGetter<SoftFluid> fluidReg) {
+        this.capacity = capacity;
+        this.fluidReg = fluidReg;
+        this.fluidStack = SoftFluidStack.empty(fluidReg);
+    }
+
+    public static SoftFluidTank create(int capacity, HolderLookup.Provider registries) {
+        return create(capacity, registries.lookupOrThrow(SoftFluidRegistry.KEY));
+    }
+
+    @PlatformImpl
+    public static SoftFluidTank create(int capacity, HolderGetter<SoftFluid> fluidReg) {
+        throw new AssertionError();
+    }
+
+    public static SoftFluidTank create(SoftFluidStack stack, int capacity, HolderGetter<SoftFluid> fluidReg) {
+        SoftFluidTank tank = create(capacity, fluidReg);
+        tank.setFluid(stack);
+        return tank;
+    }
+
+    public SoftFluidTank makeCopy() {
+        SoftFluidTank tank = create(this.capacity, this.fluidReg);
+        tank.copyContent(this);
+        return tank;
+    }
+
+    /**
+     * call this method from your block when the player interacts. tries to fill or empty current held item in tank
+     *
+     * @param player player
+     * @param hand   hand
+     * @return interaction successful
+     */
+    public boolean interactWithPlayer(Player player, InteractionHand hand, @Nullable Level world, @Nullable BlockPos pos) {
+        ItemStack handStack = player.getItemInHand(hand);
+
+        ItemStack returnStack = this.interactWithItem(handStack, world, pos, false);
+        //for items that have no bottle
+        if (returnStack != null) {
+            Utils.swapItem(player, hand, returnStack);
+
+            if (!handStack.isEmpty()) player.awardStat(Stats.ITEM_USED.get(handStack.getItem()));
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * makes current item interact with fluid tank. returns empty stack if
+     *
+     * @param stack ItemStack to be interacted with
+     * @param world world. null if no sound is to be played
+     * @param pos   position. null if no sound is to be played
+     * @return resulting ItemStack: empty for empty hand return, null if it failed
+     */
+    @Nullable
+    public ItemStack interactWithItem(ItemStack stack, Level world, @Nullable BlockPos pos, boolean simulate) {
+        ItemStack returnStack;
+        //try filling
+        var fillResult = this.fillItem(stack, world, pos, simulate);
+        if (fillResult.consumesAction()) return fillResult.stack();
+        //try emptying
+        var drainResult = this.drainItem(stack, world, pos, simulate);
+        if (drainResult.consumesAction()) return drainResult.stack();
+
+        return null;
+    }
+
+    public ItemStackResult drainItem(ItemStack filledContainerStack, @Nullable Level world, @Nullable BlockPos pos, boolean simulate) {
+        return drainItem(filledContainerStack, world, pos, simulate, true);
+    }
+
+    /**
+     * Tries pouring the content of provided item in the tank
+     * also plays sound.
+     * If simulate is true, it will return the same item as normal but wont alter the container state
+     *
+     * @return empty container item, PASS if it failed
+     */
+    public ItemStackResult drainItem(ItemStack filledContainer, Level level, @Nullable BlockPos pos, boolean simulate, boolean playSound) {
+        var extracted = SoftFluidStack.fromItem(filledContainer, level.registryAccess());
+        if (extracted == null) return ItemStackResult.pass(ItemStack.EMPTY);
+        SoftFluidStack fluidStack = extracted.getFirst();
+
+        //if it can add all of it
+        if (addFluid(fluidStack, true) == fluidStack.getCount()) {
+            FluidContainerList.Category category = extracted.getSecond();
+
+            ItemStack emptyContainer = category.getEmptyContainer().getDefaultInstance();
+            if (!simulate) {
+
+                addFluid(fluidStack, false);
+
+                SoundEvent sound = category.getEmptySound();
+                if (sound != null && pos != null) {
+                    level.playSound(null, pos, sound, SoundSource.BLOCKS, 1, 1);
+                }
+            }
+            return ItemStackResult.success(emptyContainer);
+        }
+        return ItemStackResult.pass(ItemStack.EMPTY);
+
+    }
+
+
+    public ItemStackResult fillItem(ItemStack emptyContainer, @Nullable Level world, @Nullable BlockPos pos, boolean simulate) {
+        return fillItem(emptyContainer, world, pos, simulate, true);
+    }
+
+    /**
+     * tries removing said amount of fluid and returns filled item
+     * also plays sound
+     *
+     * @return filled bottle item. null if it failed or if simulated is true and failed
+     */
+    public ItemStackResult fillItem(ItemStack emptyContainer, Level level, @Nullable BlockPos pos, boolean simulate, boolean playSound) {
+        var pair = this.fluidStack.splitToItem(emptyContainer);
+
+        if (pair != null) {
+            FluidContainerList.Category category = pair.getSecond();
+            SoundEvent sound = category.getEmptySound();
+            if (sound != null && pos != null) {
+                level.playSound(null, pos, sound, SoundSource.BLOCKS, 1, 1);
+            }
+            return ItemStackResult.success(pair.getFirst());
+        }
+        return ItemStackResult.pass(ItemStack.EMPTY);
+    }
+
+    /**
+     * Called when talk is not empty and a new fluid is added. For most uses just increments the existing one but could alter the fluid content
+     * You can assume that canAddSoftFluid has been called before
+     */
+    protected void addFluidOntoExisting(SoftFluidStack stack) {
+        this.fluidStack.grow(stack.getCount());
+    }
+
+    /**
+     * tries removing bottle amount and returns filled bottle
+     *
+     * @return filled bottle item. null if it failed
+     */
+    @Nullable
+    public ItemStackResult fillBottle(Level world, BlockPos pos) {
+        return fillItem(Items.GLASS_BOTTLE.getDefaultInstance(), world, pos, false);
+    }
+
+    /**
+     * tries removing bucket amount and returns filled bucket
+     *
+     * @return filled bucket item. null if it failed
+     */
+    @Nullable
+    public ItemStackResult fillBucket(Level world, BlockPos pos) {
+        return fillItem(Items.BUCKET.getDefaultInstance(), world, pos, false);
+    }
+
+    /**
+     * tries removing bowl amount and returns filled bowl
+     *
+     * @return filled bowl item. null if it failed
+     */
+    @Nullable
+    public ItemStackResult fillBowl(Level world, BlockPos pos) {
+        return fillItem(Items.BOWL.getDefaultInstance(), world, pos, false);
+    }
+
+    /**
+     * Check if fluid TYPE is compatible with content. Does not care about count
+     */
+    public boolean isFluidCompatible(SoftFluidStack fluidStack) {
+        return this.fluidStack.isSameFluidSameComponents(fluidStack) || this.isEmpty();
+    }
+
+    /**
+     * Like addFluid but can add only a part of the stack
+     *
+     * @return amount of fluid added. Given stack WILL be modified by subtracting that amount
+     */
+    public int addFluid(SoftFluidStack stack, boolean simulate) {
+        if (!isFluidCompatible(stack)) return 0;
+        int space = this.getSpace();
+        if (space == 0) return 0;
+
+        int amount = Math.min(space, stack.getCount());
+
+        if (simulate) return amount;
+
+        var toAdd = stack.split(amount);
+        if (this.isEmpty()) {
+            this.setFluid(toAdd);
+        } else {
+            this.addFluidOntoExisting(toAdd);
+        }
+        return amount;
+    }
+
+    /**
+     * removes fluid from the tank
+     *
+     * @param amount   amount to remove
+     * @param simulate if true, it will not actually remove the fluid
+     * @return removed fluid
+     */
+    public SoftFluidStack removeFluid(int amount, boolean simulate) {
+        if (this.isEmpty()) return SoftFluidStack.empty(this.fluidReg);
+        int toRemove = Math.min(amount, this.fluidStack.getCount());
+        SoftFluidStack stack = this.fluidStack.copyWithCount(toRemove);
+        if (!simulate) {
+            this.fluidStack.shrink(toRemove);
+        }
+        return stack;
+    }
+
+    public int getSpace() {
+        return Math.max(0, capacity - fluidStack.getCount());
+    }
+
+    public int getFluidCount() {
+        return fluidStack.getCount();
+    }
+
+    public boolean isFull() {
+        return fluidStack.getCount() == this.capacity;
+    }
+
+    public boolean isEmpty() {
+        //count 0 should always = to fluid.empty
+        return this.fluidStack.isEmpty();
+    }
+
+    /**
+     * gets liquid height for renderer
+     *
+     * @param maxHeight maximum height in blocks
+     * @return fluid height
+     */
+    public float getHeight(float maxHeight) {
+        return maxHeight * fluidStack.getCount() / this.capacity;
+    }
+
+    /**
+     * @return comparator block redstone power
+     */
+    public int getComparatorOutput() {
+        float f = fluidStack.getCount() / (float) this.capacity;
+        return Mth.floor(f * 14.0F) + 1;
+    }
+
+    public SoftFluidStack getFluid() {
+        return fluidStack;
+    }
+
+    public SoftFluid getFluidValue() {
+        return fluidStack.getHolder().value();
+    }
+
+    public void setFluid(SoftFluidStack fluid) {
+        this.fluidStack = fluid;
+        refreshTintCache();
+    }
+
+    public void refreshTintCache() {
+        tintCache.still = 0;
+        tintCache.needsRefresh = true;
+    }
+
+    @ApiStatus.Internal
+    public TintCache getTintCache() {
+        return tintCache;
+    }
+
+    @ApiStatus.Internal
+    public static final class TintCache {
+        public int still = 0;
+        public int flowing = 0;
+        public int particle = 0;
+        public boolean needsRefresh = true;
+    }
+
+    private void fillCount() {
+        this.fluidStack.setCount(this.capacity);
+    }
+
+    /**
+     * resets & clears the tank
+     */
+    public void clear() {
+        this.setFluid(SoftFluidStack.empty(this.fluidReg));
+    }
+
+    /**
+     * copies the content of a fluid tank into this
+     *
+     * @param other other tank
+     */
+    public void copyContent(SoftFluidTank other) {
+        SoftFluidStack stack = other.getFluid();
+        this.setFluid(stack.copyWithCount(Math.min(this.capacity, stack.getCount())));
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void capCapacity() {
+        this.fluidStack.setCount(Mth.clamp(this.fluidStack.getCount(), 0, capacity));
+    }
+
+    /**
+     * @return true if contained fluid has associated food
+     */
+    public boolean containsFood() {
+        return !this.fluidStack.getFoodProvider().isEmpty();
+    }
+
+    /**
+     * call from tile entity. loads tank from nbt
+     *
+     * @param compound nbt
+     */
+    public void load(CompoundTag compound, HolderLookup.Provider registries) {
+        CompoundTag fluidTag = compound.getCompoundOrEmpty("fluid");
+        //TODO: remove this in 1.22
+        CompoundTag backCompat = compound.getCompoundOrEmpty("FluidHolder");
+        if (!backCompat.isEmpty()) {
+            fluidTag = backCompat;
+        }
+        if (!fluidTag.isEmpty()) {
+            this.setFluid(SoftFluidStack.load(registries, fluidTag));
+        }
+    }
+
+    /**
+     * call from tile entity. saves to nbt
+     *
+     * @param compound nbt
+     */
+    public void save(CompoundTag compound, HolderLookup.Provider registries) {
+        this.setFluid(this.fluidStack);
+        Tag tag = this.fluidStack.save(registries);
+        compound.put("fluid", tag);
+    }
+
+    public void load(ValueInput input) {
+        //TODO: remove FluidHolder in 1.22
+        input.read("fluid", SoftFluidStack.CODEC)
+                .or(() -> input.read("FluidHolder", SoftFluidStack.CODEC))
+                .ifPresent(this::setFluid);
+    }
+
+    public void save(ValueOutput output) {
+        this.setFluid(this.fluidStack);
+        output.store("fluid", SoftFluidStack.CODEC, this.fluidStack);
+    }
+
+    /**
+     * makes player drink 1 bottle and removes it from the tank
+     *
+     * @param player player
+     * @param world  world
+     * @return success
+     */
+    public boolean tryDrinkUpFluid(Player player, Level world) {
+        if (!this.isEmpty() && this.containsFood()) {
+            if (this.fluidStack.getFoodProvider().consume(player, world, fluidStack::copyComponentsTo)) { //crap code right there
+                fluidStack.shrink(1);
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    //util functions
+    public static int getLiquidCountFromItem(Item i) {
+        if (i == Items.GLASS_BOTTLE) {
+            return BOTTLE_COUNT;
+        } else if (i == Items.BOWL) {
+            return BOWL_COUNT;
+        } else if (i == Items.BUCKET) {
+            return BUCKET_COUNT;
+        }
+        return 0;
+    }
+
+}

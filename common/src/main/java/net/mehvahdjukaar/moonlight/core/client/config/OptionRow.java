@@ -1,0 +1,196 @@
+package net.mehvahdjukaar.moonlight.core.client.config;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.mehvahdjukaar.moonlight.api.client.gui.ConfigEditSession;
+import net.mehvahdjukaar.moonlight.api.client.gui.GuiHelper;
+import net.mehvahdjukaar.moonlight.api.client.gui.ConfigControl;
+import net.mehvahdjukaar.moonlight.api.client.gui.widget.IconButton;
+import net.mehvahdjukaar.moonlight.api.platform.configs.options.ConfigCategory;
+import net.mehvahdjukaar.moonlight.api.platform.configs.options.ConfigOption;
+import net.mehvahdjukaar.moonlight.api.client.gui.MoonlightIcons;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.util.CommonColors;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Objects;
+
+import static net.mehvahdjukaar.moonlight.core.client.config.ConfigScreenLayout.*;
+import static net.mehvahdjukaar.moonlight.api.client.gui.misc.ConfigGuiColors.*;
+
+public class OptionRow extends ConfigRow {
+
+    private final ConfigScreenAccess view;
+    private final ConfigEditSession session;
+    private final ConfigOption<?> value;
+    @Nullable
+    private final ConfigCategory owner;
+    private final boolean isGate;
+    private final boolean isDrawnAsToggle;
+    @Nullable
+    private final ConfigOption.BooleanOption feature; // same value as above, only set on toggle rows
+    private final Component title;
+    @Nullable
+    private final Component description;
+    private final ConfigControl<?> control;
+    private final IconButton resetButton;
+    private final boolean editable;
+    private final List<AbstractWidget> children;
+    private final ConfigScreenIcons.Anim iconAnim = new ConfigScreenIcons.Anim();
+    private final GutterHints gutter = new GutterHints();
+
+    private int toggleX0, toggleX1, rowY0, rowY1;
+
+    public OptionRow(ConfigScreenAccess view, ConfigOption<?> value) {
+        this(view, value, null);
+    }
+
+    public OptionRow(ConfigScreenAccess view, ConfigOption<?> value, @Nullable Component categoryPath) {
+        this.view = view;
+        this.session = view.session();
+        this.value = value;
+        this.owner = value.parent();
+        this.isGate = owner != null && owner.gate() == value;
+        this.title = categoryPath == null ? value.title()
+                : Component.empty().append(categoryPath).append(value.title());
+        this.description = value.description();
+        this.editable = !(value instanceof ConfigOption.UnsupportedOption);
+        this.isDrawnAsToggle = isGate || (value instanceof ConfigOption.BooleanOption bv && bv.isFeature());
+        this.feature = isDrawnAsToggle ? (ConfigOption.BooleanOption) value : null;
+        this.control = isDrawnAsToggle
+                ? ConfigControllers.featureToggle((ConfigOption.BooleanOption) value, session, this::onEdited)
+                : ConfigControllers.create(value, session, this::onEdited);
+
+        this.resetButton = new IconButton(0, 0, RESET_WIDTH, CONTROL_HEIGHT, Component.empty(), MoonlightIcons.RESET, b -> resetToDefault())
+                .offIcon(MoonlightIcons.RESET_OFF);
+        this.resetButton.setTooltip(Tooltip.create(Component.translatable("gui.moonlight.config.reset")));
+
+        this.children = List.of(control.widget(), resetButton);
+        refreshReset();
+    }
+
+    private void onEdited() {
+        refreshReset();
+        view.onValueEdited();
+    }
+
+    private void refreshReset() {
+        this.resetButton.active = editable && !Objects.equals(session.valueOrPendingValue(value), value.defaultValue());
+    }
+
+    private void resetToDefault() {
+        if (!editable) return;
+        Object def = value.defaultValue();
+        session.put(value, def);
+        control.set(def);
+        onEdited();
+    }
+
+    private boolean hasExpandArrow() {
+        return (description != null || value.image() != null) && !view.hasDescriptionPanel();
+    }
+
+    @Override
+    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTick) {
+        int top = this.getContentY(), left = this.getX(), width = this.getWidth(), height = this.getContentHeight();
+        Font font = view.font();
+        int cy = top + (height - CONTROL_HEIGHT) / 2;
+        Component blockedBy = feature == null ? null : view.featureBlockedBy(feature);
+        boolean contextEnabled = blockedBy == null
+                && (owner == null || (isGate ? view.areAncestorsEnabled(owner) : view.isCategoryEnabled(owner)));
+
+        int resetX = left + width - resetButton.getWidth();
+        resetButton.setX(resetX);
+        resetButton.setY(cy);
+        resetButton.active = editable && contextEnabled && !Objects.equals(session.valueOrPendingValue(value), value.defaultValue());
+        resetButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+
+        AbstractWidget w = control.widget();
+        w.active = editable && contextEnabled;
+        int controlX = resetX - GAP - w.getWidth();
+        w.setX(controlX);
+        w.setY(top + (height - w.getHeight()) / 2);
+        w.extractRenderState(graphics, mouseX, mouseY, partialTick);
+
+        int textLeft = left;
+        if (hasExpandArrow()) {
+            boolean expanded = session.isExpanded(value);
+            Identifier arrow = expanded ? MoonlightIcons.SECTION_EXPANDED : MoonlightIcons.SECTION_COLLAPSED;
+            int arrowSize = 7;
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, arrow, left + 2, top + (height - arrowSize) / 2,
+                    arrowSize, arrowSize, contextEnabled ? CommonColors.WHITE : CommonColors.GRAY);
+            textLeft = left + ARROW_WIDTH;
+        }
+        if (!isDrawnAsToggle && ConfigScreenIcons.has(value.icon())) {
+            iconAnim.update(hovering);
+            ConfigScreenIcons.renderAnimated(graphics, value.icon(), textLeft, top + (height - ROW_ICON) / 2,
+                    iconAnim.phase(), contextEnabled);
+            textLeft += ROW_ICON + GAP;
+        }
+        int textRight = controlX - GAP;
+
+        gutter.begin(top, height, !view.hasDescriptionPanel());
+        if (blockedBy != null) {
+            gutter.add(graphics, left, MoonlightIcons.WARNING,
+                    Component.translatable("gui.moonlight.config.disabled_by", blockedBy));
+        }
+        gutter.addReload(graphics, left, value.reloadType());
+
+        boolean modified = !Objects.equals(session.valueOrPendingValue(value), value.get());
+        int titleColor = !contextEnabled ? DESCRIPTION : modified ? MODIFIED : TEXT;
+        GuiHelper.renderScrollingText(graphics, font, title, textLeft, textRight, top, height, titleColor);
+
+        this.toggleX0 = left;
+        this.toggleX1 = textRight;
+        this.rowY0 = top;
+        this.rowY1 = top + height;
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        boolean overLabel = GuiHelper.isMouseOver(event.x(), event.y(), toggleX0, rowY0, toggleX1 - toggleX0, rowY1 - rowY0);
+        if (hasExpandArrow() && event.button() == InputConstants.MOUSE_BUTTON_LEFT && overLabel) {
+            GuiHelper.playClickSound();
+            view.toggleExpanded(value);
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public List<? extends GuiEventListener> children() {
+        return children;
+    }
+
+    @Override
+    public List<? extends NarratableEntry> narratables() {
+        return children;
+    }
+
+    @Nullable
+    @Override
+    public Component getTooltip(int mouseX, int mouseY) {
+        return null;
+    }
+
+    @Nullable
+    @Override
+    public Component getGutterTooltip(int mouseX, int mouseY) {
+        return gutter.tooltipAt(mouseX, mouseY);
+    }
+
+
+    @Override
+    public DescriptionPanel.Content panelContent() {
+        return new DescriptionPanel.Content(title, value.image(), description, gutter.hints());
+    }
+}

@@ -1,0 +1,77 @@
+{
+  "color": "#ff3f76e4",
+  "containers": [
+    {
+      "filled": [
+        "minecraft:water_bucket",
+        "blue_skies:ventium_water_bucket"
+      ],
+      "fill_sound": "minecraft:item.bucket.fill",
+      "empty_sound": "minecraft:item.bucket.empty",
+      "empty": "minecraft:bucket",
+      "capacity": "BUCKET"
+    },
+    {
+      "filled": [
+        "caverns_and_chasms:golden_water_bucket"
+      ],
+      "fill_sound": "minecraft:item.bucket.fill",
+      "empty_sound": "minecraft:item.bucket.empty",
+      "empty": "caverns_and_chasms:golden_bucket",
+      "capacity": "BUCKET"
+    },
+    {
+      "filled": [
+        "windswept:wooden_water_bucket"
+      ],
+      "fill_sound": "minecraft:item.bucket.fill",
+      "empty_sound": "minecraft:item.bucket.empty",
+      "empty": "windswept:wooden_bucket",
+      "capacity": "BUCKET"
+    },
+    {
+      "filled": [
+        "minecraft:potion"
+      ],
+      "empty": "minecraft:glass_bottle",
+      "capacity": "BOTTLE"
+    },
+    {
+      "filled": [
+        "xercamod:item_glass_of_water"
+      ],
+      "empty": "xercamod:item_glass",
+      "capacity": "BUCKET"
+    },
+    {
+      "filled": [
+        "miners_delight:water_cup"
+      ],
+      "empty": "miners_delight:copper_cup",
+      "capacity": "BUCKET"
+    },
+    {
+      "filled": [
+        "tea_kettle:water_kettle"
+      ],
+      "empty": "tea_kettle:empty_kettle",
+      "capacity": 4
+    },
+    {
+      "filled": [
+        "thirstwastaken2:terracotta_water_bowl"
+      ],
+      "empty": "thirstwastaken2:terracotta_bowl",
+      "capacity": 1
+    }
+  ],
+  "equivalent_fluids": "#c:water",
+  "preserved_components_from_item": [
+    "thirst:purity",
+    "thirstwastaken2:water_purity",
+    "thirstwastaken2:water_salty"
+  ],
+  "flowing_texture": "minecraft:block/water_flow",
+  "still_texture": "minecraft:block/water_still",
+  "translation_key": "block.minecraft.water"
+}

@@ -1,0 +1,29 @@
+package net.mehvahdjukaar.moonlight.core.misc;
+
+import net.mehvahdjukaar.moonlight.api.map.CustomMapData;
+import net.mehvahdjukaar.moonlight.api.map.decoration.MLMapDecoration;
+import net.minecraft.resources.Identifier;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface IMapDataPacketExtension {
+
+    Optional<List<CustomMapData.DirtyDataPatch<?,?>>> moonlight$getDirtyCustomData();
+
+    Optional<List<MLMapDecoration>> moonlight$getCustomDecorations();
+
+    Identifier moonlight$getDimension();
+
+    int moonlight$getMapCenterX();
+
+    int moonlight$getMapCenterZ();
+
+    void moonlight$setDimension(Identifier dim);
+
+    void moonlight$setMapCenter(int x, int z);
+
+    void moonlight$setCustomDecorations(Optional<List<MLMapDecoration>> deco);
+
+    void moonlight$setDirtyCustomData(Optional<List<CustomMapData.DirtyDataPatch<?, ?>>> tag);
+}
