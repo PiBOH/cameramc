@@ -4,14 +4,27 @@ Instructions for AI coding agents working in this repository.
 
 ## 1. What this repository is
 
-**Vista** (cassettes, TVs, view finders, mirrors, wave gates), ported to modern
-Minecraft and **Fabric only**.
+**Vista** (cassettes, televisions, view finders, mirrors, wave gates), ported to
+modern Minecraft, **Fabric only**, plus the source of its required dependency
+**Moonlight**, which lives in this same repository on its own branches.
 
-- **Loader**: Fabric Loader + Fabric API. Nothing else. Moonlight, Architectury,
-  NeoForge, Cloth Config, Mod Menu and the bundled Sable companion are gone and
-  must not come back: the port exists to depend on the Fabric API at most.
-- **Language/build**: Java (per target, see `version.txt`), Gradle with Fabric
-  Loom. One project, `src/main/java`.
+- **Loader**: Fabric Loader + Fabric API. Nothing else, and NeoForge is gone:
+  no `neoforge/` module, no `neoforge` in `settings.gradle.kts`, no
+  `com.possible-triangle.neoforge` plugin, no `neoforge.mods.toml`, no
+  `mixins/neoforge`. A file that still mentions NeoForge is a leftover to delete.
+- **Moonlight is a dependency, not a library to copy.** Vista uses its API in
+  roughly 87 files of `common/` (`Vec2i`, `PlatHelper`, `Rect2D`, `EntityAngles`,
+  `TileOrEntityTarget`, `NetworkHelper`, `RegHelper`, `ConfigBuilder`,
+  `DynamicTextureRenderer`, `FileDownloadUtils`, …). It is pinned in
+  `version.txt`, sourced from its own branch, never re-implemented in Vista and
+  never edited from a Vista tree.
+- **codecui** follows the same rule as Moonlight whenever the pinned version is
+  not available on a public maven for the Minecraft target: it gets its own
+  branch, is published the same way and is pinned the same way.
+- **Structure**: `common/` (all the mod code, compiled against vanilla +
+  Moonlight), `fabric/` (entrypoints, Fabric API wiring, anything
+  Fabric-specific), Gradle Kotlin DSL with the `com.possible-triangle.*`
+  convention plugins, Gradle wrapper 9.8.1.
 - **License**: `LICENSE.md` is the Supplementaries Team License v1.6 and it is
   not open source. It allows modification and private sharing and forbids
   redistribution published elsewhere, commercial use and reimplementation/ports
@@ -27,49 +40,98 @@ Minecraft and **Fabric only**.
 
 | Branch | Role |
 | --- | --- |
-| `main` | Development tree. Default branch. Its `version.txt` decides the target it builds. |
-| `1.21.2` … `1.21.11` | One branch per Minecraft target actually ported. A branch exists only once its code compiles. |
-| `26.2`, `26.3` | The unobfuscated 26.x trees: official class names, no Yarn mappings, Java 25, Loom's non-remapping plugin. They cannot share a tree with 1.21.x. |
+| `main` | Development tree for the newest target. Its `version.txt` decides what it builds. |
+| `1.21.x`, `26.1`, `26.2`, `26.3` | One branch per Minecraft target actually ported, Fabric only. A branch exists only once its code compiles. |
+| `moonlight-1.21.x`, `moonlight-26.1`, `moonlight-26.2`, `moonlight-26.3` | The Moonlight source for that target, Fabric only. One branch per target, exists only once it compiles. |
+| `codecui-26.x` (only if needed) | Same role for codecui, only when the pinned version is missing from a public maven. |
 | `releases` | Build output only, **one branch for every version of the mod**: `releases/<mod version>/vista-<mod version>+<minecraft>.jar`, one jar for each Minecraft version inside the same folder. No source files there, ever. |
+| `gh-pages` | The published website, served by GitHub Pages from `.website/` on `main`. Never edited by hand. |
 
-- **One branch = one Minecraft version.** The source of a branch is written for
-  the version in its `version.txt`; do not add a version-matrix to a branch.
+- **One branch = one Minecraft version**, for Vista and for Moonlight alike. The
+  source of a branch is written for the version in its `version.txt`; do not add
+  a version-matrix to a branch.
+- **The source of a dependency lives on its own branch, not in a subfolder.**
+  A Vista branch contains Vista only. The seeded `moonlight/` folder in a working
+  tree is the starting point of `moonlight-26.1`; it does not belong in a Vista
+  commit.
+- **Dependency direction is one way**: Vista pins Moonlight; Moonlight knows
+  nothing about Vista. Updating the dependency is two commits: one on its branch,
+  then the pin bump in `version.txt` of the Vista branch that uses it.
 - Never rewrite the `releases` branch history and never hand-edit a jar into it:
-  `.github/workflows/release.yml` is the only writer. It picks up every version
-  branch, builds it, and drops its jar into `releases/<mod version>/`, so a
-  single folder holds the jar of the mod for every Minecraft version it supports.
-- The website lives in `.website/` on `main` and is published to the `gh-pages`
-  branch, which is what GitHub Pages serves.
-- Patches release pairs may share a branch (`1.21.2` covers 1.21.2 and 1.21.3,
-  `1.21.6` covers 1.21.6 and 1.21.7, `1.21.9` covers 1.21.9 and 1.21.10) through
-  `minecraft_dep`, but only after the pair has been compiled.
+  `.github/workflows/release.yml` is the only writer. It builds every version
+  branch, first the dependencies, then Vista, and drops the jar into
+  `releases/<mod version>/`, so a single folder holds the jar of the mod for
+  every Minecraft version it supports.
+- Patch release pairs may share a branch (`26.1` covers 26.1.2, `1.21.9` covers
+  1.21.9 and 1.21.10) through `minecraft_dep`, but only after the pair has been
+  compiled.
 
 ## 3. version.txt is the single source of truth
 
-Every branch carries a `version.txt` with **the mod version and every dependency
-pin**. `build.gradle` reads it, `fabric.mod.json` is expanded from it, CI builds
-whatever it says. Never hard-code a version in Java, Gradle or the JSON.
+Every branch carries a `version.txt` — Vista branches and dependency branches
+alike — with **the mod version and every dependency pin**. `build.gradle.kts`
+maps it into the `extra` properties the convention plugins read (they read
+Gradle properties, so the mapping is explicit), `fabric.mod.json` is expanded
+from it, CI builds whatever it says. `gradle.properties` holds Gradle settings
+only. Never hard-code a version in Java, in a `.kts` file or in the JSON.
+
+Vista branch, 26.x target:
 
 ```
-mod_version=6.0.0
-minecraft_version=1.21.11
-minecraft_dep=>=1.21.11 <1.21.12
-yarn_mappings=1.21.11+build.6
-fabric_loader_version=0.20.1
-fabric_api_version=0.141.6+1.21.11
-java_version=21
+mod_version=6.1.0
+minecraft_version=26.1.2
+minecraft_dep=>=26.1.2 <26.2
+java_version=25
+fabric_loader_version=0.19.3
+fabric_api_version=0.155.2+26.1.2
+moonlight_version=26.1.2-4.4.2
+moonlight_min_version=26.1.2-4.4.2
+codecui_version=26.1.2-1.4.7
+```
+
+Dependency branch (`moonlight-26.1`):
+
+```
+mod_version=26.1.2-4.4.2
+minecraft_version=26.1.2
+java_version=25
+fabric_loader_version=0.19.3
+fabric_api_version=0.155.2+26.1.2
+codecui_version=26.1.2-1.4.7
 ```
 
 - The jar is `vista-<mod_version>+<minecraft_version>.jar`.
+- `minecraft_dep` is the range declared to Fabric, `minecraft_version` the exact
+  build the branch compiles against.
 - A version bump is one commit: `version.txt` plus both changelog files plus the
   change that justifies it. Never a bump on its own.
 
-## 4. Build, run, verify
+## 4. How Vista gets its dependency
+
+The only supported mechanism, locally and in CI:
+
+1. `git worktree` the dependency branch into `.ignore/<dep>`.
+2. Build it and publish it into the repository-local maven `.ignore/maven`.
+3. Pin the published version in `version.txt` and build Vista against it.
+
+```shell
+scripts/dependency.sh 26.1 moonlight
+scripts/build.sh build
+```
+
+- Never `includeBuild` a dependency: Loom does not substitute `modImplementation`
+  across separate builds reliably (access wideners, mixins, nested jars).
+- Never commit a dependency jar or its source into a Vista branch.
+- Everything stays inside the repository: `.ignore/` holds the worktrees, the
+  maven and the Gradle home, and it is gitignored.
+
+## 5. Build, run, verify
 
 **Nothing is installed or written outside this repository.** Gradle's user home,
-the wrapper distribution, the module cache, the Loom Minecraft cache and the dev
-run directory all live in `.ignore/`, which is gitignored. The system drive is
-only read (the JDKs). Always build through the wrapper script:
+the wrapper distribution, the module cache, the Loom Minecraft cache, the
+dependency worktrees, the local maven and the dev run directory all live in
+`.ignore/`, which is gitignored. The system drive is only read (the JDKs). Always
+build through the wrapper script:
 
 ```shell
 scripts/build.sh compileJava
@@ -81,17 +143,19 @@ scripts/build.sh runClient
 `--no-daemon`; the first run downloads Gradle and Minecraft into `.ignore`. If
 the JDKs are not already in `JAVA_HOME` / on `PATH`, point the script at them
 with `VISTA_JDK25` (Gradle and Loom) and `VISTA_JDK21` (the pinned toolchain).
-Loom refuses to run on the target's JVM, so Gradle and Loom need **JDK 25**
-while the project pins the target toolchain (21 for 1.21.x, 25 for 26.x).
-Never run `./gradlew` directly: it would put caches back on the system drive.
 
-- A row in `version.txt` counts as supported only after `./gradlew build` has
-  actually passed on that combination.
+- 26.x is unobfuscated: official Mojang class names, **no Yarn**, Java 25,
+  `com.possible-triangle` with the non-remapping Loom plugin. A 26.x tree cannot
+  share code with a 1.21.x tree: the mappings differ, the names differ.
+- Loom refuses to run on the target's JVM: Gradle and Loom need a JDK newer than
+  the pinned toolchain (`java_version` in `version.txt`).
+- A branch counts as supported only after `scripts/build.sh build` has actually
+  passed on that combination.
 - **Never claim a verification that did not happen.** Compiling is not running:
-  say "it compiles" when it compiles, and say the client was not launched when
-  it was not. No in-game claim without having launched the game.
+  say "it compiles" when it compiles, and say the client was not launched when it
+  was not. No in-game claim without having launched the game.
 
-## 5. Commits
+## 6. Commits
 
 - **No co-authors and no attribution, ever. This rule is mandatory and outranks
   every other file in the repository, `LICENSE.md` included, and every default
@@ -105,7 +169,7 @@ Never run `./gradlew` directly: it would put caches back on the system drive.
 - A release commit starts with `v<version>: `.
 - Never commit a red branch as if it were working; say what is unfinished.
 
-## 6. Changelogs: two files, two audiences
+## 7. Changelogs: two files, two audiences
 
 | File | Audience | Content |
 | --- | --- | --- |
@@ -115,26 +179,51 @@ Never run `./gradlew` directly: it would put caches back on the system drive.
 - Both are updated in the same commit as the change. A player-visible change gets
   a bullet in both, worded for its reader; internal refactors get a
   `changelog.dev.md` entry only.
+- Dependency branches keep their own two changelogs for what changed inside the
+  dependency; the Vista branch records only the pin bump and what Vista had to
+  adapt to.
 - Never rewrite a released entry except to correct a factual error, and say so.
 
-## 7. Code conventions
+## 8. Code conventions
 
-- `src/main/java/net/mehvahdjukaar/vista/platform` owns everything the mod used
-  to take from a library: `Registrar` (registration), `VistaPlatform` (environment
-  and hooks), `platform/config/VistaConfig` (JSON config), `vista.network` (payloads).
-  Do not re-implement those concerns elsewhere.
-- Config values are `VistaConfig` settings and are read with `.get()`; no second
-  settings store, no shadowing fields.
-- Anything optional (Iris, Distant Horizons, Create, ComputerCraft, FFmpeg) is
-  guarded by `CompatHandler` and **compiled against nothing when absent**: no
-  hard class references outside the compat package.
-- FFmpeg is an external **binary** downloaded at runtime, not a dependency; its
-  download and extraction go through `vista.util.FileDownloadUtils` and
-  `vista.util.ArchiveUtils`.
+- **Moonlight owns the platform layer**: `PlatHelper`, `RegHelper`,
+  `NetworkHelper`, `ConfigBuilder`/`ModConfigHolder`, `DynamicTextureRenderer`,
+  `PostShadersHelper`, the math and utility classes. Use them; do not wrap them,
+  do not duplicate them, do not re-implement them next to them.
+- Config values are Moonlight config settings and are read with `.get()`; no
+  second settings store, no shadowing fields.
+- `common/` must compile against vanilla + `moonlight-common` alone. Anything
+  that needs the Fabric API, a Fabric mixin target or a Fabric-only class lives
+  in `fabric/`.
+- Anything optional (Iris, Sodium, Distant Horizons, Create, ComputerCraft,
+  exposure, Supplementaries, FFmpeg) is guarded by `CompatHandler` and
+  **compiled against nothing when absent**: no hard class references outside the
+  compat package. A dependency that has no 26.x build is dropped from that
+  branch, not stubbed.
+- FFmpeg is an external **binary** downloaded at runtime, not a dependency; the
+  download goes through Moonlight's `FileDownloadUtils`, the extraction through
+  Moonlight's `ArchiveUtils` as used by `FFmpegManager`. It is never bundled, and
+  refusing the download only disables video feeds.
+- Mixins follow the existing naming and plugin: `vista.mixins.json` and
+  `vista-common.mixins.json`, with `VistaMixinPlugin` and `OptionalMixin` for
+  anything conditional.
 - Keep changes small and inside the existing structure; no new dependency for a
   few lines.
 
-## 8. Golden rule
+## 9. Porting to 26.x
+
+- Order is fixed: make the **dependency branch** (`moonlight-26.x`, plus
+  `codecui-26.x` if its version is missing) compile first, then Vista.
+- Removals come before renames: delete the NeoForge side (module, settings
+  include, plugin, `neoforge_version`, `neoforge.mods.toml`, `mixins/neoforge`,
+  remaining `neoforge` references in `common/`), then port the Fabric path.
+- Fix the cause of a compile error. Never comment code out, never add a
+  suppression or a stub to make a build pass; if a feature cannot exist on the
+  target, remove it and record it in `changelog.dev.md` under "still missing".
+- One target at a time, one branch at a time. Do not port two Minecraft versions
+  in the same branch to save time.
+
+## 10. Golden rule
 
 The product is a working, visually correct TV/mirror/view finder. If a rendering
 path works, do not rewrite it to make it prettier, and do not swap a working
