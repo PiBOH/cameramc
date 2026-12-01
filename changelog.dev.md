@@ -48,22 +48,37 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   `RefurbishedFurnitureCompat*`, `SupernaturalCompat`, `VampirismCompat`,
   `CanvasTapeTextures`, `WatermediaSession`). None of those mods has a 26.x
   build, and `CompatHandler` cannot reference classes that do not exist.
-- `:common:compileJava` currently reports 2012 errors across 94 of the 208 files.
-  They group into:
+- The mechanical pass is done and its four groups are at zero:
+
+  | before | after |
+  | --- | --- |
+  | `ResourceLocation` → `Identifier` (42 files) | 0 left |
+  | record accessors: `ChunkPos.x()`/`z()`, `pack()`, `unpack()`, `containing()`, `SpriteContents.FrameInfo.time()`/`index()` | 0 left |
+  | `Level.isClientSide` → `isClientSide()` (21 call sites) | 0 left |
+  | private fields the feed renderer swaps (`LevelRenderer` camera state, `applyFrustum`, `sectionRenderDispatcher` → getter, `Level.getRandom()`, `Inventory.getSelectedSlot()`) | 0 left, widened in the access widener where 26.1 has no getter |
+
+- `:common:compileJava` went from 2012 errors in 94 of the 208 files to 1410 in
+  74. What remains is not a rename:
 
   | group | what it is |
   | --- | --- |
-  | `cannot find symbol` (1444) | `net.minecraft.resources.ResourceLocation` → `Identifier`, moved helpers, the removed compat symbols |
-  | record accessors | `ChunkPos.x()` / `z()` replaced by the record components; same for `SpriteContents.FrameInfo`, `Vec3i` users |
-  | `does not override` (132) | `BlockEntityRenderer<T>` became `BlockEntityRenderer<T, S>` and `render` now takes a render state |
-  | visibility | `Level.isClientSide` is private on 26.1; callers go through `isClientSide()` |
+  | `cannot find symbol` (980) | classes 26.1 removed or moved: `GuiGraphics`, `RenderType` (now `client.renderer.rendertype`), `ShaderInstance`, `ShaderStateShard`, `TexturingStateShard`, `LightTexture`, `PaintingVariant`, `Input`, `Util`, `Material` (now a sprite record), `ItemInteractionResult` |
+  | `does not override` (132) | `BlockEntityRenderer<T, S>` and the rest of the render-state refactor |
 
-- After the mechanical pass the render path needs judgement, not search and
-  replace: 26.1 draws through a framegraph (`LevelRenderer` targets collected in
-  `LevelTargetBundle`, `PostChain` replacing the `ShaderInstance` post chain,
-  `GpuBufferSlice` replacing the saved `RenderSystem` matrices). That is the
-  largest remaining piece and it is what the TV, mirror and view finder feeds
-  hang on.
+- `BlockEntityRenderer` is a redraw, not a signature change. 26.1 wants
+  `createRenderState()`, `extractRenderState(T, S, float, Vec3, CrumblingOverlay)`
+  and `submit(S, PoseStack, SubmitNodeCollector, CameraRenderState)`; geometry is
+  submitted as custom geometry or, for models, through
+  `submitModel(..., SpriteId, SpriteGetter, ...)`, and `Material` no longer has
+  `buffer()` at all. The four Vista renderers therefore cannot be converted
+  before `VistaRenderTypes` is rebuilt on `RenderPipeline`: its 122 errors are
+  exactly the `ShaderInstance` / `ShaderStateShard` / `CompositeState` layer the
+  custom render types are made of.
+- After that the render path needs judgement: 26.1 draws through a framegraph
+  (`LevelRenderer` targets collected in `LevelTargetBundle`, `PostChain`
+  replacing the `ShaderInstance` post chain, `GpuBufferSlice` replacing the saved
+  `RenderSystem` matrices). That is the largest remaining piece and it is what
+  the TV, mirror and view finder feeds hang on.
 
 ### Still missing
 
