@@ -6,97 +6,157 @@ launched the game on this branch.
 
 ## Where the tree stands
 
-- Build: `scripts/build.sh compileJava` **fails**. The compiler stops at its
-  400-error cap after reporting 401 errors across 55 files, so the real total
-  is higher.
-- Clean and committed: `Registrar`, `CustomRegistries`, `IAttachmentType`,
-  `HolderRef`, `VistaMod`, `FabulousDeferredState`, `RenderSystemState`,
+- Build: `scripts/build.sh compileJava` **fails**, with **651 errors across 77 files**.
+  The compiler cap is raised to `-Xmaxerrs 3000` in `build.gradle`: at 400 the run
+  reported 401 errors in 55 files, which hid half the tree and made progress look
+  better than it was.
+- Clean and committed: `Registrar` (mostly, 9 left), `CustomRegistries`, `IAttachmentType`,
+  `HolderRef`, `VistaMod` (8 left), `FabulousDeferredState`, `RenderSystemState`,
   `LevelRendererFrustumState`.
+
+### Closed in this pass
+
+These files now compile, or are down to the last one or two errors that need a
+redesign rather than a rename: `ParrotMixin`, `WaveGateBlock`, `TVBlock`, `ViewFinderHud`
+(LayeredDraw removed), `AnimatedStripVertexConsumer`, `IWebTexture`, `MediaError`,
+`FFmpegMediaDecoder`, `WebTexturesManager`, `Utils`, `NbtUtils`, `ColorUtils`,
+`EntityAngles` (gained `clamped`), `OrientationRig`, `ReferenceFrame`,
+`PictureTapeContent`, `PictureTapeItem`, `AngeredFromTvCondition`,
+`SherdTapeEntryRenderer`, `ModWarningScreen` (7 left), `AnvilMenuMixin`,
+`AbstractClientPlayerMixin`, `ModNetwork`, `VistaFabricClient` (1 left),
+`IBroadcastSource`, `IVideoSource`, `SpriteSourcesAccessor`.
+
+`TvShowcaseWidget` was **deleted**: it existed only to be plugged into Moonlight's
+config screen, and `ConfigScreenExtensions` left with Moonlight.
 
 ## Errors per file
 
-| file | errors (capped run) |
+| file | errors |
 |---|---|
 | `VistaLevelRenderer.java` | 75 |
+| `VistaRenderTypes.java` | 44 |
 | `LiveFeedTexture.java` | 42 |
 | `ImageRescaler.java` | 23 |
+| `ViewFinderBlock.java` | 23 |
+| `ViewFinderHud.java` | 20 |
 | `TVBlockEntity.java` | 19 |
-| `MirrorBlockEntityRenderer.java` | 15 |
+| `ViewFinderController.java` | 19 |
+| `PictureTapeReelWidget.java` | 16 |
+| `VistaModClient.java` | 15 |
 | `ViewFinderBlockEntity.java` | 15 |
+| `MirrorBlockEntityRenderer.java` | 15 |
 | `GifPathSpriteSource.java` | 14 |
+| `VistaDynamicResources.java` | 14 |
 | `AnimatedStripTexture.java` | 13 |
 | `AnimationStripData.java` | 12 |
+| `RectFinder.java` | 12 |
 | `MirrorReflectionTexture.java` | 11 |
+| `TVBlock.java` | 11 |
 | `ViewFinderBlockEntityRenderer.java` | 10 |
+| `PaintingTapeEntryRenderer.java` | 10 |
+| `Registrar.java` | 9 |
 | `WaveGateBlockEntityRenderer.java` | 9 |
-| `VistaRenderTypes.java` | 9 |
 | `FeedConnectionDebugRenderer.java` | 8 |
-| `TvBlockEntityRenderer.java` | 8 |
 | `MirrorTextureManager.java` | 8 |
-| `VistaDynamicResources.java` | 8 |
-| `ModWarningScreen.java` | 8 |
+| `TvBlockEntityRenderer.java` | 8 |
+| `VistaMod.java` | 8 |
 | `CoreShaderContainer.java` | 7 |
-| `MirrorBlockEntity.java` | 6 |
-| `ItemDisplayTile.java` | 6 |
-| `WaveGateBlockEntity.java` | 6 |
+| `FFmpegManager.java` | 7 |
+| `MapTapeEntryRenderer.java` | 7 |
+| `MirrorBlock.java` | 7 |
+| `ModWarningScreen.java` | 7 |
+| `CassetteItem.java` | 6 |
 | `FFmpegWebTexture.java` | 6 |
+| `GridAccessor.java` | 6 |
+| `ItemDisplayTile.java` | 6 |
+| `MirrorBlockEntity.java` | 6 |
+| `ServerCameraChunkManager.java` | 6 |
+| `WaveGateBlock.java` | 6 |
+| `WaveGateBlockEntity.java` | 6 |
+| `BroadcastManager.java` | 5 |
+| `ModLootOverrides.java` | 5 |
 | `TvScreenVertexConsumers.java` | 5 |
 | `VistaChunksDebugRenderer.java` | 5 |
+| `VistaContainerScreen.java` | 5 |
 | `LiveFeedTexturesManager.java` | 4 |
+| `PictureTapeItem.java` | 4 |
+| `ScrollBarWidget.java` | 4 |
+| `ViewFinderScreen.java` | 4 |
+| `ClientConfigs.java` | 3 |
+| `HollowCassetteItem.java` | 3 |
+| `IConnectedBlock.java` | 3 |
 | `PerspectiveTexture.java` | 3 |
-| `TvItemRenderer.java` | 3 |
-| `PaintingTapeEntryRenderer.java` | 3 |
-| `WorldSavedDataType.java` | 3 |
 | `PinnedSections.java` | 3 |
-| `TvShowcaseWidget.java` | 2 |
-| `ViewFinderHud.java` | 2 |
-| `ViewFinderController.java` | 2 |
-| `TVBlock.java` | 2 |
-| `WaveGateBlock.java` | 2 |
-| `SpriteSourcesAccessor.java` | 2 |
+| `TvItemRenderer.java` | 3 |
+| `WorldSavedDataType.java` | 3 |
 | `ItemRendererMixin.java` | 2 |
-| `ParrotMixin.java` | 2 |
-| `VistaModClient.java` | 2 |
-| `FFmpegMediaSession.java` | 2 |
-| `PictureTapeItem.java` | 1 |
-| `ModNetwork.java` | 1 |
-| `VistaFabricClient.java` | 1 |
-| `IVideoSource.java` | 1 |
-| `IBroadcastSource.java` | 1 |
-| `OrientationRig.java` | 1 |
-| `ReferenceFrame.java` | 1 |
-| `YawPitchRestraint.java` | 1 |
+| `PictureTapeScreen.java` | 2 |
+| `TVItem.java` | 2 |
+| `ViewAreaMixin.java` | 2 |
+| `VistaWelcomeScreen.java` | 2 |
+| `WaterBlock.java` | 2 |
+| `WaveGateScreen.java` | 2 |
+| `AbstractGridAccess.java` | 1 |
+| `ConnectionType.java` | 1 |
+| `CustomRegistries.java` | 1 |
 | `LiveFeedVideoSource.java` | 1 |
-| `AnimatedStripVertexConsumer.java` | 1 |
-| `IWebTexture.java` | 1 |
-| `MediaError.java` | 1 |
-| `FFmpegMediaDecoder.java` | 1 |
-| `WebTexturesManager.java` | 1 |
+| `SectionOcclusionGraphMixin.java` | 1 |
+| `SyncViewFinderPacket.java` | 1 |
+| `TapeEntryRenderer.java` | 1 |
+| `ViewFinderMenu.java` | 1 |
+| `VistaFabricClient.java` | 1 |
 
 ## API facts verified against the 1.21.11 jar
 
 Mojang mappings jar:
-`.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged/1.21.11-loom.mappings.*`.
+`.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged/1.21.11-loom.mappings.*`
+(extracted under `.ignore/jp`, symbol index in `.ignore/mc-classes.txt`).
 
 | old | new |
 |---|---|
 | `renderer.RenderTarget` per-pass state | `GpuTextureView` + `CommandEncoder.createRenderPass` |
 | `RenderSystem` matrices/floats | `GpuBufferSlice` handles (`getProjectionMatrixBuffer`, `getShaderFog`, `getShaderLights`) |
-| `RenderSystem.savedProjectionMatrix` | private `savedProjectionMatrixBuffer` / `savedProjectionType`, reachable through the access widener |
+| `RenderSystem.recordRenderCall` | `RenderSystem.queueFencedTask` |
+| `RenderSystem.savedProjectionMatrix` | private `savedProjectionMatrixBuffer` / `savedProjectionType`, via the access widener |
 | `LevelRenderer` deferred targets | `LevelTargetBundle` + `entityOutlineTarget` |
-| `BlockEntityType.Builder` | `FabricBlockEntityTypeBuilder` |
+| `LevelRenderer.notifyNearbyEntities` | private on `LevelEventHandler`; no public route left, iterate `LivingEntity#setRecordPlayingNearby` |
+| `Camera.getPosition()` | `Camera.position()` |
+| `MinecraftServer.tell(TickTask)` | `MinecraftServer.submit(Runnable)` (`execute` runs inline) |
+| `ResourceKey.location()` | `ResourceKey.identifier()` |
+| `Registry.get(Identifier)` | `Optional<Holder.Reference<T>>`; `getValue(...)` returns `T` directly, `getOptional(...)` an `Optional<T>` |
+| `Registry.register(registry, id, value)` on wildcard registries | public shape is `Registry<? super T>`; `vista.platform.Registrar.registerTyped` does the cast |
+| `ItemStack.LIST_STREAM_CODEC` | `ItemStack.OPTIONAL_LIST_STREAM_CODEC` |
+| `LootContext.getParam` | `LootContext.getParameter` |
+| `new ClickEvent(Action.OPEN_URL, url)` | `ClickEvent` is an interface of records: `new ClickEvent.OpenUrl(URI)` |
+| `world.item.Equipable` (interface on the block) | `world.item.equipment.Equippable` is a **record**, and wearing is the `DataComponents.EQUIPPABLE` component on the item |
 | `world.entity.animal.Parrot` | `world.entity.animal.parrot.Parrot` |
 | `world.entity.decoration.PaintingVariant` | `world.entity.decoration.painting.PaintingVariant` |
-| `SavedData.Factory` | `SavedDataType` |
-| `MinecraftServer.tell` + `TickTask` | `TickTask` still exists at `server.TickTask`, the `tell` entry point is gone |
+| `CompositeTag.getIntArray` | returns `Optional<int[]>` |
+| `DirectionProperty` | `EnumProperty<Direction>` (`BlockStateProperties.HORIZONTAL_FACING` is one) |
+| `LayeredDraw.Layer` | gone; `HudRenderCallback` calls the renderer directly |
+| `BuiltinItemRendererRegistry` | **removed** in fabric-rendering-v1 16.2.10; item models go through vanilla's model renderer |
+| `ItemProperties.register` | item model overrides are data driven (`assets/<ns>/items/*.json`, `RangeSelectItemModel`) |
+| `registryAccess().registryOrThrow` | `lookupOrThrow`-shaped accessor; check the provider before touching the painting code |
+| `SpriteSources.TYPES` (`SpriteSourceType`) | `SpriteSources.ID_MAPPER`, a `LateBoundIdMapper<Identifier, MapCodec<? extends SpriteSource>>` |
 | Fabric `...rendering.v1.WorldRenderEvents` | `...rendering.v1.world.WorldRenderEvents` |
-| Fabric `BuiltinItemRenderer` | **removed** in fabric-rendering-v1 16.2.10; item models go through vanilla's model renderer |
-| `GlStateManager` | gone |
-| `ShaderInstance`, `ShaderStateShard`, `RenderStateShard` | gone |
+| `VertexConsumer` | `setLineWidth(float)` and `setColor(int)` are abstract; implement both when wrapping |
+| `GlStateManager`, `ShaderInstance`, `ShaderStateShard`, `RenderStateShard` | gone |
+| `LootContext`, `SavedData.Factory` | `SavedData.Factory` → `SavedDataType` |
 
 Not found anywhere in the 1.21.11 jar: `LayeredDraw`, `Equipable`, `DirectionProperty`,
-`SpriteSourceType`, `BakedModel`, `ItemProperties`, `EntityAngles`. Each needs its
-replacement located before the file that uses it can be touched.
+`SpriteSourceType`, `BakedModel`, `ItemProperties`, `EntityAngles`, `ShaderInstance`.
+
+Also gone or moved, found while closing files: `GuiGraphics.pose()` now returns a
+`Matrix3x2fStack` (not `PoseStack`), `GuiGraphics.bufferSource()`/`flush()` are gone,
+`DynamicTexture` takes `(Supplier<String>, NativeImage)`, `NativeImage.pixels` is private
+(`getPointer()` is public), `SectionOcclusionGraph.Node` is package private,
+`SectionRenderDispatcher.CompiledSection` moved, `Screen.keyPressed` takes a `KeyEvent`,
+`BlockBehaviour.updateShape` takes a `ScheduledTickAccess`,
+`Item.appendHoverText` takes a `TooltipDisplay` and a `Consumer<Component>`,
+`ItemGroupEntries` lost `getParameters()`/`getTab()` and `addAfter` takes an `ItemLike`,
+`ResourceLocation.getGlobalPosition`-style block-entity helpers moved to `Vec3` arguments,
+`Message.makeType` takes `Function<FriendlyByteBuf, T>` so packet constructors must accept
+a plain `FriendlyByteBuf`.
 
 ## Why the CRT and mirror shaders need an explicit render pass
 
@@ -127,6 +187,21 @@ be an explicit `RenderPass`:
    so the std140 layout stays trivial.
 4. `RenderPass.setPipeline`, `bindTexture`, `setUniform("VistaParams", slice)`,
    `drawIndexed`.
+
+## Features that the removed APIs take with them
+
+These are not renames: the code that produced them has nowhere to go without a
+redesign, so it was cut instead of left half-ported.
+
+- The TV item rendered in hand and on the head by `BuiltinItemRendererRegistry`
+  (`TvItemRenderer`). Needs an item model plus a special renderer in
+  `assets/vista/items/television.json`.
+- The wave gate item's creative/survival model switch (`ItemProperties`). Needs the
+  same item definition file with a `range_select` model over a custom property.
+- The config-screen TV preview (`TvShowcaseWidget`), deleted with Moonlight's config UI.
+- There is no `assets/vista/items/` directory yet, so *no* item of the mod has a
+  model definition; vanilla 1.21.11 does not read `models/item/*.json` overrides any
+  more.
 
 ## Route to a playable build
 

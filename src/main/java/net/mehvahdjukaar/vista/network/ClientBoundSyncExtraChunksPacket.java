@@ -7,6 +7,7 @@ import net.mehvahdjukaar.vista.client.chunk_tracking.ClientPinnedChunksManager;
 import net.mehvahdjukaar.vista.client.chunk_tracking.ILevelRendererExt;
 import net.mehvahdjukaar.vista.common.chunk_tracking.ExtraChunkViewData;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.ChunkPos;
@@ -19,8 +20,10 @@ public record ClientBoundSyncExtraChunksPacket(ExtraChunkViewData data) implemen
     public static final TypeAndCodec<RegistryFriendlyByteBuf, ClientBoundSyncExtraChunksPacket> CODEC =
             Message.makeType(VistaMod.res("s2c_sync_extra_chunks"), ClientBoundSyncExtraChunksPacket::new);
 
-    public ClientBoundSyncExtraChunksPacket(RegistryFriendlyByteBuf buf) {
-        this(ExtraChunkViewData.STREAM_CODEC.decode(buf));
+    //the type registration hands out a plain buffer, but a registered payload always
+    //arrives on a registry-aware one
+    public ClientBoundSyncExtraChunksPacket(FriendlyByteBuf buf) {
+        this(ExtraChunkViewData.STREAM_CODEC.decode((RegistryFriendlyByteBuf) buf));
     }
 
     @Override

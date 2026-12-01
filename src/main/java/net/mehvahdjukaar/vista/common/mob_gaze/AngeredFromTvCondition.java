@@ -20,7 +20,7 @@ public class AngeredFromTvCondition implements LootItemCondition {
 
     @Override
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getParam(LootContextParams.THIS_ENTITY);
+        Entity entity = lootContext.getParameter(LootContextParams.THIS_ENTITY);
         if (entity instanceof EnderMan em) {
             Boolean wasAngry = VistaMod.ENDERMAN_CAP.getOrNull(em);
             return wasAngry != null && wasAngry;

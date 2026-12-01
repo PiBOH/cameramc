@@ -127,8 +127,8 @@ public class FFmpegMediaSession implements IMediaSession {
     @Nullable
     private String downloadToCache() throws Exception {
         Path videoPath = cacheManager.getOrDownload(uri,
-                percent -> this.downloadProgress = percent,
-                (attempt, max, cause) -> this.retrying = true);
+                (downloaded, total) -> this.downloadProgress = total > 0 ? (int) (downloaded * 100 / total) : -1,
+                (attempt, cause) -> this.retrying = true);
         this.retrying = false;
         this.downloadProgress = -1;
 

@@ -17,7 +17,6 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -34,7 +33,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, Equipable, IOptionalEntityBlock, WorldlyContainerHolder, IConnectedBlock {
+//Equippable is a data component on the item now, see VistaMod.TV_ITEM
+public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, IOptionalEntityBlock, WorldlyContainerHolder, IConnectedBlock {
 
     public static final MapCodec<TVBlock> CODEC = simpleCodec(TVBlock::new);
     public static final EnumProperty<PowerState> POWER_STATE = EnumProperty.create("powered", PowerState.class);
@@ -81,11 +81,6 @@ public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, 
         BlockEntity master = findMasterBlockEntity(level, pos, state);
         if (master instanceof WorldlyContainer wc) return wc;
         return EmptyWorldlyContainer.INSTANCE;
-    }
-
-    @Override
-    public EquipmentSlot getEquipmentSlot() {
-        return EquipmentSlot.HEAD;
     }
 
     @Override

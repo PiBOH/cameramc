@@ -54,15 +54,28 @@ public final class Registrar {
         return () -> value;
     }
 
+    /**
+     * Same as {@link #register} for the registries whose key is typed on a wildcard
+     * ({@code Registry<BlockEntityType<?>>}); the cast is what the old API did for us.
+     */
+    @SuppressWarnings("unchecked")
+    private static <T, R> RegSupplier<T> registerTyped(Identifier id, Supplier<T> factory,
+                                                      ResourceKey<Registry<R>> registryKey) {
+        Registry<R> registry = registryOf(registryKey);
+        T value = factory.get();
+        Registry.register(registry, id, (R) value);
+        return () -> value;
+    }
+
     @SuppressWarnings("unchecked")
     private static <T> Registry<T> registryOf(ResourceKey<Registry<T>> key) {
-        return (Registry<T>) BuiltInRegistries.REGISTRY.getValue(key.location());
+        return (Registry<T>) BuiltInRegistries.REGISTRY.getValue(key.identifier());
     }
 
     // ------------------------------------------------------------------- blocks
 
     public static <T extends Block> RegSupplier<T> registerBlock(Identifier id, Supplier<T> factory) {
-        return register(id, factory, Registries.BLOCK);
+        return registerTyped(id, factory, Registries.BLOCK);
     }
 
     public static <T extends Block> RegSupplier<T> registerBlockWithItem(Identifier id, Supplier<T> factory) {
@@ -79,7 +92,7 @@ public final class Registrar {
     // -------------------------------------------------------------------- items
 
     public static <T extends Item> RegSupplier<T> registerItem(Identifier id, Supplier<T> factory) {
-        return register(id, factory, Registries.ITEM);
+        return registerTyped(id, factory, Registries.ITEM);
     }
 
     // ----------------------------------------------------------- block entities
@@ -87,7 +100,7 @@ public final class Registrar {
     public static <T extends BlockEntity> RegSupplier<BlockEntityType<T>> registerBlockEntityType(
             Identifier id, FabricBlockEntityTypeBuilder.Factory<? extends T> factory,
             Supplier<? extends Block>... blocks) {
-        return register(id, () -> {
+        return registerTyped(id, () -> {
             List<Block> list = new ArrayList<>();
             for (Supplier<? extends Block> block : blocks) {
                 list.add(block.get());
@@ -100,14 +113,14 @@ public final class Registrar {
 
     public static <T extends AbstractContainerMenu> RegSupplier<MenuType<T>> registerMenuType(
             Identifier id, BiFunction<Integer, net.minecraft.world.entity.player.Inventory, T> factory) {
-        return register(id, () -> new MenuType<>(factory::apply), Registries.MENU);
+        return registerTyped(id, () -> new MenuType<>(factory::apply), Registries.MENU);
     }
 
     // --------------------------------------------------------- data components
 
     public static <A> RegSupplier<net.minecraft.core.component.DataComponentType<A>> registerDataComponent(
             Identifier id, Supplier<net.minecraft.core.component.DataComponentType<A>> factory) {
-        return register(id, factory, Registries.DATA_COMPONENT_TYPE);
+        return registerTyped(id, factory, Registries.DATA_COMPONENT_TYPE);
     }
 
     // ------------------------------------------------------------------- sounds
@@ -121,7 +134,7 @@ public final class Registrar {
     public static <T extends net.minecraft.world.level.storage.loot.functions.LootItemFunction>
     RegSupplier<LootItemFunctionType<T>> registerLootFunction(Identifier id,
                                                               com.mojang.serialization.MapCodec<T> codec) {
-        return register(id, () -> new LootItemFunctionType<>(codec), Registries.LOOT_FUNCTION_TYPE);
+        return registerTyped(id, () -> new LootItemFunctionType<>(codec), Registries.LOOT_FUNCTION_TYPE);
     }
 
     public static <T extends net.minecraft.world.level.storage.loot.predicates.LootItemCondition>
@@ -143,7 +156,7 @@ public final class Registrar {
                                   net.minecraft.core.HolderLookup.Provider registries) {
 
         public Identifier id() {
-            return id.location();
+            return id.identifier();
         }
 
         public void addLoot(net.minecraft.world.level.storage.loot.LootPool.Builder pool) {

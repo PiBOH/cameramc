@@ -25,7 +25,7 @@ public final class ColorUtils {
     }
 
     public static float packToFloat(float r, float g, float b, float a) {
-        return ((a * 255f) << 24) | (((int) (r * 255f)) << 16) | (((int) (g * 255f)) << 8) | ((int) (b * 255f));
+        return (((int) (a * 255f)) << 24) | (((int) (r * 255f)) << 16) | (((int) (g * 255f)) << 8) | ((int) (b * 255f));
     }
 
     public static int pack(int r, int g, int b, int a) {

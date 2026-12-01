@@ -6,7 +6,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.mehvahdjukaar.vista.client.CoreShaderContainer;
 import net.mehvahdjukaar.vista.util.EventCalled;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.mehvahdjukaar.vista.platform.VistaPlatform;
@@ -21,7 +20,6 @@ import net.mehvahdjukaar.vista.client.textures.perspective.LiveFeedTexturesManag
 import net.mehvahdjukaar.vista.client.textures.perspective.MirrorTextureManager;
 import net.mehvahdjukaar.vista.client.textures.web.WebTexturesManager;
 import net.mehvahdjukaar.vista.client.ui.ModWarningScreen;
-import net.mehvahdjukaar.vista.client.ui.TvShowcaseWidget;
 import net.mehvahdjukaar.vista.client.ui.ViewFinderScreen;
 import net.mehvahdjukaar.vista.client.ui.VistaWelcomeScreen;
 import net.mehvahdjukaar.vista.client.ui.picture_tape.MapTapeEntryRenderer;
@@ -42,7 +40,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -186,8 +183,6 @@ public class VistaModClient {
 
         EntityModelLayerRegistry.registerModelLayer(VIEWFINDER_MODEL, ViewFinderBlockEntityRenderer::createMesh);
 
-        BuiltinItemRendererRegistry.INSTANCE.register(VistaMod.TV_ITEM.get(), new TvItemRenderer());
-
         ColorProviderRegistry.ITEM.register((itemStack, i) -> {
             if (i == 1) {
                 var tape = itemStack.get(VistaMod.CASSETTE_TAPE_COMPONENT.get());
@@ -199,16 +194,12 @@ public class VistaModClient {
 
         Registrar.registerDynamicResourceProvider(new VistaDynamicResources());
 
+        //TODO: BuiltinItemRendererRegistry is gone (fabric-rendering-v1 16.2.10) and item model
+        // overrides are data driven now, so the TV item model and the wave gate's creative variant
+        // need an item definition in assets/vista/items. Until that exists the TV item falls back
+        // to its plain block model, and the wave gate always shows the creative model.
         //TODO: cassette gif reload listener (CassetteTexturesManager) and custom shader loading arrive with
         // the render pipeline port; the vanilla core shaders above are used meanwhile.
-        onClientSetup();
-    }
-
-    private static void onClientSetup() {
-        ItemProperties.register(VistaMod.WAVE_GATE.get().asItem(),
-                VistaMod.res("creative"),
-                (stack, world, entity, s) -> CommonConfigs.isWaveGateCraftable() ? 0 : 1
-        );
     }
 
     @EventCalled

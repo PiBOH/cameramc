@@ -57,9 +57,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -118,7 +120,10 @@ public class VistaMod {
                     .strength(1.5f)));
 
     public static final Supplier<BlockItem> TV_ITEM = Registrar.registerItem(res("television"),
-            () -> new TVItem(TV.get(), new Item.Properties()));
+            () -> new TVItem(TV.get(), new Item.Properties()
+                    //the block used to implement Equipable; it is a data component on the item now
+                    .component(DataComponents.EQUIPPABLE,
+                            Equippable.builder(EquipmentSlot.HEAD).build())));
 
     public final static Supplier<BlockEntityType<TVBlockEntity>> TV_TILE = Registrar.registerBlockEntityType(
             res("television"), TVBlockEntity::new, TV);

@@ -3,7 +3,6 @@ package net.mehvahdjukaar.vista.common.view_finder;
 import net.mehvahdjukaar.vista.util.TileOrEntityTarget;
 import net.mehvahdjukaar.vista.network.VistaNetwork;
 import net.mehvahdjukaar.vista.network.SyncViewFinderPacket;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +26,7 @@ public interface ReferenceFrame {
     }
 
     default void syncToCLients(ServerLevel level, Quaternionf localRot, int zoom, boolean locked) {
-        VistaNetwork.sendToAllClientPlayersInDefaultRange(level, BlockPos.containing(position(1)),
+        VistaNetwork.sendToAllClientPlayersInDefaultRange(level, position(1),
                 new SyncViewFinderPacket(localRot, zoom, locked, false, makeNetworkTarget(), null));
     }
 }

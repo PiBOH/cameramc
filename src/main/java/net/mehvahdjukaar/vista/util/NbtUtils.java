@@ -13,6 +13,8 @@ import java.util.UUID;
  */
 public final class NbtUtils {
 
+    private static final int[] EMPTY = new int[0];
+
     private NbtUtils() {
     }
 
@@ -30,7 +32,7 @@ public final class NbtUtils {
 
     @Nullable
     public static UUID getUUID(CompoundTag tag, String key) {
-        int[] value = tag.getIntArray(key);
+        int[] value = tag.getIntArray(key).orElse(EMPTY);
         if (value.length != 4) return null;
         long most = ((long) value[0] << 32) | (value[1] & 0xFFFFFFFFL);
         long least = ((long) value[2] << 32) | (value[3] & 0xFFFFFFFFL);
@@ -38,6 +40,6 @@ public final class NbtUtils {
     }
 
     public static boolean hasUUID(CompoundTag tag, String key) {
-        return tag.getIntArray(key).length == 4;
+        return tag.getIntArray(key).map(v -> v.length == 4).orElse(false);
     }
 }

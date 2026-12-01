@@ -25,6 +25,29 @@ public record EntityAngles(float pitch, float yaw) {
         return new EntityAngles(pitch, yaw);
     }
 
+    /**
+     * Clamps pitch to its window and yaw to {@code [minYaw, maxYaw]}, wrapping the
+     * yaw around the circle first so a window that crosses +-180 still works.
+     */
+    public EntityAngles clamped(float minPitch, float maxPitch, float minYaw, float maxYaw) {
+        float p = Math.max(minPitch, Math.min(maxPitch, pitch));
+        float span = maxYaw - minYaw;
+        if (span >= 360f) {
+            return new EntityAngles(p, yaw);
+        }
+        //where the yaw sits in the window, measured from its lower edge
+        float rel = (yaw - minYaw) % 360f;
+        if (rel < 0f) rel += 360f;
+        float y;
+        if (rel <= span) {
+            y = minYaw + rel;
+        } else {
+            //outside: snap to the closer edge
+            y = (rel - span < 360f - rel) ? minYaw + span : minYaw;
+        }
+        return new EntityAngles(p, y);
+    }
+
     public Quaternionf toQuaternion() {
         return new Quaternionf().rotationYXZ(
                 (float) Math.toRadians(-yaw),

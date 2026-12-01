@@ -27,7 +27,7 @@ public record SyncViewFinderPacket(
             VistaMod.res("sync_view_finder"), SyncViewFinderPacket::new);
 
     public SyncViewFinderPacket(FriendlyByteBuf buf) {
-        this(ByteBufCodecs.QUATERNIONF.decode(buf), buf.readVarInt(),
+        this(new Quaternionf(ByteBufCodecs.QUATERNIONF.decode(buf)), buf.readVarInt(),
                 buf.readBoolean(), buf.readBoolean(), TileOrEntityTarget.read(buf),
                 buf.readOptional(buffer -> buffer.readUUID()).orElse(null));
     }
@@ -72,7 +72,7 @@ public record SyncViewFinderPacket(
                 }
             }
 
-            if (entity == null || viewFinder.canBeUsedBy(BlockPos.containing(viewFinder.getGlobalPosition(1)), entity)) {
+            if (entity == null || viewFinder.canBeUsedBy(viewFinder.getGlobalPosition(1), entity)) {
                 viewFinder.setTrustedInternalAttributes(this.localRot, this.zoomLevel, this.locked);
                 viewFinder.setChanged();
                 if (stopControlling) {

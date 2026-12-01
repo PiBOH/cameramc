@@ -27,11 +27,11 @@ public interface IBroadcastSource {
         }
     }
 
-    //sable loads sub levels inside the ServerLevel constructor, before the overworld exists. tell() not execute(), that one would just run it inline
+    //sable loads sub levels inside the ServerLevel constructor, before the overworld exists. submit() not execute(), that one would just run it inline
     private static void whenBroadcastDataAvailable(ServerLevel level, Runnable task) {
         MinecraftServer server = level.getServer();
         if (server.overworld() == null) {
-            server.tell(new TickTask(server.getTickCount(), task));
+            server.submit(task);
         } else {
             task.run();
         }

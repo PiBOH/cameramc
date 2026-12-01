@@ -18,7 +18,7 @@ public enum MediaError {
     public static MediaError classify(@Nullable Throwable t) {
         for (Throwable e = t; e != null; e = e.getCause()) {
             if (e instanceof FileDownloadUtils.HttpStatusException http) {
-                return switch (http.statusCode) {
+                return switch (http.code()) {
                     case 401, 403 -> FORBIDDEN;
                     case 404, 410 -> NOT_FOUND;
                     default -> NONE;

@@ -65,7 +65,7 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = javaVersion
-    options.compilerArgs.addAll(['-Xmaxerrs', '400'])
+    options.compilerArgs.addAll(['-Xmaxerrs', '3000'])
 }
 
 processResources {

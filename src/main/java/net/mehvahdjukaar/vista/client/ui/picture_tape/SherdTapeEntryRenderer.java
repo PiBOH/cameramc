@@ -20,7 +20,7 @@ public class SherdTapeEntryRenderer implements TapeEntryRenderer {
     public Identifier getTexture(ItemStack stack) {
         ResourceKey<DecoratedPotPattern> key = DecoratedPotPatterns.getPatternFromItem(stack.getItem());
         if (key == null) return null;
-        DecoratedPotPattern pattern = BuiltInRegistries.DECORATED_POT_PATTERN.get(key);
+        DecoratedPotPattern pattern = BuiltInRegistries.DECORATED_POT_PATTERN.getValue(key);
         if (pattern == null) return null;
         return pattern.assetId().withPrefix("textures/entity/decorated_pot/").withSuffix(".png");
     }

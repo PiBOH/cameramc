@@ -44,7 +44,7 @@ public interface IWebTexture extends AutoCloseable {
     }
 
     static double distanceToCamera(Vec3 pos) {
-        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(pos);
+        return Minecraft.getInstance().gameRenderer.getMainCamera().position().distanceTo(pos);
     }
 
     default int getDownloadProgress() {

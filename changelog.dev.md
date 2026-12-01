@@ -66,9 +66,11 @@ One entry per release or per porting milestone, newest first.
 
   `RenderTypes` (the vanilla factory) moved with it, `ItemInteractionResult` no longer exists, and
   `SpriteSourceType` moved out of the sprite-source package.
-- The tree does not compile yet, but the errors are no longer classpath noise: failing files went
-  from 77 to 52, and the biggest file went from 42 errors to about a dozen. The remaining errors are
-  concentrated in the GPU layer (`ShaderInstance` 14, `GlStateManager` 7, `ShaderStateShard` 4,
+- The tree does not compile yet: 651 errors across 77 files with the compiler cap raised to 3000
+  (`-Xmaxerrs 400` used to hide half of them, and hid that the tree is bigger than it looked).
+  A pass over the small files closed about twenty of them and left the rest with a documented
+  replacement instead of a rename; `PORTING-1.21.11.md` is the ledger. The remaining errors are
+  concentrated in the GPU layer (`ShaderInstance` gone, `GlStateManager` gone, `ShaderStateShard`,
   post-chain targets, `bindWrite`, `getTextureLocation`), i.e. exactly the files below. What is left
   needs judgement, not search and replace:
   - `ShaderInstance` and `ShaderStateShard` are gone; 1.21.11 talks about `com.mojang.blaze3d.pipeline.RenderPipeline`
@@ -78,6 +80,11 @@ One entry per release or per porting milestone, newest first.
     pipeline or the render pass.
   - the post-processing chain (`PostShadersHelper`, `ShaderInstance`-based) became render targets plus
     pipelines, which is the single largest remaining piece.
+- Three player-visible things were cut in that pass instead of half-ported, because the API behind
+  them is gone: the TV item's hand/head renderer (`BuiltinItemRendererRegistry`), the wave gate item's
+  creative model switch (`ItemProperties`) and the config-screen TV preview (`TvShowcaseWidget`,
+  deleted with Moonlight's config UI). The same pass found that no `assets/vista/items/` entry exists,
+  so no item of the mod has a model definition under 1.21.11's item model format yet.
 - The access widener now carries only entries that were checked against 1.21.11: the
   `GameRenderer` camera/post-effect/distance fields and the `LevelRenderer` frustum fields the feed
   renderer swaps to draw a second view. Both classpaths resolve from Loom; an entry that resolves to

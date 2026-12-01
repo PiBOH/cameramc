@@ -26,7 +26,7 @@ public final class PictureTapeContent {
             ItemStack.CODEC.listOf().xmap(PictureTapeContent::new, p -> p.pictures));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PictureTapeContent> STREAM_CODEC = StreamCodec.composite(
-            ItemStack.LIST_STREAM_CODEC, p -> p.pictures,
+            ItemStack.OPTIONAL_LIST_STREAM_CODEC, p -> p.pictures,
             ByteBufCodecs.VAR_INT, p -> p.playSpeed,
             PictureTapeContent::new);
 

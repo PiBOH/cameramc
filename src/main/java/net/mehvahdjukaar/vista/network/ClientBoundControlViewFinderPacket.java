@@ -5,6 +5,7 @@ import net.mehvahdjukaar.vista.network.Message;
 import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.ViewFinderController;
 import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.Level;
@@ -16,7 +17,7 @@ public record ClientBoundControlViewFinderPacket(TileOrEntityTarget target) impl
             VistaMod.res("s2c_control_viewfinder"), ClientBoundControlViewFinderPacket::new);
 
 
-    public ClientBoundControlViewFinderPacket(RegistryFriendlyByteBuf buf) {
+    public ClientBoundControlViewFinderPacket(FriendlyByteBuf buf) {
         this(TileOrEntityTarget.read(buf));
     }
 

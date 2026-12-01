@@ -40,13 +40,10 @@ public interface IVideoSource {
     }
 
     static void notifyNearbyDancers(TVBlockEntity tv, boolean playing) {
-        Minecraft mc = Minecraft.getInstance();
         Level level = tv.getLevel();
         AABB hearingArea = tv.getScreenBlocksBox().inflate(3);
-        //shoulder birds only hear it through LevelRenderer
-        for (Player player : level.getEntitiesOfClass(Player.class, hearingArea)) {
-            mc.levelRenderer.notifyNearbyEntities(level, tv.getNearestScreenTile(player.position()), playing);
-        }
+        //notifyNearbyEntities is private on LevelEventHandler now, so tell the entities ourselves;
+        //this is what it did anyway (parrots override it to start dancing)
         for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, hearingArea)) {
             mob.setRecordPlayingNearby(tv.getNearestScreenTile(mob.position()), playing);
         }

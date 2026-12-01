@@ -93,7 +93,7 @@ public class FFmpegMediaDecoder {
             }
             foldAlpha(data);
             NativeImage img = new NativeImage(NativeImage.Format.RGBA, width, height, false);
-            MemoryUtil.memByteBuffer(img.pixels, bytesPerFrame).put(data);
+            MemoryUtil.memByteBuffer(img.getPointer(), bytesPerFrame).put(data);
             frameSink.accept(img);
         }
     }

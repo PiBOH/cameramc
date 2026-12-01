@@ -54,7 +54,7 @@ public class WebTexturesManager {
             .removalListener(notification -> {
                 IWebTexture texture = (IWebTexture) notification.getValue();
                 if (texture != null) {
-                    RenderSystem.recordRenderCall(texture::unregister);
+                    RenderSystem.queueFencedTask(texture::unregister);
                 }
             })
             .build();

@@ -8,7 +8,7 @@ public class ModNetwork {
         VistaNetwork.addNetworkRegistration(ModNetwork::registerMessages, 2);
     }
 
-    private static void registerMessages(VistaNetwork.RegisterMessagesEvent event) {
+    private static void registerMessages(VistaNetwork.RegisterMessages event) {
         event.registerBidirectional(SyncViewFinderPacket.CODEC);
         event.registerServerBound(ServerBoundSyncWaveGatePacket.CODEC);
         event.registerClientBound(ClientBoundControlViewFinderPacket.CODEC);

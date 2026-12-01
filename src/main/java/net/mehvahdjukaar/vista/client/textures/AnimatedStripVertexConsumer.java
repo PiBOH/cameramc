@@ -43,6 +43,12 @@ public class AnimatedStripVertexConsumer implements VertexConsumer {
     }
 
     @Override
+    public VertexConsumer setColor(int color) {
+        this.delegate.setColor(color);
+        return this;
+    }
+
+    @Override
     public VertexConsumer setUv1(int u, int v) {
         this.delegate.setUv1(u, v);
         return this;
@@ -57,6 +63,12 @@ public class AnimatedStripVertexConsumer implements VertexConsumer {
     @Override
     public VertexConsumer setNormal(float normalX, float normalY, float normalZ) {
         this.delegate.setNormal(normalX, normalY, normalZ);
+        return this;
+    }
+
+    @Override
+    public VertexConsumer setLineWidth(float width) {
+        this.delegate.setLineWidth(width);
         return this;
     }
 

@@ -29,6 +29,6 @@ public final class Utils {
     }
 
     public static Item itemOrNull(Identifier id) {
-        return BuiltInRegistries.ITEM.get(id);
+        return BuiltInRegistries.ITEM.getValue(id);
     }
 }

@@ -49,7 +49,9 @@ public class OrientationRig {
     public void tick() {
         if (!dirty) return;
         rotation.slerp(wantedRotation, smoothing);
-        if (rotation.angleTo(wantedRotation) < 0.001f) {
+        //joml has no quaternion angle; the angle between two units is 2*acos(|dot|)
+        float dot = Math.min(1.0f, Math.abs(rotation.dot(wantedRotation)));
+        if (2.0f * (float) Math.acos(dot) < 0.001f) {
             rotation.set(wantedRotation);
             dirty = false;
         }

@@ -7,13 +7,13 @@ import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class ViewFinderHud implements LayeredDraw.Layer {
+//drawn from VistaFabricClient's HudRenderCallback: LayeredDraw is gone in 1.21.11
+public class ViewFinderHud {
 
     private static final Identifier BAR_SPRITE = VistaMod.res("hud/bar");
     private static final Identifier INDICATOR_SPRITE = VistaMod.res("hud/indicator");
@@ -30,7 +30,6 @@ public class ViewFinderHud implements LayeredDraw.Layer {
         this.mc = Minecraft.getInstance();
     }
 
-    @Override
     public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
         if (mc.options.hideGui) return;
 
