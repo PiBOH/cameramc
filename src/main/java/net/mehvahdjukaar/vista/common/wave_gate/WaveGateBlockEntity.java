@@ -15,6 +15,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -67,18 +69,18 @@ public class WaveGateBlockEntity extends BlockEntity implements IScreenProvider,
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.myUUID = NbtUtils.getUUID(tag, "UUID");
-        this.setUrl(tag.getString("url"));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.myUUID = NbtUtils.getUUID(input, "UUID");
+        this.setUrl(input.getStringOr("url", ""));
         if (level != null) this.ensureLinked(level, LevelBEBroadcastLocation.of(this));
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        NbtUtils.putUUID(tag, "UUID", myUUID);
-        tag.putString("url", url);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        NbtUtils.putUUID(output, "UUID", myUUID);
+        output.putString("url", url);
     }
 
     @Override

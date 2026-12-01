@@ -43,7 +43,7 @@ public final class CustomRegistries {
     public static <T> Registry<T> runtime(Identifier id) {
         ResourceKey<Registry<T>> key = ResourceKey.createRegistryKey(id);
         MappedRegistry<T> registry = new MappedRegistry<>(key, Lifecycle.stable());
-        Registry.register(BuiltInRegistries.REGISTRY, id, registry);
+        Registry.register(BuiltInRegistries.REGISTRY, id.toString(), registry);
         return registry;
     }
 

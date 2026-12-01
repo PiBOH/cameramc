@@ -17,8 +17,8 @@ import net.mehvahdjukaar.vista.integration.sable.SubLevelReferenceFrame;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
@@ -98,45 +98,40 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
 
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
 
-        this.myUUID = NbtUtils.getUUID(tag, "UUID");
-        this.locked = tag.getBoolean("locked");
-        this.setZoomLevel(tag.getInt("zoom"));
-        this.powerLevelWantedZoom = tag.getInt("power_level_zoom");
-        if (tag.contains("invisible")) this.invisible = tag.getBoolean("invisible");
-        if (tag.contains("adventure_mode")) {
-            this.adventureModeOperation = AdventureModeOperation.fromName(tag.getString("adventure_mode"));
+        this.myUUID = NbtUtils.getUUID(input, "UUID");
+        this.locked = input.getBooleanOr("locked", false);
+        this.setZoomLevel(input.getIntOr("zoom", 1));
+        this.powerLevelWantedZoom = input.getIntOr("power_level_zoom", 0);
+        if (input.getBoolean("invisible").isPresent()) {
+            this.invisible = input.getBooleanOr("invisible", false);
         }
+        input.getString("adventure_mode").ifPresent(name ->
+                this.adventureModeOperation = AdventureModeOperation.fromName(name));
         if (level != null) this.ensureLinked(level, LevelBEBroadcastLocation.of(this));
 
-        Quaternionf quat;
-        //backwards compat
-        if (tag.contains("yaw")) {
-            float yaw = 180 + tag.getFloat("yaw");
-            float pitch = tag.getFloat("pitch");
-            quat = EntityAngles.of(pitch, yaw).toQuaternion();
-        } else {
-            quat = ExtraCodecs.QUATERNIONF.parse(NbtOps.INSTANCE, tag.get("orientation"))
-                    .resultOrPartial(VistaMod.LOGGER::error).orElse(new Quaternionf());
-        }
+        //backwards compat: a saved yaw/pitch pair predates the orientation field
+        Quaternionf quat = input.getFloat("yaw").map(legacyYaw -> EntityAngles.of(
+                        input.getFloatOr("pitch", 0f), 180 + legacyYaw).toQuaternion())
+                .orElseGet(() -> input.read("orientation", ExtraCodecs.QUATERNIONF)
+                        .orElseGet(Quaternionf::new));
         this.orientation.orient(quat);
         this.snapToWantedRotationInstantly();
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         // wanted, not interpolated: the rig only catches up on tick and the chunk might not be ticking
-        tag.put("orientation", ExtraCodecs.QUATERNIONF.encodeStart(NbtOps.INSTANCE,
-                orientation.getWantedRotation()).getOrThrow());
-        NbtUtils.putUUID(tag, "UUID", this.myUUID);
-        tag.putBoolean("locked", this.locked);
-        tag.putInt("zoom", this.zoom);
-        tag.putInt("power_level_zoom", this.powerLevelWantedZoom);
-        if (this.invisible) tag.putBoolean("invisible", true);
-        tag.putString("adventure_mode", this.adventureModeOperation.name());
+        output.store("orientation", ExtraCodecs.QUATERNIONF, orientation.getWantedRotation());
+        NbtUtils.putUUID(output, "UUID", this.myUUID);
+        output.putBoolean("locked", this.locked);
+        output.putInt("zoom", this.zoom);
+        output.putInt("power_level_zoom", this.powerLevelWantedZoom);
+        if (this.invisible) output.putBoolean("invisible", true);
+        output.putString("adventure_mode", this.adventureModeOperation.name());
     }
 
 

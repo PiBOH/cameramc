@@ -6,7 +6,8 @@ launched the game on this branch.
 
 ## Where the tree stands
 
-- Build: `scripts/build.sh compileJava` **fails**, with **651 errors across 77 files**.
+- Build: `scripts/build.sh compileJava` **fails**, with **600 errors across 71 files**
+  (the per-file table below is one run older, from 651 errors).
   The compiler cap is raised to `-Xmaxerrs 3000` in `build.gradle`: at 400 the run
   reported 401 errors in 55 files, which hid half the tree and made progress look
   better than it was.
@@ -24,7 +25,14 @@ redesign rather than a rename: `ParrotMixin`, `WaveGateBlock`, `TVBlock`, `ViewF
 `PictureTapeContent`, `PictureTapeItem`, `AngeredFromTvCondition`,
 `SherdTapeEntryRenderer`, `ModWarningScreen` (7 left), `AnvilMenuMixin`,
 `AbstractClientPlayerMixin`, `ModNetwork`, `VistaFabricClient` (1 left),
-`IBroadcastSource`, `IVideoSource`, `SpriteSourcesAccessor`.
+`IBroadcastSource`, `IVideoSource`, `SpriteSourcesAccessor`, `ItemDisplayTile`,
+`MirrorBlockEntity`, `NbtUtils` UUID on `ValueOutput`, `TVBlockEntity` (2 left),
+`ViewFinderBlockEntity` save/load, `Vec2i`.
+
+NBT is the other wholesale change: `saveAdditional(ValueOutput)` /
+`loadAdditional(ValueInput)` replaced `(CompoundTag, HolderLookup.Provider)`, tag getters
+return `Optional` and have `…Or(key, default)` twins, and
+`ContainerHelper.saveAllItems/loadAllItems` take those interfaces.
 
 `TvShowcaseWidget` was **deleted**: it existed only to be plugged into Moonlight's
 config screen, and `ConfigScreenExtensions` left with Moonlight.

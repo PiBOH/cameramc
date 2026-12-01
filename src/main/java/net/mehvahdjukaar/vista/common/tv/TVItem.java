@@ -12,6 +12,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
+import java.util.function.Consumer;
+
+import net.minecraft.world.item.component.TooltipDisplay;
 
 public class TVItem extends BlockItem {
 
@@ -20,11 +23,14 @@ public class TVItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+                                Consumer<Component> lines, TooltipFlag flag) {
+        List<Component> extra = new java.util.ArrayList<>();
         if (CommonConfigs.isTvElectricityEnabled() && VistaPlatform.side().isClient()) {
-            RefurbishedFurnitureCompatClient.addRequiresPowerTooltip(lines);
+            RefurbishedFurnitureCompatClient.addRequiresPowerTooltip(extra);
         }
-        super.appendHoverText(stack, context, lines, flag);
+        extra.forEach(lines);
+        super.appendHoverText(stack, context, display, lines, flag);
     }
 
     public boolean isEnderMask(ItemStack stack, Player player, EnderMan enderMan) {

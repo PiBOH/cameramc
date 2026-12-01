@@ -22,7 +22,8 @@ import net.mehvahdjukaar.vista.integration.sable.SableCompatClient;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,32 +74,32 @@ public class TVBlockEntity extends ItemDisplayTile {
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putInt("ConnectionWidth", connectedTvsAmount.x());
-        compound.putInt("ConnectionHeight", connectedTvsAmount.y());
-        compound.putBoolean("Paused", paused);
-        compound.putInt("VideoPlaybackTicks", videoPlaybackTicks);
-        compound.putBoolean("ShowsTime", showsTime);
-        compound.putBoolean("HasEnergy", hasEnergy);
-        compound.putBoolean("HasSpeaker", hasSpeaker);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("ConnectionWidth", connectedTvsAmount.x());
+        output.putInt("ConnectionHeight", connectedTvsAmount.y());
+        output.putBoolean("Paused", paused);
+        output.putInt("VideoPlaybackTicks", videoPlaybackTicks);
+        output.putBoolean("ShowsTime", showsTime);
+        output.putBoolean("HasEnergy", hasEnergy);
+        output.putBoolean("HasSpeaker", hasSpeaker);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (!tag.contains("ConnectionHeight")) {
-            int w = tag.getInt("ConnectionWidth");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        if (input.getInt("ConnectionHeight").isEmpty()) {
+            int w = input.getIntOr("ConnectionWidth", 1);
             this.connectedTvsAmount = new Vec2i(w, w);
         } else {
-            this.connectedTvsAmount = new Vec2i(Math.max(1, tag.getInt("ConnectionWidth")),
-                    Math.max(1, tag.getInt("ConnectionHeight")));
+            this.connectedTvsAmount = new Vec2i(Math.max(1, input.getIntOr("ConnectionWidth", 1)),
+                    Math.max(1, input.getIntOr("ConnectionHeight", 1)));
         }
-        this.paused = tag.getBoolean("Paused");
-        this.videoPlaybackTicks = tag.getInt("VideoPlaybackTicks");
-        this.showsTime = tag.getBoolean("ShowsTime");
-        this.hasEnergy = tag.getBoolean("HasEnergy");
-        this.hasSpeaker = tag.getBoolean("HasSpeaker");
+        this.paused = input.getBooleanOr("Paused", false);
+        this.videoPlaybackTicks = input.getIntOr("VideoPlaybackTicks", 0);
+        this.showsTime = input.getBooleanOr("ShowsTime", false);
+        this.hasEnergy = input.getBooleanOr("HasEnergy", false);
+        this.hasSpeaker = input.getBooleanOr("HasSpeaker", false);
     }
 
     public boolean showsTime() {
@@ -145,15 +146,8 @@ public class TVBlockEntity extends ItemDisplayTile {
         return Component.literal("tv");
     }
 
-    @Override
-    public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction direction) {
-        return true;
-    }
-
-    @Override
-    public boolean canPlaceItemThroughFace(int index, ItemStack stack, @Nullable Direction direction) {
-        return true;
-    }
+    //the face-limited container methods went with WorldlyContainer; a hopper reaches the slot
+    //through the container itself now
 
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {

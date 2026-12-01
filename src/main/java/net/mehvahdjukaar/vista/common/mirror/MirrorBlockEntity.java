@@ -6,6 +6,8 @@ import net.mehvahdjukaar.vista.VistaMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,21 +63,21 @@ public class MirrorBlockEntity extends BlockEntity {
 
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (NbtUtils.hasUUID(tag, "id")) {
-            this.id = NbtUtils.getUUID(tag, "id");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        if (input.getIntArray("id").isPresent()) {
+            this.id = NbtUtils.getUUID(input, "id");
         }
         this.connectedMirrorsAmount = new Vec2i(
-                Math.max(1, tag.getInt("ConnectionWidth")),
-                Math.max(1, tag.getInt("ConnectionHeight")));
+                Math.max(1, input.getIntOr("ConnectionWidth", 1)),
+                Math.max(1, input.getIntOr("ConnectionHeight", 1)));
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        NbtUtils.putUUID(tag, "id", id);
-        tag.putInt("ConnectionWidth", connectedMirrorsAmount.x());
-        tag.putInt("ConnectionHeight", connectedMirrorsAmount.y());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        NbtUtils.putUUID(output, "id", id);
+        output.putInt("ConnectionWidth", connectedMirrorsAmount.x());
+        output.putInt("ConnectionHeight", connectedMirrorsAmount.y());
     }
 }

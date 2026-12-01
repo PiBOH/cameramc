@@ -38,6 +38,10 @@ public record Vec2i(int x, int y) {
         return new Vec2i(x * factor, y * factor);
     }
 
+    public int lengthSquared() {
+        return x * x + y * y;
+    }
+
     public Vec2i max(Vec2i other) {
         return new Vec2i(Math.max(x, other.x), Math.max(y, other.y));
     }
