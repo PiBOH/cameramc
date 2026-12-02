@@ -278,6 +278,61 @@ Compiling is all that happened: `compileJava` takes the staging tree from 453 er
 to **313 in 58**, and both files of this block compile. The client has never been launched on
 26.1, so no frame of this has been seen drawing.
 
+### Vista 26.1 — post effects on PostChainConfig
+
+The old format is gone: `shaders/post/*.json` was `{"targets": [...], "passes": [{"name", "intarget", "outtarget"}]}`
+and `shaders/program/*.json` described named uniform arrays read through `ShaderInstance`
+(`DiffuseSampler`, `ProjMat`, `InSize`, `OutSize`). 26.1 reads `assets/<ns>/post_effect/<id>.json`
+as a `PostChainConfig` and gives a pass no loose uniforms at all.
+
+What a pass has now, and what Vista uses:
+
+- `vertex_shader` / `fragment_shader`, both named resources under `shaders/`.
+- `inputs`: sampler name plus `target` (or a texture), so a sampler is bound as
+  `<name>Sampler` and the shader gets no `DiffuseSampler`.
+- `output`: a target id; a pass that reads and writes the same target needs an internal one,
+  so every chain here goes `minecraft:main` → `vista:swap` → `minecraft:main`.
+- `uniforms`: one UBO per named group. `uniforms` in a group are packed std140 in order, so
+  the shader declares `layout(std140) uniform GroupName { ... }` and nothing else.
+- The `SamplerInfo` UBO is written by vanilla and is `vec2 OutSize` followed by one `vec2`
+  per input, in input order, so each shader declares exactly its inputs.
+- The pipeline draws a fullscreen triangle from `DefaultVertexFormat.EMPTY` (no attributes,
+  `glDrawArrays(0, 3)`), so `shaders/post/screenquad.vsh` builds the triangle from
+  `gl_VertexID` and passes `texCoord`.
+
+Files: `shaders/post/{screenquad.vsh, posterize, color_grade, ntsc_encode, ntsc_decode,
+ deconverge, scan_pincushion, phosphor, blit}.fsh`, and `post_effect/{posterize_camera, empty,
+ntsc_codec, ntsc_tv}.json`. The dye tints are still generated at runtime, now in the new format,
+by `VistaDynamicResources` (`post_effect/<dye>_tint.json`, one `ColorGrade` UBO). The old
+`shaders/post/*.json`, `shaders/program/*.json` and the `PostShadersHelper.refreshComposite`
+path are removed; `getColoredShader` returns the `post_effect` id.
+
+This is a format conversion, not a verified render: no shader has been compiled by the game and
+no chain has been seen running, because the tree still does not build.
+
+### Vista 26.1 — first error waves down to 231
+
+`compileJava` went 313 → **231 errors in 50 files** while doing this:
+
+- `BlockEntity#saveAdditional(ValueOutput)` / `loadAdditional(ValueInput)` for `TVBlockEntity`,
+  `ViewFinderBlockEntity`, `MirrorBlockEntity`, `WaveGateBlockEntity`; `CompoundTag#getInt` and
+  friends return `Optional`, UUIDs go through `UUIDUtil.CODEC` and `ValueInput#read`.
+- loot functions and conditions are codecs now: `codec()` instead of `getType()`,
+  `RegHelper.registerLoot*` returns `RegSupplier<MapCodec<T>>`.
+- `InteractionResultHolder` is gone (`Item#use` returns `InteractionResult`), `Direction#getNormal`
+  is `step()`, `GraphicsStatus` is `GraphicsPreset` behind `options.graphicsPreset()`,
+  `Level#getMinBuildHeight` is `getMinY()`, `FastColor` is `ARGB`, `Equipable` moved to
+  `world.item.equipment.Equippable`, `Parrot` moved to `world.entity.animal.parrot`.
+- input snapshots are immutable records (`Input.EMPTY`, getters), `KeyMapping#matches` takes a
+  `KeyEvent`.
+
+Still red, and each of these is a refactor rather than a rename: `BlockEntityRenderer<T, S>`
+now renders a `BlockEntityRenderState` (4 renderers), `Screen#render` became
+`extractRenderState` with `GuiGraphicsExtractor` text/blit signatures (the whole UI package),
+`AbstractTexture`/`SpriteContents`/`NativeImage` changed (animated strip and GIF sprite source),
+`SimpleDebugRenderer#emitGizmos` replaced the debug render callbacks, and the block classes need
+`updateShape`/`onRemove`/`Equippable` moved onto data components.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
