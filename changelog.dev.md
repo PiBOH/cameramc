@@ -371,6 +371,86 @@ video sources hand out; the whole `client/ui` package needs `Screen#extractRende
 registrations need `RegHelper`'s `Function<Item.Properties, Item>` factories. Nothing here was
 launched: the client has still never been started on 26.1.
 
+### Vista 26.1 — the renderer and GUI block: 182 errors to a green build
+
+`:common:compileJava` and `:fabric:compileJava` are at **zero errors** and
+`./gradlew build` produces `fabric/build/libs/vista-6.0.0-fabric.jar` (239
+classes). The root `vista-6.0.0.jar` is the empty aggregator jar, the mod jar is
+the fabric one. The client has **not** been launched on 26.1.
+
+What the renderers became, and why it is not a rename:
+
+- The video sources no longer hand out a `VertexConsumer` (26.1 gives the
+  geometry callback a `VertexConsumer` that only lives for the submit). They
+  return a new `VideoFrame`: the `RenderType` to draw with plus a
+  `UnaryOperator<VertexConsumer>` that rewrites the UVs of a strip of the
+  animated texture. `TvBlockEntityRenderer` owns the quad and draws it inside
+  `SubmitNodeCollector#submitCustomGeometry`, so `TvItemRenderer` reuses the same
+  static `addQuad` on its own `PoseStack`. `TvScreenVertexConsumers` exposes
+  `get*Frame(...)`/`createFrame(...)` and returns `null` where it used to return
+  `EMPTY_VC`.
+- `TvBlockEntityRenderer`, `ViewFinderBlockEntityRenderer` and
+  `MirrorBlockEntityRenderer` are `BlockEntityRenderer<T, State>` with
+  `createRenderState`/`extractRenderState`/`submit`; the camera-relative math
+  moved into the state, `state.blockPos`/`lightCoords` come from
+  `BlockEntityRenderState#extractBase`, and `Direction#step()` now returns a
+  `Vector3f`, so the mirror normal is rebuilt from its components.
+- `TvItemRenderer` is a `SpecialModelRenderer<Void>`-shaped cookieless renderer
+  (Moonlight 26.1 has no `ItemStackRenderer` and no `ItemRendererEvent`), the
+  codec is `MapCodec.unit(new Unbaked())`, and it is registered through
+  `ClientHelper.addSpecialModelRegistration` as `vista:television_screen`.
+  `ItemRendererMixin` and `DebugRendererMixin` are deleted along with their
+  entries in `vista-common.mixins.json`: both target classes lost the method they
+  injected into (`ItemRenderer` is not an entity renderer any more and
+  `DebugRenderer#render` is gone).
+- The debug renderers moved to the gizmo API: `ScreenDebugText` uses
+  `Gizmos.billboardText` with `TextGizmo.Style.whiteAndCentered()`, the boxes use
+  `Gizmos.cuboid` with `GizmoStyle.stroke(ARGB.color(...))`.
+- The whole `client/ui` package is on `extractRenderState` and
+  `GuiGraphicsExtractor`: `Screen#extractBackground`/`extractContents`,
+  `AbstractWidget#extractWidgetRenderState`, `AbstractButton#extractContents`,
+  `Matrix3x2fStack` from `pose()`, the five-`int` `fill`, `centeredText`,
+  `nextStratum` for tooltips, `ClickEvent.OpenUrl` as a record,
+  `MouseButtonEvent`/`KeyEvent#isConfirmation`, `MultiLineLabel#visitLines` with
+  an `ActiveTextCollector`. `TvShowcaseWidget` is drawn flat, because 26.1 GUI
+  has no 3D pose any more: it fills the TV body and blits the current frame of
+  the animated strip.
+- `VistaMod` uses `RegHelper`'s `Function<Item.Properties, T>` factories;
+  `VistaModClient` lost `ItemProperties`, `Material` and the item colour/render
+  registrations and gained the special model registration, and the view finder
+  HUD is registered by method reference (`ViewFinderHud` is no longer a
+  `HudElement`, `common` does not depend on the Fabric API).
+- Fabric 26.1 API moves in the fabric module: `ClientWorldEvents` is
+  `ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE`, `WorldRenderEvents` is
+  `LevelRenderEvents` (`BEFORE_BLOCK_OUTLINE` now takes a
+  `BlockOutlineRenderState`), `Player`'s constructor is `(Level, GameProfile)`.
+
+Same wave, the non-renderer errors: `ValueInput` reads numbers through
+`getFloatOr`/`read`, `ItemStack.OPTIONAL_LIST_STREAM_CODEC`,
+`ResourceKey#identifier()`, `RegistryAccess#lookupOrThrow`,
+`LootContext#getParameter`, `appendHoverText` with `TooltipDisplay` and a
+`Consumer<Component>`, `FontDescription.Resource`, `TypedEntityData#copyTagWithoutId`,
+`NativeImage#setPixelABGR`, `Minecraft#getMapRenderer`,
+`MultiPlayerGameMode#handleContainerInput`, `Input` being an immutable record
+(the view finder replaces `player.input.keyPresses` instead of mutating it),
+`resource.metadata()` throwing `IOException`, `PinnedSections` on
+`new RenderSection(int, long)`/`reset()`, `ViewAreaMixin` on
+`getSectionMesh()#hasRenderableLayers()`, `AnvilMenuMixin`'s constructor taking an
+`ItemCombinerMenuSlotDefinition`, and `MirrorBlock#onRemove` becoming
+`affectNeighborsAfterRemoval`.
+
+Known gaps that compilation cannot catch, all still open:
+
+- no `assets/vista/items/*.json`: 26.1 resolves item models from that folder and
+  this tree has none, so no item has a model yet. `models/item/television.json`
+  still says `parent: builtin/entity`, a parent that no longer exists in 26.1;
+  the special model `vista:television_screen` is registered but nothing
+  references it from JSON.
+- the wearable-TV behaviour is still lost: `TVBlock` does not implement
+  `Equippable` and the `DataComponents.EQUIPPABLE` replacement is not written.
+- the post effects are converted but no chain has been compiled or run by the
+  game.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
