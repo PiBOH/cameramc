@@ -216,6 +216,68 @@ remaining heart of this block.
 
 Still nothing drawn: the client has never been launched on 26.1.
 
+### Vista 26.1 — second view rebuilt on extract/render
+
+The 26.1 renderer splits the level draw into an extract pass and a frame graph execution, and
+both take the camera as a parameter:
+
+- `LevelRenderer.update(Camera)` culls and compiles sections for any camera
+  (`cullTerrain` + `compileSections`).
+- `LevelRenderer.extractLevel(DeltaTracker, Camera, float)` fills the private
+  `LevelRenderState` (camera state, entities, block entities, weather, sky, particles,
+  clouds, `ChunkSectionsToRender`) for that camera.
+- `LevelRenderer.renderLevel(GraphicsResourceAllocator, DeltaTracker, boolean,
+  CameraRenderState, Matrix4fc, GpuBufferSlice, Vector4f, boolean, ChunkSectionsToRender)`
+  executes it.
+
+`VistaLevelRenderer` now drives exactly that: set up a `DummyCamera` (position, rotation, fov,
+`depthFar`, its own `Projection`, cull frustum through a helper), `update`, `extractLevel`,
+`CameraRenderState` from `Camera#extractRenderState`, fog from our own `FogRenderer`, projection
+through a `ProjectionMatrixBuffer`, then `renderLevel` with
+`GraphicsResourceAllocator.UNPOOLED`.
+
+The one thing the API does not expose is the target: `renderLevel` imports
+`Minecraft.getMainRenderTarget()` into its frame graph and clears that target. So a
+`Minecraft#getMainRenderTarget` mixin answers with the feed canvas while
+`VistaLevelRenderer` is drawing in it (`getFeedTarget()`), which is what used to be
+`mc.mainRenderTarget = canvas`. `RenderableDynamicTexture.redraw` already redirects
+`RenderSystem.outputColorTextureOverride`, so nothing else is needed.
+
+Removed, because 26.1 made them unnecessary or impossible:
+
+- `LevelRendererFrustumState`, `FeedSectionOcclusionGraph` and `SectionOcclusionGraphMixin`: the
+  previous code saved and swapped `visibleSections`, the occlusion graph and the camera section
+  bookkeeping because `renderLevel` had no camera parameter. `update(Camera)` does that now.
+- the `renderLevel` mixin hacks (detached camera, `getEntity` ordinal, fake player) and the
+  `setupRender` injection, which no longer exist as injection points.
+- `RenderSystemState` and `FabulousDeferredState` (see the entry above).
+
+`LiveFeedTexture` follows the new post effect model: ids are files in `assets/vista/post_effect/`
+(`posterize_camera`, `<dye>_tint`), loaded with `ShaderManager.getPostChain(id,
+LevelTargetBundle.MAIN_TARGETS)` and applied with `PostChain.process(target,
+GraphicsResourceAllocator.UNPOOLED)`. Text and the funny overlay go through
+`DynamicTextureRenderer.drawAsInGUI` (`Font#drawInBatch` on the shared buffer source, and
+`submitCustomGeometry` with `RenderTypes.text(overlay)` for the full-frame overlay).
+Entity hiding for feeds moved to `LevelRenderer#extractVisibleEntities` TAIL, filtering
+`entityRenderStates` by `entityType` tag.
+
+Still open in this block, on purpose rather than half written:
+
+- the post effect resources themselves: the old `shaders/post/*.json` (`targets`/`passes`) and
+  `shaders/program/*.json` (named uniform arrays, `DiffuseSampler`, `ProjMat`) are not the 26.1
+  `PostChainConfig` format, where each pass names `vertex_shader`/`fragment_shader`/`inputs`/
+  `output` and custom values are UBO groups. `getColoredShader` and
+  `VistaDynamicResources` already point at the new ids, but the files and the `#version 330`
+  shaders (sampler `In`, `SamplerInfo` UBO, fullscreen triangle with
+  `DefaultVertexFormat.EMPTY`) are still to be written and checked in game.
+- the chunk pinning hooks were re-pointed at `onChunkReadyToRender`/`isSectionCompiledAndVisible`,
+  but nothing verified that `visibleSections` being shared by several cameras per frame still
+  behaves as before.
+
+Compiling is all that happened: `compileJava` takes the staging tree from 453 errors in 65 files
+to **313 in 58**, and both files of this block compile. The client has never been launched on
+26.1, so no frame of this has been seen drawing.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
