@@ -333,6 +333,44 @@ now renders a `BlockEntityRenderState` (4 renderers), `Screen#render` became
 `SimpleDebugRenderer#emitGizmos` replaced the debug render callbacks, and the block classes need
 `updateShape`/`onRemove`/`Equippable` moved onto data components.
 
+### Vista 26.1 — blocks, animated textures and one renderer: 182 errors in 44 files
+
+`compileJava` went 231 → **182 errors in 44 files**. What is now green and how it was ported:
+
+- `ViewFinderBlock`, `TVBlock` and `WaveGateBlock`: `updateShape` takes the 26.1 argument order
+  (`LevelReader`, `ScheduledTickAccess`, `RandomSource`, water ticks through `ticks.scheduleTick`),
+  `neighborChanged` receives a redstone `Orientation` instead of the neighbour position (the TV
+  re-checks its speaker rather than the changed side), `onRemove` became the protected
+  `affectNeighborsAfterRemoval(BlockState, ServerLevel, BlockPos, boolean)` with
+  `Containers.dropContents(level, pos, Container)` instead of the deleted
+  `dropContentsOnDestroy`, `propagatesSkylightDown`/`getOcclusionShape` dropped their extra
+  arguments, `getAnalogOutputSignal` gained the `Direction`, `RenderShape.ENTITYBLOCK_ANIMATED`
+  is gone (the block is `INVISIBLE` and the renderer draws it) and
+  `InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION` is `TRY_WITH_EMPTY_HAND`.
+- `TVBlock` no longer implements `Equippable`: in 26.1 that is a data component record, not a block
+  interface. The wearable-TV behaviour has to move to the `television` item's
+  `DataComponents.EQUIPPABLE`.
+- `WaveGateBlockEntityRenderer` is the first renderer on the new pipeline: it keeps a
+  `BlockEntityRenderState` subclass filled by `extractRenderState` and submits a custom quad with
+  `SubmitNodeCollector#submitCustomGeometry` and `VistaRenderTypes.WAVE_PARTICLE`. This is the
+  pattern the other three renderers still need.
+- `AnimatedStripTexture` extends `ReloadableTexture` and returns `TextureContents` from
+  `loadContents`; GIF decoding produces a `GifFrames` record (atlas image, frame size, per frame
+  ticks) that both the texture and `GifPathSpriteSource` consume, and `AnimationStripData` stores
+  plain `int` frame times because `SpriteContents` no longer exposes its image or `FrameInfo`.
+  The debug dump to `temp_image_dump.png` in the working directory was removed.
+- `NativeImage#setPixelRGBA` is `setPixelABGR`, `RenderSystem.maxSupportedTextureSize()` is
+  `RenderSystem.getDevice().getMaxTextureSize()`, and `AnimationMetadataSection` takes `Optional`
+  frame lists and sizes.
+
+Still red, none of it a rename: the remaining three block entity renderers (`TvBlockEntityRenderer`,
+`ViewFinderBlockEntityRenderer`, `MirrorBlockEntityRenderer`) plus `TvItemRenderer` need the
+`extractRenderState`/`submit` split and a `RenderType` instead of the `MultiBufferSource` their
+video sources hand out; the whole `client/ui` package needs `Screen#extractRenderState` and
+`GuiGraphicsExtractor`; the debug renderers need `SimpleDebugRenderer#emitGizmos`; `VistaMod`
+registrations need `RegHelper`'s `Function<Item.Properties, Item>` factories. Nothing here was
+launched: the client has still never been started on 26.1.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
