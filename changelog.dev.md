@@ -111,6 +111,62 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   `RenderSystem` matrices). That is the largest remaining piece and it is what
   the TV, mirror and view finder feeds hang on.
 
+### Vista 26.1 — the moved gui and render classes
+
+Three passes, each measured with a real `compileJava`:
+
+- **Renames.** `RenderType` moved to `client.renderer.rendertype`, and its
+  `lines()`, `entitySolid()`, `entityCutoutNoCull()`, `breezeEyes()`,
+  `entityTranslucent*()` factories are now `RenderTypes`, its `guiOverlay()` is
+  `RenderPipelines.GUI`. Also `Util` → `net.minecraft.util.Util`, `Input` →
+  `world.entity.player.Input` (a record), `PaintingVariant` →
+  `world.entity.decoration.painting`, `Material` →
+  `client.resources.model.sprite`, `ClickType` → `ContainerInput` (a
+  `world.inventory` enum). `LightTexture` is gone: brightness is
+  `net.minecraft.util.Brightness`, a `(block, sky)` record with `pack()` and
+  `FULL_BRIGHT`. `ItemInteractionResult` is gone: the item paths return
+  `InteractionResult` (`PASS`, `SUCCESS`, `CONSUME`). `Level.getProfiler()` and
+  `Minecraft.getProfiler()` became `Profiler.get()`, `getTimer()` became
+  `getDeltaTracker()`, `Camera.getPosition()` became `position()`.
+- **GUI.** `GuiGraphics` is `GuiGraphicsExtractor` and draws through render
+  pipelines: `blit`/`blitSprite` take one (`RenderPipelines.GUI_TEXTURED` for our
+  textures and sprites), `drawString` is `text`, and the GUI state setters
+  (`RenderSystem.enableBlend`, `setShaderColor`, `disableDepthTest`) no longer
+  exist at all, so the HUD dropped its setup/restore pair. `Screen.render` is
+  `extractRenderState`, `AbstractWidget.renderWidget` is
+  `extractWidgetRenderState`, `Screen.renderBg` is gone. `LayeredDraw` is gone
+  too: the view finder HUD is a Fabric
+  `HudElement` registered with `HudElementRegistry.addLast`. `SpriteSourceType`
+  and `SpriteSource.type()` are replaced by `SpriteSource.codec()` plus the
+  private `SpriteSources.ID_MAPPER`, which the fabric side fills through
+  `SpriteSourcesAccessor`.
+- **Integrations.** Every call site of an integration without a 26.x build is
+  gone (14 files): Iris shadow-pass and feed-canvas hooks, Sable sub-level
+  projections (they become the plain world positions), Watermedia sessions (the
+  FFmpeg session is the only engine), Supplementaries shaders, Furniture's
+  node/wires and power tooltip, JoP canvas clearing. `CompatHandler` keeps only
+  the `PlatHelper.isModLoaded` flags, because code still reads them.
+
+| | errors | files |
+| --- | --- | --- |
+| before the passes | 622 | 73 |
+| after the renames | 550 | 69 |
+| after the GUI pass | 543 | 69 |
+| after the integrations | 482 | 66 |
+| after the last fixes | **453** | **65** |
+
+What is left is one block, and it is the framegraph, not a rename:
+`VistaLevelRenderer` (90), `RenderSystemState` (82), `LiveFeedTexture` (54) and
+`FabulousDeferredState` (36) are 58% of the remaining errors. They save and
+restore `RenderSystem` matrices, bind framebuffer textures by hand through
+`GlStateManager` and read the `LevelRenderer` targets that now live in
+`LevelTargetBundle`; 26.1 wants a `RenderPass` and `PostChain` for that. The rest
+is the `BlockEntityRenderer` render-state rewrite, the post chains, the loot
+function `codec()` registration and the config accessors that now come back
+wrapped in `Optional`.
+
+Nothing has been drawn: the client has never been launched on 26.1.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
