@@ -167,6 +167,55 @@ wrapped in `Optional`.
 
 Nothing has been drawn: the client has never been launched on 26.1.
 
+### Vista 26.1 — why the framegraph block is not a RenderPass rewrite
+
+The four files of the second-view path (`VistaLevelRenderer`, `RenderSystemState`,
+`LiveFeedTexture`, `FabulousDeferredState`) were the next block. Two of them are
+gone, because 26.1 has nothing for them to save:
+
+- `RenderSystemState` saved and restored the global `RenderSystem` state around a
+  second view (projection and model-view matrices, texture matrix, shader
+  textures and colour, glint alpha, fog, light directions, game time, line
+  width, clear colour, current `ShaderInstance`). In 26.1 that state does not
+  exist: `RenderSystem.setProjectionMatrix` takes a `GpuBufferSlice` and a
+  `ProjectionType`, `getShader()`, the shader colour, fog, texture units and
+  `getShaderLineWidth()` are gone, and every `RenderPass` carries its own
+  pipeline and uniforms. There is no equivalent, so the class and its call sites
+  in `VistaLevelRenderer` are removed.
+- `FabulousDeferredState` nulled `LevelRenderer.transparencyChain`,
+  `translucentTarget`, `itemEntityTarget`, `weatherTarget`, `cloudsTarget` and
+  `entityTarget`. Those are no longer `LevelRenderer` fields: they are
+  `ResourceHandle`s inside the private `LevelTargetBundle targets`, resolved by
+  the frame graph, so a mod cannot hide them for the duration of a draw.
+
+What is left in the block is not a `RenderPass`/`PostChain` rewrite, and this is
+the finding to record: **26.1 has no public path to draw a second view of the
+level into a texture.**
+
+- `Minecraft.mainRenderTarget` is `private final` (only the getter is public), so
+  the old trick of swapping the render target is not available even with an
+  access widener.
+- `LevelRenderer.renderLevel` now takes
+  `(GraphicsResourceAllocator, DeltaTracker, boolean, CameraRenderState,
+  Matrix4fc, GpuBufferSlice, Vector4f, boolean, ChunkSectionsToRender)`: the
+  camera state, the fog buffer and the chunk sections are extracted by the
+  private `LevelRenderState`/`SubmitNodeStorage`/`ChunkSectionsToRender` pipeline
+  of the main frame, and `targets` is private too.
+- The post effects moved to `post_effect/*.json` (`PostChainConfig`) consumed by
+  `ShaderManager.getPostChain(id, targets)` and `PostChain.process(target,
+  GraphicsResourceAllocator)`; Moonlight's `refreshComposite` no longer exists,
+  so the two chained effect files (posterize + lens) have to become one
+  `post_effect` chain in resources, not two chains composited in code.
+
+So the honest state of the port: the second-view renderer needs a design of its
+own (extract a second `LevelRenderState` for a second camera and draw it through
+its own frame graph) and an in-game check, not a mechanical rewrite. Removing the
+two state holders takes the tree from 453 errors in 65 files to **394 in 63**;
+`VistaLevelRenderer` (90) and `LiveFeedTexture` (54) are still red and are the
+remaining heart of this block.
+
+Still nothing drawn: the client has never been launched on 26.1.
+
 ### Still missing
 
 - codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
