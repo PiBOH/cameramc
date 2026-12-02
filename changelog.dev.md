@@ -70,11 +70,42 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   and `submit(S, PoseStack, SubmitNodeCollector, CameraRenderState)`; geometry is
   submitted as custom geometry or, for models, through
   `submitModel(..., SpriteId, SpriteGetter, ...)`, and `Material` no longer has
-  `buffer()` at all. The four Vista renderers therefore cannot be converted
-  before `VistaRenderTypes` is rebuilt on `RenderPipeline`: its 122 errors are
-  exactly the `ShaderInstance` / `ShaderStateShard` / `CompositeState` layer the
-  custom render types are made of.
-- After that the render path needs judgement: 26.1 draws through a framegraph
+  `buffer()` at all. Its blocker is gone: `VistaRenderTypes` is rebuilt below.
+
+### Vista 26.1 — render types rebuilt on RenderPipeline
+
+- The four custom render types are `RenderPipeline`s now (`camera_view`,
+  `mirror_material`, `noise`, `wave_gate`), built with `RenderPipeline.builder()`:
+  shaders named by id, samplers with `withSampler`, uniform buffers with
+  `withUniform` (`DynamicTransforms`, `Projection`, `Fog`, `Lighting`, `Globals`),
+  vertex format `ENTITY` in `QUADS`, depth and blend state instead of
+  `CompositeState` shards.
+- The `RenderType`s themselves come from a `RenderSetup`: textures, lightmap,
+  layering (`VIEW_OFFSET_Z_LAYERING` instead of `POLYGON_OFFSET_LAYERING`) and
+  buffer size. `RenderType.create` is package private in 26.1, so it is widened
+  in the access widener.
+- 26.1 has no loose uniforms: a draw only gets the default uniform buffers, the
+  textures and the buffers its setup names. The per-draw values (sprite size,
+  overlay index, triads per pixel, smear, vignette, fade animation, noise,
+  mirror tiles/fade/distortion) travel in the setup's texture matrix, which 26.1
+  writes into `DynamicTransforms` before every draw; the shaders read it as
+  `TextureMat` and build their own UVs, so the matrix costs nothing and is
+  evaluated per draw, like the old `setTexturingState` callbacks. The layout is
+  documented on `VistaRenderTypes` and in the shader headers.
+- The four core shaders are rewritten for 26.1 (`#version 330`, `#moj_import
+  <minecraft:...>` UBO includes, `sample_lightmap`, `fog_spherical_distance` /
+  `apply_fog`), and their `shaders/core/*.json` definitions are deleted: a
+  pipeline names its `vsh`/`fsh` directly. `shaders/post/*` and
+  `shaders/program/*` are untouched and still belong to the post-chain work.
+- Moonlight 26.1 has no `CoreShaderContainer` and no
+  `ClientHelper.addShaderRegistration`, so the four shader containers and
+  `registerShaders` are gone from `VistaModClient`.
+- `VistaRenderTypes` is at zero errors (from 122). The tree is at **622 errors
+  in 73 files** (from 1410 in 74), `VistaModClient` from 88 to 44. What is left
+  in those two is the rest of the port, not the render types.
+- Nothing has been drawn: the client has never been launched on 26.1, so the new
+  GLSL has not been compiled by the game and there is no visual check.
+- The render path itself still needs judgement: 26.1 draws through a framegraph
   (`LevelRenderer` targets collected in `LevelTargetBundle`, `PostChain`
   replacing the `ShaderInstance` post chain, `GpuBufferSlice` replacing the saved
   `RenderSystem` matrices). That is the largest remaining piece and it is what
