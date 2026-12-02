@@ -228,3 +228,11 @@ with `VISTA_JDK25` (Gradle and Loom) and `VISTA_JDK21` (the pinned toolchain).
 The product is a working, visually correct TV/mirror/view finder. If a rendering
 path works, do not rewrite it to make it prettier, and do not swap a working
 shader pipeline for a "cleaner" one without a build and an in-game check.
+
+## 11. Golden rule for chats: Italian
+
+**Questions and answers in this project's chats are in Italian.** Every question
+the owner asks and every answer, report, plan and progress update the agent
+writes are in Italian, whichever language the instructions or the code are in.
+This is about the conversation only: the repository (code, comments, commit
+messages, changelogs, this file) stays in English.
