@@ -529,6 +529,29 @@ Fixed in the second pass:
   screen came out upside down and flickered as the frame moved. The flip happens
   once, at the sample (`sampleUV`), and every UV calculation stays top down.
 
+Fixed in the third pass, after a play test:
+
+- The television screen was upside down because of the UV convention, not of the
+  shader: 26.1 samples V from the bottom up and its model loader flips sprite
+  UVs to match, so a quad built by hand has to flip them itself.
+  `TvBlockEntityRenderer#vert` and `MirrorBlockEntityRenderer#vert` do,
+  `AnimationStripData#getVForFrame` flips inside the frame (its value replaces
+  the one the quad wrote, so the two never add up), and the wave gate flips the
+  atlas UVs it writes by hand. The reverse flip tried in `camera_view.fsh` is
+  gone; only its `useOverlay()` stays.
+- The view finder killed the client with `Buffer already closed` in
+  `PostPass#addToFrame`, reached from `LiveFeedTexture#applyPostChain`. 26.1's
+  `ShaderManager` owns the post chains it hands out: keeping them per texture and
+  closing them on every reload left a closed chain, with closed buffers, in its
+  compilation cache, and the next `process` mapped them. They are resolved from
+  the current shader manager on each use now and never closed here.
+- The television item showed a screen and no television: `vista:item/television`
+  had display transforms and no geometry at all, so the special model's screen
+  quad floated on its own. Its parent is `vista:block/television` now.
+- Shaders checked for the same convention: `static_noise` samples no texture, so
+  there is nothing to flip there, and `mirror_material` and `wave_gate` go
+  through the quads above.
+
 Still open:
 
 - Nothing has been seen on screen. The automated runs load resources and stop at
