@@ -538,7 +538,29 @@ Fixed in the third pass, after a play test:
   `AnimationStripData#getVForFrame` flips inside the frame (its value replaces
   the one the quad wrote, so the two never add up), and the wave gate flips the
   atlas UVs it writes by hand. The reverse flip tried in `camera_view.fsh` is
-  gone; only its `useOverlay()` stays.
+  gone; only its `useOverlay()` stays. **Correction:** every flip listed in this
+  bullet was wrong and is gone in the fourth pass below.
+
+Fixed in the fourth pass, after a second play test:
+
+- The picture was still upside down, and the television's CRT path drew the wrong
+  frame row instead of the screen effects. The third pass added a V flip in three
+  places to compensate for a sampler that does not flip. Where two of them met
+  (a strip frame goes through `TvBlockEntityRenderer#vert` and then
+  `AnimationStripData#getVForFrame`) they cancelled out and the row landed in the
+  wrong band, which is what made the screen look like a plain, wrong texture; and
+  `camera_view.fsh` rebuilds the frame origin and the frame local pixel position
+  from the vertex UV, so a flip there also moves the strip row. All the flips are
+  gone: the hand built quads write the texture's own convention, exactly like the
+  1.21.11 implementation they came from.
+- The player was never drawn inside a view finder or a mirror. 26.1's
+  `LevelRenderer#extractVisibleEntities` keeps the local player only when it is
+  `camera.entity()`, and a feed camera is parked on a `Display.BlockDisplay`, so
+  the player was dropped before it was ever extracted.
+  `LevelRendererMixin#vista$showLocalPlayerInFeed` answers that one comparison
+  (the fourth `Camera#entity()` call in the method) with the player while a feed
+  renders; the other reads keep the dummy, so the camera identity and sleeping
+  checks are untouched.
 - The view finder killed the client with `Buffer already closed` in
   `PostPass#addToFrame`, reached from `LiveFeedTexture#applyPostChain`. 26.1's
   `ShaderManager` owns the post chains it hands out: keeping them per texture and

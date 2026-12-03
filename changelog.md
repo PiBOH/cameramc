@@ -20,6 +20,12 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   `config/vista-client.json`. The in-game settings screen is gone with the library that drew it; edit
   the files and restart.
 
+### Fixed
+
+- Television screens, mirrors and wave gates draw their picture the right way up again, and televisions
+  show their screen effects instead of a flat, misplaced texture.
+- Your own player is visible in a view finder or a mirror again, instead of leaving an empty frame.
+
 ### Removed
 
 - The bundled Sable companion, so Create contraption support is not available.
