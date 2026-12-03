@@ -455,10 +455,16 @@ block is not read any more. Every Vista item now has its file:
   does not exist in 26.1; it is now a display-only base model (the display
   transforms the old entity renderer relied on, plus a `head` entry) because the
   special renderer draws the screen itself.
-- `models/item/wave_gate.json` lost its `overrides`: its `vista:creative`
-  predicate was never registered as an item property, not even on 1.21.11, so
-  the item always fell back to the creative model. It still does.
-  `wave_gate_survival` stays unused until a `range_dispatch` property exists.
+- `items/wave_gate` is a `minecraft:range_dispatch` on a new `vista:creative`
+  property, `WaveGateCreativeProperty`, registered as a
+  `RangeSelectItemModelProperty` through
+  `ClientHelper.addItemModelPropertyRegistration` / `registerRangeSelect`. It
+  reports `CommonConfigs.isWaveGateCraftable()`: the block defaults its
+  `creative` blockstate on exactly that condition, so the item now shows the
+  texture of the gate it actually places. The `overrides` predicate this
+  replaces was never registered, not even on 1.21.11, where the item always
+  rendered the creative model; `models/item/wave_gate.json` lost that dead
+  block and is just the creative parent again.
 
 The television is wearable again: `TV_ITEM` is registered with
 `new Item.Properties().component(DataComponents.EQUIPPABLE,
@@ -467,11 +473,50 @@ Equippable.builder(EquipmentSlot.HEAD).build())`, the 26.1 replacement for the
 `EquipmentAsset`, so nothing is drawn on the head, exactly as in 1.21.11.
 
 Checks run: `./gradlew build` is green, the 9 item json files are in
-`vista-common.jar`, and all 20 model/item json files parse. The game has not
-resolved them: the client is still not launched on 26.1.
+`vista-common.jar`, and all 20 model/item json files parse.
 
-Still open, and not a compile problem:
+### First launch on 26.1
 
+`./gradlew runClient` now boots, loads resources and joins a fresh world.
+Getting that far needed fixes only a launch could expose:
+
+- `fabric.mod.json` depended on a mod id `fabric`, which does not exist, and
+  listed `jei_mod_plugin` / `modmenu` entrypoints whose classes went away with
+  the integrations. It depends on `fabric-api` now, with the pin expanded from
+  `version.txt`, and the dead entrypoints are gone.
+- `CompatHandler` had two `@PlatformImpl` methods whose generated
+  `CompatHandlerImpl` no longer exists. Both were empty, so both are gone.
+- Mixins retargeted for 26.1: `Camera#setup` became `Camera#update`,
+  `KeyboardHandler#keyPress(long, int, KeyEvent)` now carries the press itself,
+  the HUD hiding hangs off `Gui#extractHotbarAndDecorations`, feed post effects
+  off `GameRenderer#checkEntityPostEffect`, `setPersistentAngerTarget` takes an
+  `EntityReference`, and the enderman goal moved to `EnderMan#registerGoals`
+  because `Mob`'s constructor no longer calls it. `MobMixin`, the already empty
+  `ModelManagerMixin`, `GameRendererAccessor` (`bobView`/`bobHurt` are gone) and
+  the `runTick` mixin were deleted; the end of the frame is
+  `LevelRenderEvents.END_MAIN`.
+- `TextureManager#register` no longer loads anything, so custom textures had no
+  GPU view and drawing them threw `Texture view does not exist`. The cassette
+  strips use `registerAndLoad`, and the view finder body and lens textures are
+  registered explicitly.
+- **The one that put the TV screen and the view finder model in the wrong place
+  at the wrong size**: `submitCustomGeometry` copies `poseStack.last()` when the
+  geometry is submitted and runs the lambda at draw time. Every lambda drew with
+  the outer `PoseStack`, which is empty by then. All of them use the
+  `PoseStack.Pose` they are handed now, and the view finder renders through
+  `submitModelPart`.
+
+Still open after the first launch:
+
+- `Missing resource vista:entity/view_finder/viewfinder` is still logged during
+  the resource reload, before the renderer registers the texture; the view
+  finder has not been looked at in game yet.
+- No `vista:*` recipe parses: 26.1 ingredients want a `fabric:type`
+  discriminator (`{"fabric:type": "fabric:item", "item": ...}`), so the recipes
+  and their advancements need a data pass.
+- Nothing has been seen on screen. Captures taken while the client ran showed a
+  desktop in use, so the item models, the special model, the worn TV, the TV
+  screen and the view finder still need a human look.
 - the post effects are converted but no chain has been compiled or run by the
   game.
 
