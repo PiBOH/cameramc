@@ -24,6 +24,11 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 - Television screens, mirrors and wave gates draw their picture the right way up again, and televisions
   show their screen effects instead of a flat, misplaced texture.
+- A television showing a live feed no longer hangs upside down or blinks black between updates.
+- A view finder now streams as much of the world as a normal view distance, instead of a small bubble
+  around itself.
+- A feed pointed at a view finder in another dimension shows that there is no signal, instead of a mirror
+  image of the world you are already looking at.
 - Your own player is visible in a view finder or a mirror again, instead of leaving an empty frame.
 
 ### Removed

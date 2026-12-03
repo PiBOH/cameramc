@@ -574,6 +574,41 @@ Fixed in the fourth pass, after a second play test:
   there is nothing to flip there, and `mirror_material` and `wave_gate` go
   through the quads above.
 
+Fixed in the fifth pass, after a third play test:
+
+- The live feed was upside down while a cassette, a picture and a web image were
+  upright. 26.1 keeps sprite sheet UVs top down (`TextureAtlasSprite#getV` still
+  returns `v0 + v * (v1 - v0)`), but a render target is still sampled bottom up.
+  A feed therefore needs the V flip and a sprite sheet must not have it: the
+  flip moved out of the shared quad into
+  `TvScreenVertexConsumers#getRenderTargetFrame`, which wraps the vertex consumer
+  the way `AnimatedStripVertexConsumer` wraps it, so the strip row math in
+  `camera_view.fsh` (which rebuilds the frame origin from the vertex UV) is
+  untouched.
+- The television flashed black between updates. A dynamic texture clears its
+  target and then calls the drawing function, and the drawing function was the
+  one consulting the update scheduler: on a skipped update the target stayed
+  cleared until the next one, so at ten updates per second the screen showed the
+  feed for a frame and black for the rest. `LiveFeedTexture#tick` asks the
+  scheduler first and only then clears and draws, so a skipped update keeps the
+  last picture. The scheduler still times the real draw, so the budget throttling
+  keeps working, and a paused game no longer clears the feed either.
+- The screen quad sat on the exact plane of the block model's front face (the
+  television model is a full cube), and 26.1 submits block entity geometry
+  separately from block models, so the layering transform alone was not settling
+  the depth. The screen has the same small forward offset with and without the
+  CRT pipeline now, instead of only without.
+- A feed bound to a view finder in another dimension rendered `Minecraft#level`
+  at that finder's coordinates, which is literally a mirror of what the viewer
+  already sees. The client only ever holds one level, so such a feed reports
+  itself disconnected now instead of drawing the wrong world. Cross-dimension
+  feeds would need a second client side level and the server streaming chunks for
+  it; that is not implemented and was never implemented in 1.21.11 either.
+- The extra chunk zone was four chunks, and that zone is the whole of what a
+  remote finder can see: `ViewArea` is a square around the player, and the pinned
+  sections are the only sections that exist outside it. Twelve is the default
+  now, close to a normal view distance, so a feed stops looking truncated.
+
 Still open:
 
 - Nothing has been seen on screen. The automated runs load resources and stop at
