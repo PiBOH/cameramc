@@ -506,17 +506,36 @@ Getting that far needed fixes only a launch could expose:
   `PoseStack.Pose` they are handed now, and the view finder renders through
   `submitModelPart`.
 
-Still open after the first launch:
+Fixed in the second pass:
 
-- `Missing resource vista:entity/view_finder/viewfinder` is still logged during
-  the resource reload, before the renderer registers the texture; the view
-  finder has not been looked at in game yet.
-- No `vista:*` recipe parses: 26.1 ingredients want a `fabric:type`
-  discriminator (`{"fabric:type": "fabric:item", "item": ...}`), so the recipes
-  and their advancements need a data pass.
-- Nothing has been seen on screen. Captures taken while the client ran showed a
-  desktop in use, so the item models, the special model, the worn TV, the TV
-  screen and the view finder still need a human look.
+- `vista:entity/view_finder/viewfinder` was never a texture id. 26.1 wants the
+  resource id of the **file**, `vista:textures/entity/view_finder/viewfinder.png`,
+  because `TextureContents.load` resolves it through `getResourceOrThrow`.
+  `VIEW_FINDER_TEXTURE` and the lens textures carry the file id now and are
+  registered with `registerAndLoad`; the missing-resource warning is gone from
+  the reload.
+- The recipes are plain strings again. 26.1's own data writes `"minecraft:glass"`
+  and `"#minecraft:planks"`; `fabric:type` exists only for **custom** ingredient
+  types, since `Ingredient.CODEC` is a `HolderSet` codec. The six `vista:*`
+  recipes were converted, their dead `neoforge:conditions` dropped, and the log
+  now says `Loaded 1520 recipes` without a single
+  `Couldn't parse data file 'vista:`.
+- The CRT and mirror render setups asked for `useLightmap()` but not
+  `useOverlay()`, while their pipeline declares `DefaultVertexFormat.ENTITY` and
+  the quads write an overlay byte. Vanilla's entity types always pair the two.
+- The CRT fragment shader sampled the strip sheet with the opposite V origin to
+  the UV space the renderer builds, so the frame origin inferred from the UV
+  (`floor(texCoord0 / SpriteDimensions)`) landed on a neighbouring strip row: the
+  screen came out upside down and flickered as the frame moved. The flip happens
+  once, at the sample (`sampleUV`), and every UV calculation stays top down.
+
+Still open:
+
+- Nothing has been seen on screen. The automated runs load resources and stop at
+  the main menu; no world was entered, so the item models, the special model, the
+  worn TV, the TV screen and the view finder still need a human look. The custom
+  shaders compile lazily, when the geometry first renders, so not even their
+  compilation is confirmed.
 - the post effects are converted but no chain has been compiled or run by the
   game.
 
