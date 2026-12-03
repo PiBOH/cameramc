@@ -439,15 +439,39 @@ Same wave, the non-renderer errors: `ValueInput` reads numbers through
 `ItemCombinerMenuSlotDefinition`, and `MirrorBlock#onRemove` becoming
 `affectNeighborsAfterRemoval`.
 
-Known gaps that compilation cannot catch, all still open:
+### Vista 26.1 — item models and the wearable TV
 
-- no `assets/vista/items/*.json`: 26.1 resolves item models from that folder and
-  this tree has none, so no item has a model yet. `models/item/television.json`
-  still says `parent: builtin/entity`, a parent that no longer exists in 26.1;
-  the special model `vista:television_screen` is registered but nothing
-  references it from JSON.
-- the wearable-TV behaviour is still lost: `TVBlock` does not implement
-  `Equippable` and the `DataComponents.EQUIPPABLE` replacement is not written.
+26.1 resolves item models from `assets/<ns>/items/<id>.json`, one small json per
+item that names the model tree, and the old `models/item/*.json` `overrides`
+block is not read any more. Every Vista item now has its file:
+
+- `items/cassette`, `hollow_cassette`, `picture_tape`, `music_disc_sojourn`,
+  `crystalline`, `viewfinder`, `mirror` and `wave_gate` are the plain form,
+  `{"type": "minecraft:model", "model": "vista:item/<id>"}`.
+- `items/television` is `{"type": "minecraft:special", "base":
+  "vista:item/television", "model": {"type": "vista:television_screen"}}`, so
+  the special model registered by `VistaModClient` is finally referenced from
+  data. `models/item/television.json` was `parent: builtin/entity`, a parent that
+  does not exist in 26.1; it is now a display-only base model (the display
+  transforms the old entity renderer relied on, plus a `head` entry) because the
+  special renderer draws the screen itself.
+- `models/item/wave_gate.json` lost its `overrides`: its `vista:creative`
+  predicate was never registered as an item property, not even on 1.21.11, so
+  the item always fell back to the creative model. It still does.
+  `wave_gate_survival` stays unused until a `range_dispatch` property exists.
+
+The television is wearable again: `TV_ITEM` is registered with
+`new Item.Properties().component(DataComponents.EQUIPPABLE,
+Equippable.builder(EquipmentSlot.HEAD).build())`, the 26.1 replacement for the
+`Equippable` interface `TVBlock` used to implement. It names no
+`EquipmentAsset`, so nothing is drawn on the head, exactly as in 1.21.11.
+
+Checks run: `./gradlew build` is green, the 9 item json files are in
+`vista-common.jar`, and all 20 model/item json files parse. The game has not
+resolved them: the client is still not launched on 26.1.
+
+Still open, and not a compile problem:
+
 - the post effects are converted but no chain has been compiled or run by the
   game.
 
