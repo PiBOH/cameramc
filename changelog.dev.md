@@ -350,8 +350,8 @@ now renders a `BlockEntityRenderState` (4 renderers), `Screen#render` became
   is gone (the block is `INVISIBLE` and the renderer draws it) and
   `InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION` is `TRY_WITH_EMPTY_HAND`.
 - `TVBlock` no longer implements `Equippable`: in 26.1 that is a data component record, not a block
-  interface. The wearable-TV behaviour has to move to the `television` item's
-  `DataComponents.EQUIPPABLE`.
+  interface. The television is a plain block item; no `DataComponents.EQUIPPABLE` is registered, so
+  it is not a head-slot item.
 - `WaveGateBlockEntityRenderer` is the first renderer on the new pipeline: it keeps a
   `BlockEntityRenderState` subclass filled by `extractRenderState` and submits a custom quad with
   `SubmitNodeCollector#submitCustomGeometry` and `VistaRenderTypes.WAVE_PARTICLE`. This is the
@@ -441,7 +441,7 @@ Same wave, the non-renderer errors: `ValueInput` reads numbers through
 `ItemCombinerMenuSlotDefinition`, and `MirrorBlock#onRemove` becoming
 `affectNeighborsAfterRemoval`.
 
-### Vista 26.1 — item models and the wearable TV
+### Vista 26.1 — item models
 
 26.1 resolves item models from `assets/<ns>/items/<id>.json`, one small json per
 item that names the model tree, and the old `models/item/*.json` `overrides`
@@ -468,11 +468,12 @@ block is not read any more. Every Vista item now has its file:
   rendered the creative model; `models/item/wave_gate.json` lost that dead
   block and is just the creative parent again.
 
-The television is wearable again: `TV_ITEM` is registered with
-`new Item.Properties().component(DataComponents.EQUIPPABLE,
-Equippable.builder(EquipmentSlot.HEAD).build())`, the 26.1 replacement for the
-`Equippable` interface `TVBlock` used to implement. It names no
-`EquipmentAsset`, so nothing is drawn on the head, exactly as in 1.21.11.
+The television is a plain block item. `TV_ITEM` keeps the default
+`Item.Properties` and no `DataComponents.EQUIPPABLE` component, so it cannot be
+worn on the head and the player's head is never replaced by the television
+model. The item model still draws the television block in the inventory and in
+the hand. An earlier pass added the head-slot component; that was wrong and is
+gone.
 
 Checks run: `./gradlew build` is green, the 9 item json files are in
 `vista-common.jar`, and all 20 model/item json files parse.
@@ -631,7 +632,16 @@ Fixed in the sixth pass, after the in-game bug report:
   defers `submitModelPart` and stores the `ModelPart` by reference, so every
   render state shared the renderer's single model. The model is baked once per
   block entity and looked up from a weak cache in `extractRenderState`; each
-  finder keeps its own head and legs rotation.
+  finder keeps its own head and legs rotation, so adding another finder no
+  longer resets the ones already placed.
+- The view finder body and lens were submitted from the same `ModelPart`; a
+  deferred submit keeps the parts by reference, so the body disappeared as soon
+  as the lens overlay was made visible. Each block entity bakes a second model
+  for the lens overlay.
+- The television item had been registered as a HEAD equippable, so wearing it
+  replaced the player's head with the television. It is a plain block item again;
+  the composite model from the previous pass still draws the television in the
+  inventory and in the hand.
 - Sneak-to-eject did nothing with an empty hand. 26.1 sends an empty-hand click
   through `useWithoutItem`, which `TVBlock` did not override, so the click never
   reached `TVBlockEntity`; it delegates to `interactWithPlayerItem` with an empty

@@ -53,6 +53,12 @@ public class ViewFinderBlockEntityRenderer
         public ModelPart head;
         public ModelPart lens;
         public ModelPart base;
+        // the lens overlay and the body cannot share one model: submitModelPart keeps the parts by
+        // reference, so hiding the body for the overlay would hide the body of the actual submit
+        public ModelPart lensModel;
+        public ModelPart lensLegs;
+        public ModelPart lensPivot;
+        public ModelPart lensLens;
         public Quaternionf blockRotation = new Quaternionf();
         public Quaternionf headRotation = new Quaternionf();
         public float yaw;
@@ -73,6 +79,10 @@ public class ViewFinderBlockEntityRenderer
         final ModelPart head;
         final ModelPart lens;
         final ModelPart base;
+        final ModelPart lensModel;
+        final ModelPart lensLegs;
+        final ModelPart lensPivot;
+        final ModelPart lensLens;
 
         ModelParts() {
             this.model = createMesh().bakeRoot();
@@ -82,6 +92,11 @@ public class ViewFinderBlockEntityRenderer
             this.head = pivot.getChild("head");
             this.lens = pivot.getChild("lens");
             this.base = model.getChild("base");
+
+            this.lensModel = createMesh().bakeRoot();
+            this.lensLegs = lensModel.getChild("legs");
+            this.lensPivot = lensLegs.getChild("head_pivot");
+            this.lensLens = lensPivot.getChild("lens");
         }
     }
 
@@ -116,6 +131,10 @@ public class ViewFinderBlockEntityRenderer
         state.head = model.head;
         state.lens = model.lens;
         state.base = model.base;
+        state.lensModel = model.lensModel;
+        state.lensLegs = model.lensLegs;
+        state.lensPivot = model.lensPivot;
+        state.lensLens = model.lensLens;
 
         state.blockState = tile.getBlockState();
         state.blockRotation = state.blockState.getValue(ViewFinderBlock.FACING)
@@ -160,18 +179,21 @@ public class ViewFinderBlockEntityRenderer
         ItemStack lens = state.lensItem;
         if (!state.controlled && !lens.isEmpty() && !state.liveFeed) {
 
-            state.base.visible = false;
-            state.legsVisual.visible = false;
-            state.head.visible = false;
-            state.lens.visible = true;
+            state.lensLegs.yRot = -state.yaw;
+            state.lensPivot.xRot = state.pitch;
+            state.lensPivot.zRot = 0;
+            state.lensModel.getChild("base").visible = false;
+            state.lensLegs.getChild("legs_visual").visible = false;
+            state.lensPivot.getChild("head").visible = false;
+            state.lensLens.visible = true;
 
             Identifier lensTexture = VistaModClient.VIEW_FINDER_LENS_TEXTURES.apply(lens.getItem());
-            collector.submitModelPart(state.model, poseStack, RenderTypes.entityCutout(lensTexture),
+            collector.submitModelPart(state.lensModel, poseStack, RenderTypes.entityCutout(lensTexture),
                     light, overlay, null);
 
             Identifier emissiveTexture = VistaModClient.VIEW_FINDER_LENS_EMISSIVE_TEXTURES.apply(lens.getItem());
             if (emissiveTexture != null) {
-                collector.submitModelPart(state.model, poseStack, RenderTypes.breezeEyes(emissiveTexture),
+                collector.submitModelPart(state.lensModel, poseStack, RenderTypes.breezeEyes(emissiveTexture),
                         light, overlay, null);
             }
         }

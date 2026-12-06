@@ -52,11 +52,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -115,9 +113,9 @@ public class VistaMod {
 
     public static final Supplier<BlockItem> TV_ITEM = RegHelper.registerItem(res("television"),
             p -> new TVItem(TV.get(), p),
-            //the block used to implement Equipable; it is a data component on the item now
-            new Item.Properties().component(DataComponents.EQUIPPABLE,
-                    Equippable.builder(EquipmentSlot.HEAD).build()));
+            // a plain block item: it renders as the television in the inventory and in the hand,
+            // and it is deliberately not a HEAD equippable (that replaced the player's head)
+            new Item.Properties());
 
     public final static Supplier<BlockEntityType<TVBlockEntity>> TV_TILE = RegHelper.registerBlockEntityType(
             res("television"), TVBlockEntity::new, TV);

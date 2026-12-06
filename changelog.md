@@ -22,6 +22,10 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Fixed
 
+- The television is a normal block item again: it shows as the television block in the inventory and
+  in the hand, and it no longer replaces your head when worn.
+- A view finder with a lens keeps its body visible.
+- Adding another view finder no longer resets the aim of the ones already placed.
 - The television item shows the television block in the inventory and hotbar again, screen included, and
   is called **Television** instead of showing a raw translation key.
 - Feeds show the sky and the fog at any time of day.
