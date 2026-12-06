@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vista:flag",
+      "flag": "picture_tape"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "DID",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:dried_kelp",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "vista:picture_tape",
+    "count": 1
+  }
+}

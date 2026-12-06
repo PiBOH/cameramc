@@ -6,8 +6,9 @@
 #   scripts/dependency.sh 26.1 codecui
 #
 # What it does:
-#   1. checks the branch <dep>-<target> out into .ignore/<dep>-<target>
-#      (a git worktree, so the branch stays the single source of truth);
+#   1. checks the branch <dep>-<target> out into <dep>-<target> at the
+#      repository root (a git worktree, so the branch stays the single source
+#      of truth; the folder is gitignored);
 #   2. builds it and publishes it into the repository-local maven .ignore/maven;
 #   3. leaves the published version in that maven for `scripts/build.sh`.
 #
@@ -29,7 +30,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 
 branch="$dep-$target"
-tree="$root/.ignore/$branch"
+tree="$root/$branch"
 maven="$root/.ignore/maven"
 
 mkdir -p "$root/.ignore" "$maven"

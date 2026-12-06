@@ -14,13 +14,15 @@ Minecraft version. Player-facing changes live in `changelog.md`.
 - Moonlight and, when needed, codecui live on their own branches
   (`moonlight-26.x`, `codecui-26.x`), not in a subfolder of a Vista branch. Vista
   pins them in `version.txt` and pulls them through `scripts/dependency.sh`,
-  which materialises the branch into `.ignore/` and publishes it into the
+  which materialises the branch at the repository root and publishes it into the
   repository-local maven `.ignore/maven`.
 - `version.txt` is the single source of truth on every branch, dependency
   branches included. `gradle.properties` keeps Gradle settings only.
 - `scripts/build.sh` and `scripts/dependency.sh` are the only supported entry
   points; both keep Gradle's home, the Minecraft cache and the published
   dependencies inside `.ignore/`.
+- Worktrees live at the repository root and are gitignored, not under `.ignore/`:
+  `wt-26.1` for this branch and `moonlight-26.1` for its dependency.
 
 ### Moonlight 26.1 — done
 
@@ -609,18 +611,45 @@ Fixed in the fifth pass, after a third play test:
   sections are the only sections that exist outside it. Twelve is the default
   now, close to a normal view distance, so a feed stops looking truncated.
 
+### Vista 26.1 — the branch, the first session in a world, and the feed crash
+
+- The tree is on branch `26.1` now (a worktree in `wt-26.1` at the repository
+root), copied from the staging tree. `./gradlew build` is green with Moonlight and codecui from
+`.ignore/maven`, and the jar is `vista-6.0.0+26.1.2.jar`, named as AGENTS.md
+section 3 asks. The fabric project sets `archivesName` to `vista` so the version
+and loader do not end up twice in the file name.
+- `fabric.mod.json` keeps `"minecraft": "=26.1.2"`: the convention plugin expands
+`minecraft_version_range` as `[26.1.2,)`, and Fabric Loader refuses it against
+26.1.2 itself ("requires [26.1.2,)" but only 26.1.2 is present). `minecraft_dep`
+stays in `version.txt` as the declared range, but the JSON cannot use that
+placeholder until the plugin produces a range the loader accepts.
+- A world was entered on 3 December (creative, a viewfinder connected, about two
+minutes). That is the first real session on 26.1, and it ended in
+`ConcurrentModificationException` in `TextureManager#tick`.
+- `TextureManager` ticks its textures while it iterates them, and
+`LiveFeedTexture` drew its feed inside that loop. Drawing the level for the feed
+registers dynamic textures for what the feed finds (a mirror, another feed, a
+cassette strip), and `TextureManager#register` mutated the map being iterated.
+`PerspectiveTexture` now only records itself, and `TextureManagerMixin` draws
+every perspective texture at the end of the tick, once the map is stable; mirrors
+take the same path.
+- Nothing has been drawn with this fix: it compiles and the jar is built, but no
+session has been played after it.
+
 Still open:
 
-- Nothing has been seen on screen. The automated runs load resources and stop at
-  the main menu; no world was entered, so the item models, the special model, the
-  worn TV, the TV screen and the view finder still need a human look. The custom
-  shaders compile lazily, when the geometry first renders, so not even their
-  compilation is confirmed.
-- the post effects are converted but no chain has been compiled or run by the
-  game.
+- Most of what a player sees is still unverified on 26.1: the item models, the
+special model of the television, the worn television, the TV screen, the view
+finder and the mirror had one short session and no recorded visual check. The
+custom shaders compile lazily, when the geometry first renders, so not even their
+compilation is confirmed.
+- The post effects are converted but no chain has been compiled or run by the
+game.
 
 ### Still missing
 
-- codecui 26.1.2-1.4.7 may not be published on a public maven; if it is missing,
-  it gets the same branch treatment as Moonlight (`codecui-26.1`).
-- No player-facing 26.x jar exists, so `changelog.md` has no 26.x entry yet.
+- codecui 26.1.2-1.4.7 resolves from a public maven (the crash report of the
+  first session lists it), so no `codecui-26.1` branch is needed.
+- No 26.x jar has been published: the branch is local and the release workflow
+  still expects a single-module branch with its jar in the root `build/libs`,
+  and does not build Moonlight first.

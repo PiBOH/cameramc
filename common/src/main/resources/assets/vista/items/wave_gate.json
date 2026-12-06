@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "vista:creative",
+    "scale": 1.0,
+    "entries": [
+      {
+        "threshold": 0.0,
+        "model": {
+          "type": "minecraft:model",
+          "model": "vista:item/wave_gate_survival"
+        }
+      },
+      {
+        "threshold": 1.0,
+        "model": {
+          "type": "minecraft:model",
+          "model": "vista:item/wave_gate_creative"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "vista:item/wave_gate_survival"
+    }
+  }
+}

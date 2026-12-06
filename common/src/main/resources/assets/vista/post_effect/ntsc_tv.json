@@ -1,0 +1,98 @@
+{
+  "targets": {
+    "vista:swap": {},
+    "vista:swap2": {},
+    "vista:previous": {
+      "persistent": true
+    }
+  },
+  "passes": [
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/ntsc_encode",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:swap"
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/ntsc_decode",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "vista:swap"
+        },
+        {
+          "sampler_name": "Base",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:swap2"
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/deconverge",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "vista:swap2"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "Deconverge": [
+          { "type": "vec3", "value": [-4.0, 0.0, 2.0] },
+          { "type": "vec3", "value": [0.0, -4.0, 2.0] },
+          { "type": "vec3", "value": [1.0, 1.0, 1.0] },
+          { "type": "vec3", "value": [1.0, 1.0, 1.0] }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/scan_pincushion",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:swap"
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/phosphor",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "vista:swap"
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "vista:previous"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "PhosphorParams": [
+          { "type": "vec3", "value": [0.4, 0.4, 0.4] }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:previous"
+    }
+  ]
+}

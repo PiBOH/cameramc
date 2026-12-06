@@ -1,0 +1,95 @@
+package net.mehvahdjukaar.vista.client.ui.picture_tape;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.state.MapRenderState;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.saveddata.maps.MapId;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class MapTapeEntryRenderer implements TapeEntryRenderer {
+
+    private static final int MAP_SIZE = 128;
+    private static final Map<Integer, Identifier> CACHE = new HashMap<>();
+
+    @Override
+    public boolean matches(ItemStack stack) {
+        return stack.has(DataComponents.MAP_ID);
+    }
+
+    @Override
+    public void render(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int size) {
+        MapId mapId = stack.get(DataComponents.MAP_ID);
+        MapItemSavedData data = savedData(mapId);
+        if (mapId == null || data == null) {
+            // map data not received yet
+            TapeEntryRenderer.renderUnknown(graphics, stack, x, y, size);
+            return;
+        }
+
+        MapRenderState mapState = new MapRenderState();
+        Minecraft.getInstance().getMapRenderer()
+                .extractRenderState(mapId, data, mapState);
+
+        var pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        float scale = size / (float) MAP_SIZE;
+        pose.scale(scale, scale);
+        graphics.map(mapState);
+        pose.popMatrix();
+    }
+
+    @Override
+    @Nullable
+    public Identifier getTexture(ItemStack stack) {
+        MapId mapId = stack.get(DataComponents.MAP_ID);
+        if (mapId == null) return null;
+        Identifier cached = CACHE.get(mapId.id());
+        if (cached != null) return cached;
+        MapItemSavedData data = savedData(mapId);
+        if (data == null) return null;
+        Identifier created = build(mapId.id(), data);
+        CACHE.put(mapId.id(), created);
+        return created;
+    }
+
+    @Nullable
+    private static MapItemSavedData savedData(@Nullable MapId mapId) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mapId == null || mc.level == null) return null;
+        return MapItem.getSavedData(mapId, mc.level);
+    }
+
+    private static Identifier build(int id, MapItemSavedData data) {
+        DynamicTexture texture = new DynamicTexture("vista_tape_map_" + id, MAP_SIZE, MAP_SIZE, true);
+        NativeImage image = texture.getPixels();
+        for (int y = 0; y < MAP_SIZE; y++) {
+            for (int x = 0; x < MAP_SIZE; x++) {
+                image.setPixelABGR(x, y, MapColor.getColorFromPackedId(data.colors[x + y * MAP_SIZE]));
+            }
+        }
+        texture.upload();
+        Identifier location = Identifier.fromNamespaceAndPath("vista", "vista_tape_map/" + id);
+        Minecraft.getInstance().getTextureManager().register(location, texture);
+        return location;
+    }
+
+    public static void clear() {
+        Minecraft mc = Minecraft.getInstance();
+        for (Identifier loc : CACHE.values()) {
+            mc.getTextureManager().release(loc);
+        }
+        CACHE.clear();
+    }
+}

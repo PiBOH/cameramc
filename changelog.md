@@ -14,8 +14,8 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 - **The mod is Fabric only.** The NeoForge build is gone, so there is one jar to install and one
   code path to test.
-- **One dependency at most: the Fabric API.** Moonlight is no longer required, so a modpack no longer
-  has to install it alongside the mod.
+- **Moonlight is required again.** Install Moonlight next to the Fabric API; the mod does not ship it.
+- **Minecraft 26.1 support.** The mod is built for Minecraft 26.1.2.
 - **The mod's own settings live in plain JSON files** under `config/vista-common.json` and
   `config/vista-client.json`. The in-game settings screen is gone with the library that drew it; edit
   the files and restart.
@@ -29,6 +29,7 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   around itself.
 - A feed pointed at a view finder in another dimension shows that there is no signal, instead of a mirror
   image of the world you are already looking at.
+- A live feed that shows a mirror or another screen no longer crashes the game while the picture updates.
 - Your own player is visible in a view finder or a mirror again, instead of leaving an empty frame.
 
 ### Removed

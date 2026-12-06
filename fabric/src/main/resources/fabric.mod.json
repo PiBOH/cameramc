@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "accessWidener": "${mod_id}.accesswidener",
+  "contact": {
+    "homepage": "${mod_homepage}",
+    "sources": "${mod_github}"
+  },
+  "license": "${mod_license}",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.mehvahdjukaar.vista.platform.VistaFabric"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}-common.mixins.json"
+  ],
+  "depends": {
+    "fabric-api": ">=${fabric_api_version}",
+    "minecraft": "=${minecraft_version}",
+    "moonlight": ">=${moonlight_min_version}"
+  },
+  "conflicts": {
+    "supplementaries": "<1.20-2.8.0"
+  },
+  "breaks": {
+    "vistafix": "<=1.0.1",
+    "distanthorizons": "<3.3.1",
+    "veil": "<4.1.2"
+  }
+}

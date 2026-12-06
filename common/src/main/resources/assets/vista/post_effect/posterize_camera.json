@@ -1,0 +1,37 @@
+{
+  "targets": {
+    "vista:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/posterize",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:swap",
+      "uniforms": {
+        "PosterizeParams": [
+          { "type": "float", "value": 0.0 },
+          { "type": "vec3", "value": [36.0, 28.0, 28.0] },
+          { "type": "float", "value": 1.0 },
+          { "type": "float", "value": 1.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "vista:swap"
+        }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

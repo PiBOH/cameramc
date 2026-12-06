@@ -1,0 +1,229 @@
+package net.mehvahdjukaar.vista.client.renderer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
+import net.mehvahdjukaar.vista.VistaModClient;
+import net.mehvahdjukaar.vista.client.ViewFinderController;
+import net.mehvahdjukaar.vista.common.mob_gaze.GazeRedirect;
+import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlock;
+import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
+import net.mehvahdjukaar.vista.configs.ClientConfigs;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.util.VisibleForDebug;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class ViewFinderBlockEntityRenderer
+        implements BlockEntityRenderer<ViewFinderBlockEntity, ViewFinderBlockEntityRenderer.State> {
+
+    private final ModelPart head;
+    private final ModelPart legs;
+    private final ModelPart legsVisual;
+    private final ModelPart pivot;
+    private final ModelPart lens;
+    private final ModelPart base;
+    private final ModelPart model;
+
+    public static class State extends BlockEntityRenderState {
+        public BlockState blockState;
+        public Quaternionf blockRotation = new Quaternionf();
+        public Quaternionf headRotation = new Quaternionf();
+        public float yaw;
+        public float pitch;
+        public boolean controlled;
+        public ItemStack lensItem = ItemStack.EMPTY;
+        public boolean liveFeed;
+        public boolean debug;
+    }
+
+    public ViewFinderBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
+        VistaModClient.ensureTexture(VistaModClient.VIEW_FINDER_TEXTURE);
+        ModelPart model = context.bakeLayer(VistaModClient.VIEWFINDER_MODEL);
+        this.legs = model.getChild("legs");
+        this.legsVisual = legs.getChild("legs_visual");
+        this.pivot = legs.getChild("head_pivot");
+        this.head = pivot.getChild("head");
+        this.lens = pivot.getChild("lens");
+        this.base = model.getChild("base");
+        this.model = model;
+    }
+
+    @Override
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 96;
+    }
+
+    @Override
+    public boolean shouldRender(ViewFinderBlockEntity blockEntity, Vec3 cameraPos) {
+        return BlockEntityRenderer.super.shouldRender(blockEntity, cameraPos) && !blockEntity.isInvisible();
+    }
+
+    @Override
+    public void extractRenderState(ViewFinderBlockEntity tile, State state, float partialTick,
+                                   Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay overlay) {
+        BlockEntityRenderState.extractBase(tile, state, overlay);
+        state.blockState = tile.getBlockState();
+        state.blockRotation = state.blockState.getValue(ViewFinderBlock.FACING)
+                .getOpposite().getRotation();
+        state.headRotation = tile.getLocalOrientation(partialTick);
+
+        Quaternionf localRot = new Quaternionf(state.blockRotation)
+                .invert()
+                .mul(state.headRotation);
+        EntityAngles angles = EntityAngles.fromQuaternion(localRot);
+        state.yaw = angles.yawRad();
+        state.pitch = angles.pitchRad();
+
+        state.controlled = ViewFinderController.isActiveFor(tile);
+        state.lensItem = tile.getDisplayedItem();
+        state.liveFeed = VistaLevelRenderer.isViewFinderRenderingLiveFeed(tile);
+        state.debug = ClientConfigs.rendersDebug();
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector,
+                       CameraRenderState cameraState) {
+        this.legs.yRot = -state.yaw;
+        this.pivot.xRot = state.pitch;
+        this.pivot.zRot = 0;
+
+        this.legsVisual.visible = !state.controlled;
+        this.head.visible = !state.controlled;
+        this.base.visible = true;
+        this.lens.visible = false;
+
+        int light = state.lightCoords;
+        int overlay = OverlayTexture.NO_OVERLAY;
+
+        poseStack.pushPose();
+        poseStack.translate(0.5, 0.5, 0.5);
+        poseStack.mulPose(state.blockRotation);
+
+        collector.submitModelPart(this.model, poseStack,
+                RenderTypes.entitySolid(VistaModClient.VIEW_FINDER_TEXTURE), light, overlay, null);
+
+        ItemStack lens = state.lensItem;
+        if (!state.controlled && !lens.isEmpty() && !state.liveFeed) {
+
+            this.base.visible = false;
+            this.legsVisual.visible = false;
+            this.head.visible = false;
+            this.lens.visible = true;
+
+            Identifier lensTexture = VistaModClient.VIEW_FINDER_LENS_TEXTURES.apply(lens.getItem());
+            collector.submitModelPart(this.model, poseStack, RenderTypes.entityCutout(lensTexture),
+                    light, overlay, null);
+
+            Identifier emissiveTexture = VistaModClient.VIEW_FINDER_LENS_EMISSIVE_TEXTURES.apply(lens.getItem());
+            if (emissiveTexture != null) {
+                collector.submitModelPart(this.model, poseStack, RenderTypes.breezeEyes(emissiveTexture),
+                        light, overlay, null);
+            }
+        }
+        poseStack.popPose();
+
+        if (state.debug) {
+            renderDebug(state, poseStack, collector);
+        }
+    }
+
+    public static LayerDefinition createMesh() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
+
+        PartDefinition legs = partdefinition.addOrReplaceChild("legs", CubeListBuilder.create(),
+                PartPose.ZERO);
+
+        legs.addOrReplaceChild("legs_visual", CubeListBuilder.create()
+                        .texOffs(0, 36).addBox(5.0F, -4.0F, -2.0F, 2.0F, 10.0F, 4.0F)
+                        .texOffs(12, 36).addBox(-7.0F, -4.0F, -2.0F, 2.0F, 10.0F, 4.0F),
+                PartPose.ZERO);
+
+        PartDefinition pivot = legs.addOrReplaceChild("head_pivot", CubeListBuilder.create(),
+                PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, -0.1745F, 0.0F, 0.0F));
+
+        pivot.addOrReplaceChild("head", CubeListBuilder.create()
+                        .texOffs(0, 16)
+                        .addBox(-5.0F, -6.0F, -4F, 10.0F, 12.0F, 8.0F),
+                PartPose.ZERO);
+
+        partdefinition.addOrReplaceChild("base", CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .addBox(-7.0F, 6.0F, -7.0F, 14.0F, 2.0F, 14.0F),
+                PartPose.ZERO);
+
+        //camera lens
+        pivot.addOrReplaceChild("lens", CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .addBox(-3.0F, -4.0F, -5.0F, 6.0F, 6.0F, 1.0F),
+                PartPose.rotation(0, Mth.PI, 0));
+
+        return LayerDefinition.create(meshdefinition, 64, 64);
+    }
+
+    @VisibleForDebug
+    @Nullable
+    public static GazeRedirect.Ray debugLastCameraRay = null;
+
+    private static void renderDebug(State state, PoseStack poseStack, SubmitNodeCollector collector) {
+
+        GazeRedirect.Ray ray = debugLastCameraRay;
+        if (ray == null) return;
+
+        Vec3 pos = ray.origin().subtract(Vec3.atLowerCornerOf(state.blockPos));
+        List<Vec3[]> lines = new ArrayList<>();
+
+        lines.add(new Vec3[]{Vec3.ZERO, new Vec3(0, 1, 0)});
+        EntityAngles angles = EntityAngles.fromQuaternion(state.headRotation);
+        Vec3 tileView = Vec3.directionFromRotation(angles.pitch(), angles.yaw()).normalize();
+        lines.add(new Vec3[]{Vec3.ZERO, tileView});
+        lines.add(new Vec3[]{Vec3.ZERO, ray.dir()});
+
+        poseStack.pushPose();
+        poseStack.translate(pos.x, pos.y, pos.z);
+        collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, buffer) -> {
+            addLine(buffer, pose, lines.get(0), 255, 0, 255, 255);
+            addLine(buffer, pose, lines.get(1), 30, 30, 255, 255);
+            addLine(buffer, pose, lines.get(2), 30, 255, 30, 255);
+        });
+        poseStack.popPose();
+    }
+
+    private static void addLine(VertexConsumer vc, PoseStack.Pose pose, Vec3[] line,
+                                int r, int g, int b, int a) {
+        vc.addVertex(pose, (float) line[0].x, (float) line[0].y, (float) line[0].z)
+                .setColor(r, g, b, a)
+                .setNormal(pose, 0, 1, 0);
+        vc.addVertex(pose, (float) line[1].x, (float) line[1].y, (float) line[1].z)
+                .setColor(r, g, b, a)
+                .setNormal(pose, 0, 1, 0);
+    }
+}

@@ -110,7 +110,7 @@ codecui_version=26.1.2-1.4.7
 
 The only supported mechanism, locally and in CI:
 
-1. `git worktree` the dependency branch into `.ignore/<dep>`.
+1. `git worktree` the dependency branch into `<dep>-<target>` at the repository root.
 2. Build it and publish it into the repository-local maven `.ignore/maven`.
 3. Pin the published version in `version.txt` and build Vista against it.
 
@@ -122,16 +122,17 @@ scripts/build.sh build
 - Never `includeBuild` a dependency: Loom does not substitute `modImplementation`
   across separate builds reliably (access wideners, mixins, nested jars).
 - Never commit a dependency jar or its source into a Vista branch.
-- Everything stays inside the repository: `.ignore/` holds the worktrees, the
-  maven and the Gradle home, and it is gitignored.
+- Everything stays inside the repository: worktrees sit at the repository root
+  (`moonlight-26.1`, `wt-26.1`) and are gitignored, while `.ignore/` holds the
+  maven and the Gradle home.
 
 ## 5. Build, run, verify
 
 **Nothing is installed or written outside this repository.** Gradle's user home,
-the wrapper distribution, the module cache, the Loom Minecraft cache, the
-dependency worktrees, the local maven and the dev run directory all live in
-`.ignore/`, which is gitignored. The system drive is only read (the JDKs). Always
-build through the wrapper script:
+the wrapper distribution, the module cache, the Loom Minecraft cache, the local
+maven and the dev run directory all live in `.ignore/`, which is gitignored.
+Worktrees live at the repository root and are gitignored too. The system drive is
+only read (the JDKs). Always build through the wrapper script:
 
 ```shell
 scripts/build.sh compileJava

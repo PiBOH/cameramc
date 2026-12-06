@@ -1,0 +1,33 @@
+{
+  "targets": {
+    "vista:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/ntsc_encode",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "vista:swap"
+    },
+    {
+      "vertex_shader": "vista:post/screenquad",
+      "fragment_shader": "vista:post/ntsc_decode",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "vista:swap"
+        },
+        {
+          "sampler_name": "Base",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

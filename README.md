@@ -27,7 +27,7 @@
 <p align="center">
  <img src="https://img.shields.io/badge/Minecraft-1.21.2%20–%2026.3-62B47A?style=flat-square" alt="Minecraft versions">
  <img src="https://img.shields.io/badge/Loader-Fabric-DBB69B?style=flat-square" alt="Fabric">
- <img src="https://img.shields.io/badge/Dependencies-Fabric%20API%20only-9c8fd6?style=flat-square" alt="Fabric API only">
+ <img src="https://img.shields.io/badge/Dependencies-Fabric%20API%2C%20Moonlight-9c8fd6?style=flat-square" alt="Fabric API and Moonlight">
  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-ED8B00?style=flat-square" alt="Java">
 </p>
 
@@ -42,9 +42,9 @@ through a camera from anywhere. A mirror reflects the room in front of it, and a
 wave gate hides the world behind a wall of moving noise.
 
 This repository is a **Fabric-only port** of the original mod to modern Minecraft
-versions: no Architectury, no NeoForge, no Moonlight, no Cloth Config, no bundled
-companion. The only dependency is the **Fabric API**, and the mod is compiled from
-source for every target it supports.
+versions: no Architectury, no NeoForge, no Cloth Config, no bundled companion. It
+needs the **Fabric API** and **Moonlight**, whose source lives on its own branch of
+this repository, and the mod is compiled from source for every target it supports.
 
 > **Unofficial fork.** Vista was created by **MehVahdJukaar**. This repository is a
 > personal port and is not affiliated with, endorsed by, or supported by the
@@ -131,7 +131,7 @@ releases/
 1. Open the [`releases` branch](https://github.com/PiBOH/cameramc/tree/releases).
 2. Enter the folder of the mod version you want.
 3. Download the jar whose `+<minecraft>` suffix matches your game.
-4. Drop it in `mods/` together with the **Fabric API**.
+4. Drop it in `mods/` together with the **Fabric API** and **Moonlight**.
 
 > The jar only runs on the Minecraft version in its file name. A folder is listed
 > only after the build for that target actually passed.

@@ -1,0 +1,456 @@
+package net.mehvahdjukaar.vista.common.tv;
+
+import net.mehvahdjukaar.candlelight.api.VirtualOverride;
+import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
+import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
+import net.mehvahdjukaar.vista.VistaMod;
+import net.mehvahdjukaar.vista.VistaPlatStuff;
+import net.mehvahdjukaar.vista.client.video_source.IVideoSource;
+import net.mehvahdjukaar.vista.common.ScreenRect;
+import net.mehvahdjukaar.vista.common.cassette.IBroadcastSource;
+import net.mehvahdjukaar.vista.common.cassette.ITvCassette;
+import net.mehvahdjukaar.vista.common.chunk_tracking.ServerCameraChunkManager;
+import net.mehvahdjukaar.vista.common.mob_gaze.TVEndermanLook;
+import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeContent;
+import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeItem;
+import net.mehvahdjukaar.vista.common.picture_tape.PictureTapeMaps;
+import net.mehvahdjukaar.vista.configs.ClientConfigs;
+import net.mehvahdjukaar.vista.configs.CommonConfigs;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.UUID;
+
+public class TVBlockEntity extends ItemDisplayTile {
+
+    private boolean paused = false;
+    private int videoPlaybackTicks = 0;
+    private boolean showsTime = false;
+    private int lastSentMapFrame = -1;
+    private ItemStack playingCassette = ItemStack.EMPTY;
+
+    //client, I think
+    private IVideoSource videoSource = IVideoSource.EMPTY;
+
+    private Vec2i connectedTvsAmount = Vec2i.ONE;
+
+    public final IntAnimationState fadeAnimation = new IntAnimationState(3, 9);
+    public final TVEndermanLook endermanLook = new TVEndermanLook();
+    private boolean wasScreenOn = false;
+    private boolean wasPlayingMusic = false;
+    private boolean hasEnergy = false;
+    private boolean hasSpeaker = false;
+
+    public Object energyCap = null;
+
+    public TVBlockEntity(BlockPos pos, BlockState state) {
+        super(VistaMod.TV_TILE.get(), pos, state);
+    }
+
+    @Override
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("ConnectionWidth", connectedTvsAmount.x());
+        output.putInt("ConnectionHeight", connectedTvsAmount.y());
+        output.putBoolean("Paused", paused);
+        output.putInt("VideoPlaybackTicks", videoPlaybackTicks);
+        output.putBoolean("ShowsTime", showsTime);
+        output.putBoolean("HasEnergy", hasEnergy);
+        output.putBoolean("HasSpeaker", hasSpeaker);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        if (input.getInt("ConnectionHeight").isEmpty()) {
+            int w = input.getIntOr("ConnectionWidth", 1);
+            this.connectedTvsAmount = new Vec2i(w, w);
+        } else {
+            this.connectedTvsAmount = new Vec2i(Math.max(1, input.getIntOr("ConnectionWidth", 1)),
+                    Math.max(1, input.getIntOr("ConnectionHeight", 1)));
+        }
+        this.paused = input.getBooleanOr("Paused", false);
+        this.videoPlaybackTicks = input.getIntOr("VideoPlaybackTicks", 0);
+        this.showsTime = input.getBooleanOr("ShowsTime", false);
+        this.hasEnergy = input.getBooleanOr("HasEnergy", false);
+        this.hasSpeaker = input.getBooleanOr("HasSpeaker", false);
+    }
+
+    public boolean showsTime() {
+        return showsTime;
+    }
+
+    @NotNull
+    public IVideoSource getVideoSource() {
+        if (!this.hasEnergy()) return IVideoSource.NO_ENERGY;
+        return videoSource;
+    }
+
+    public Vec2i getConnectedCount() {
+        return connectedTvsAmount;
+    }
+
+    public void setConnectionSize(Vec2i size) {
+        this.connectedTvsAmount = size;
+    }
+
+    public boolean isPaused() {
+        return paused;
+    }
+
+    private void tickNearbyDancers(boolean playing) {
+        boolean playingMusic = playing && this.videoSource.isPlayingMusic(this);
+        if (playingMusic != this.wasPlayingMusic || (playingMusic && level.getGameTime() % 20 == 0)) {
+            IVideoSource.notifyNearbyDancers(this, playingMusic);
+        }
+        this.wasPlayingMusic = playingMusic;
+    }
+
+    public boolean isPlaying() {
+        return getBlockState().getValue(TVBlock.POWER_STATE).isOn() && !paused && hasEnergy();
+    }
+
+    @Override
+    public SoundEvent getAddItemSound() {
+        return VistaMod.CASSETTE_INSERT_SOUND.get();
+    }
+
+    @Override
+    protected Component getDefaultName() {
+        return Component.literal("tv");
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction direction) {
+        return true;
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int index, ItemStack stack, @Nullable Direction direction) {
+        return true;
+    }
+
+    @Override
+    public boolean canPlaceItem(int index, ItemStack stack) {
+        return stack.getItem() instanceof ITvCassette;
+    }
+
+
+    @Override
+    public void serverSideUpdateWhenChanged(HolderLookup.Provider registries) {
+        super.serverSideUpdateWhenChanged(registries);
+        ItemStack displayedItem = this.getDisplayedItem();
+        if (!ItemStack.matches(displayedItem, this.playingCassette)) {
+            this.playingCassette = displayedItem.copy();
+            this.paused = false;
+            this.videoPlaybackTicks = 0;
+        }
+    }
+
+    @Override
+    public void clientSideUpdateWhenChanged(HolderLookup.Provider registries) {
+        super.clientSideUpdateWhenChanged(registries);
+        this.videoSource.updateAudio(this, false);
+        this.videoSource = IVideoSource.create(this.getDisplayedItem());
+        this.videoPlaybackTicks = 0;
+    }
+
+    public InteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack stack, int slot, BlockHitResult hit) {
+
+        boolean powered = this.getBlockState().getValue(TVBlock.POWER_STATE).isOn();
+        ItemStack current = this.getDisplayedItem();
+        boolean isEmpty = current.isEmpty();
+
+        if (stack.is(Items.CLOCK)) {
+            this.showsTime = !this.showsTime;
+            this.setChanged();
+            return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+        }
+
+        //toggle pause
+        boolean pauseClick = player.isSecondaryUseActive() != CommonConfigs.TV_SNEAK_TO_EJECT.get();
+        if (!isEmpty && powered && pauseClick) {
+            this.paused = !this.paused;
+            this.setChanged();
+            return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+        }
+
+        if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
+            level.playSound(player, worldPosition, VistaMod.CASSETTE_EJECT_SOUND.get(),
+                    SoundSource.BLOCKS, 1, 1);
+            //pop current
+            Vec3 vec3 = hit.getLocation().add(new Vec3(hit.getDirection().step().mul(0.5f)));
+
+            ItemStack itemStack2 = current.copy();
+            ItemEntity itemEntity = new ItemEntity(this.level, vec3.x(), vec3.y(), vec3.z(), itemStack2);
+            itemEntity.setDefaultPickUpDelay();
+            this.level.addFreshEntity(itemEntity);
+            this.clearContent();
+            this.setChanged();
+            return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+        }
+
+        //add item
+
+        var result = super.interactWithPlayerItem(player, handIn, stack, slot);
+        if (result.consumesAction() && isEmpty && powered &&
+                connectedTvsAmount.lengthSquared() >= 9 &&
+                player instanceof ServerPlayer sp) {
+            //advancement
+            Utils.awardAdvancement(sp, VistaMod.CINEMA_ADVANCEMENT);
+        }
+        return result;
+    }
+
+    public int getPlaybackTicks() {
+        return videoPlaybackTicks;
+    }
+
+    @VirtualOverride("neoforge")
+    public void onLoad() {
+        ServerCameraChunkManager.trackTv(this);
+    }
+
+    @VirtualOverride("neoforge")
+    public void onChunkUnloaded() {
+        ServerCameraChunkManager.untrackTv(this);
+    }
+
+    @Override
+    public void setLevel(Level level) {
+        super.setLevel(level);
+        if (PlatHelper.getPlatform().isFabric()) {
+            ServerCameraChunkManager.trackTv(this);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (PlatHelper.getPlatform().isFabric()) {
+            ServerCameraChunkManager.untrackTv(this);
+        }
+        if (level.isClientSide()) {
+            this.videoSource.updateAudio(this, false);
+            this.tickNearbyDancers(false);
+        }
+    }
+
+    public void onNeighborChanged(BlockPos neighborPos) {
+        if (level.getBlockState(neighborPos).is(VistaMod.TV_SPEAKERS_TAG)) setHasSpeaker(true);
+        else if (hasSpeaker) refreshSpeaker();
+    }
+
+    public boolean hasSpeaker() {
+        return hasSpeaker;
+    }
+
+    public void refreshSpeaker() {
+        setHasSpeaker(isNextToSpeaker());
+    }
+
+    private void setHasSpeaker(boolean hasSpeaker) {
+        if (this.hasSpeaker != hasSpeaker) {
+            this.hasSpeaker = hasSpeaker;
+            this.setChanged();
+        }
+    }
+
+    public AABB getScreenBlocksBox() {
+        Direction facing = this.getBlockState().getValue(TVBlock.FACING);
+        BlockPos farCorner = MthUtils.relativePos(worldPosition, facing, connectedTvsAmount.x() - 1, connectedTvsAmount.y() - 1, 0);
+        return new AABB(worldPosition).minmax(new AABB(farCorner));
+    }
+
+    public BlockPos getNearestScreenTile(Vec3 pos) {
+        Direction facing = this.getBlockState().getValue(TVBlock.FACING);
+        BlockPos nearest = worldPosition;
+        double nearestDist = Double.MAX_VALUE;
+        for (int x = 0; x < connectedTvsAmount.x(); x++) {
+            for (int y = 0; y < connectedTvsAmount.y(); y++) {
+                BlockPos tile = MthUtils.relativePos(worldPosition, facing, x, y, 0);
+                double dist = tile.distToCenterSqr(pos);
+                if (dist < nearestDist) {
+                    nearestDist = dist;
+                    nearest = tile;
+                }
+            }
+        }
+        return nearest;
+    }
+
+    private boolean isNextToSpeaker() {
+        Direction facing = this.getBlockState().getValue(TVBlock.FACING);
+        for (int x = 0; x < connectedTvsAmount.x(); x++) {
+            for (int y = 0; y < connectedTvsAmount.y(); y++) {
+                BlockPos tile = MthUtils.relativePos(worldPosition, facing, x, y, 0);
+                for (Direction dir : Direction.values()) {
+                    if (level.getBlockState(tile.relative(dir)).is(VistaMod.TV_SPEAKERS_TAG)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void onTick(Level world, BlockPos pos, BlockState state, TVBlockEntity tv) {
+        boolean powered = state.getValue(TVBlock.POWER_STATE).isOn();
+        //both sides
+
+        // energy lives on the server only, the client just reads the synced powered flag
+        if (!world.isClientSide() && CommonConfigs.doesTvConsumeForgeEnergy()) {
+            VistaPlatStuff.tickEnergy(tv);
+        }
+        if (powered) {
+            if (!tv.paused) tv.videoPlaybackTicks++;
+        } else {
+            tv.fadeAnimation.decrement();
+            tv.videoPlaybackTicks = 0;
+        }
+
+        tv.wasScreenOn = powered;
+        if (world.isClientSide()) {
+            boolean playing = tv.isPlaying();
+            tv.videoSource.updateAudio(tv, playing);
+            tv.tickNearbyDancers(playing);
+
+            if (powered) {
+                if (ClientConfigs.TURN_OFF_EFFECTS.get()) tv.fadeAnimation.increment();
+                if (!tv.hasEnergy()) return;
+            }
+            tv.endermanLook.clientTick();
+        } else {
+            if (!tv.hasEnergy()) return;
+
+            tv.pushSlideshowMaps(world, pos, powered);
+
+            tv.endermanLook.serverTick(world, pos, state);
+        }
+    }
+
+
+    public boolean isScreenOn(float partialTicks) {
+        return this.wasScreenOn || this.fadeAnimation.getValue(partialTicks) != 0;
+    }
+
+    private static final int EDGE_PIXEL_LEN = 4;
+    public static final int MIN_SCREEN_PIXEL_SIZE = 16 - EDGE_PIXEL_LEN;
+    public static final Vec2i MIN_SCREEN_PIXEL_SIZE_VEC = new Vec2i(MIN_SCREEN_PIXEL_SIZE, MIN_SCREEN_PIXEL_SIZE);
+
+    public Vec2 getScreenBlockCenter() {
+        return new Vec2(0.5f * (connectedTvsAmount.x() - 1), 0.5f * (connectedTvsAmount.y() - 1));
+    }
+
+    public int getScreenPixelWidth() {
+        return Math.max(1, connectedTvsAmount.x()) * 16 - EDGE_PIXEL_LEN;
+    }
+
+    public int getScreenPixelHeight() {
+        return Math.max(1, connectedTvsAmount.y()) * 16 - EDGE_PIXEL_LEN;
+    }
+
+    public Vec2i getScreenPixelSize() {
+        return new Vec2i(getScreenPixelWidth(), getScreenPixelHeight());
+    }
+
+    public ScreenRect getScreenRect() {
+        Direction facing = this.getBlockState().getValue(TVBlock.FACING);
+        Vec2 relativeCenter = getScreenBlockCenter();
+        Vec3 center = this.getBlockPos().getCenter()
+                .add(MthUtils.rotateVec3(new Vec3(relativeCenter.x, relativeCenter.y, 0.5), facing.getOpposite()));
+        Vec3 normal = new Vec3(facing.step()).normalize();
+        return new ScreenRect(center, normal, getScreenPixelWidth() / 16f, getScreenPixelHeight() / 16f);
+    }
+
+    public int getComparatorOutput() {
+        ItemStack displayed = this.getDisplayedItem();
+        if (displayed.getItem() instanceof ITvCassette tc) return tc.getAnalogSignalStrengthInTv(displayed);
+        return 0;
+    }
+
+    @Nullable
+    public UUID getViewingFeedId() {
+        if (this.isPaused() || !this.getBlockState().getValue(TVBlock.POWER_STATE).isOn()) {
+            return null;
+        }
+        if (level != null && level.isClientSide()) {
+            return this.videoSource instanceof IBroadcastSource bc ? bc.getBroadcastUUID() : null;
+        } else {
+            if (!hasEnergy()) return null;
+            return getDisplayedItem().get(VistaMod.LINKED_FEED_COMPONENT.get());
+        }
+    }
+
+    private boolean hasEnergy() {
+        return !CommonConfigs.doesTvNeedExternalPower() || hasEnergy;
+    }
+
+    public boolean isHasEnergy() {
+        return hasEnergy;
+    }
+
+    public void setHasEnergy(boolean powered) {
+        if (this.hasEnergy != powered) {
+            this.hasEnergy = powered;
+            this.setChanged();
+        }
+    }
+
+    private void pushSlideshowMaps(Level level, BlockPos pos, boolean powered) {
+        if (!powered || paused || !(level instanceof ServerLevel serverLevel)) {
+            lastSentMapFrame = -1;
+            return;
+        }
+        ItemStack displayed = getDisplayedItem();
+        if (!(displayed.getItem() instanceof PictureTapeItem)) {
+            lastSentMapFrame = -1;
+            return;
+        }
+        PictureTapeContent content = PictureTapeItem.getContent(displayed);
+        int count = content.size();
+        if (count == 0) return;
+        int speed = Math.max(1, content.playbackSpeed());
+        int frame = (videoPlaybackTicks / speed) % count;
+        if (frame == lastSentMapFrame) return;
+        lastSentMapFrame = frame;
+
+        List<ItemStack> pics = content.pictures().toList();
+        ItemStack current = pics.get(frame);
+        ItemStack next = pics.get((frame + 1) % count);
+        for (ServerPlayer sp : serverLevel.players()) {
+            if (sp.blockPosition().distSqr(pos) > 96 * 96) continue;
+            PictureTapeMaps.sendMapData(sp, current);
+            if (next != current) PictureTapeMaps.sendMapData(sp, next);
+        }
+    }
+
+    public Vec3 getSpeakerSourcePos() {
+        return this.getScreenRect().center();
+    }
+}
