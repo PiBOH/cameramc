@@ -1,9 +1,18 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "vista:item/television",
-    "model": {
-      "type": "vista:television_screen"
-    }
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "vista:item/television"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "vista:item/television",
+        "model": {
+          "type": "vista:television_screen"
+        }
+      }
+    ]
   }
 }

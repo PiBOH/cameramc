@@ -22,6 +22,15 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Fixed
 
+- The television item shows the television block in the inventory and hotbar again, screen included, and
+  is called **Television** instead of showing a raw translation key.
+- Feeds show the sky and the fog at any time of day.
+- A view finder's head follows your aim again when several of them are placed.
+- Sneak-right-clicking a television with an empty hand ejects the cassette again; the `sneak_to_eject`
+  option still has to be on for sneak to eject instead of pausing.
+- Cassette videos with very long strips play every frame once, instead of flickering and repeating a few
+  frames.
+
 - Television screens, mirrors and wave gates draw their picture the right way up again, and televisions
   show their screen effects instead of a flat, misplaced texture.
 - A television showing a live feed no longer hangs upside down or blinks black between updates.

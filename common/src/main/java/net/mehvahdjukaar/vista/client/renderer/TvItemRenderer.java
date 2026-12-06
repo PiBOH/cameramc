@@ -44,7 +44,9 @@ public class TvItemRenderer implements SpecialModelRenderer<Void> {
         int packedLight = new Brightness(15, Brightness.unpack(light).sky()).pack();
 
         poseStack.pushPose();
-        poseStack.translate(0.5, 0.5, -0.005f);
+        // the item model renderer centres the base cube on the origin, so the screen quad sits on
+        // the cube's north face at z = -0.5, not on the block-space face at z = 0
+        poseStack.translate(0, 0, -0.505f);
         collector.submitCustomGeometry(poseStack, frame.renderType(), (pose, buffer) -> {
             VertexConsumer vc = frame.decorate(buffer);
             TvBlockEntityRenderer.addQuad(vc, pose,

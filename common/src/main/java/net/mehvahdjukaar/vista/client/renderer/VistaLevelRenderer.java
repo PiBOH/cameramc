@@ -348,6 +348,9 @@ public class VistaLevelRenderer {
                                     int renderDistance, float partialTicks) {
         camera.setEntity(cameraEntity(camera, level));
         camera.setLevel(level);
+        // the dummy camera never ticks, so its environment probe stays empty: fog and sky would
+        // use the default (black) fog colour no matter the time of day
+        camera.attributeProbe().tick(level, camera.position());
         CameraAccessor accessor = (CameraAccessor) camera;
         accessor.vista$setInitialized(true);
 

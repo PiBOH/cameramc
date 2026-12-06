@@ -123,6 +123,11 @@ public class AnimatedStripTexture extends ReloadableTexture implements Dumpable 
         NativeImage atlas = buildTileAtlasFromStrip(
                 nativeImage, frameW, frameH, frameCount, maxDim
         );
+        // the strip data was built from the original image: the reshape changed the atlas layout,
+        // so the frame rows/columns and relative sizes have to follow it or every uv samples the
+        // wrong part of the atlas (multiple frames on screen, flickering)
+        this.stripData = AnimationStripData.create(frameW, frameH,
+                atlas.getWidth(), atlas.getHeight(), frameCount, times);
 
         contents.close();
         return new TextureContents(atlas, defaultMetadata());

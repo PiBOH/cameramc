@@ -144,6 +144,18 @@ public class TVBlock extends HorizontalDirectionalBlock implements EntityBlock, 
     }
 
     @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hitResult) {
+        // 26.1 routes empty-hand clicks here instead of useItemOn, so sneak-to-eject with an empty
+        // hand never reached the television and the cassette stayed inside
+        BlockEntity master = findMasterBlockEntity(level, pos, state);
+        if (master instanceof TVBlockEntity masterTile) {
+            return masterTile.interactWithPlayerItem(player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, 0, hitResult);
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
     public boolean shouldHaveBlockEntity(BlockStateBase state) {
         return IConnectedBlock.super.shouldHaveBlockEntity((BlockState) state);
     }

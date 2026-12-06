@@ -611,6 +611,47 @@ Fixed in the fifth pass, after a third play test:
   sections are the only sections that exist outside it. Twelve is the default
   now, close to a normal view distance, so a feed stops looking truncated.
 
+Fixed in the sixth pass, after the in-game bug report:
+
+- The television item was a bare screen: 26.1's `minecraft:special` uses its
+  `base` model only for the display properties and draws no geometry. The item
+  definition is a `minecraft:composite` now, the cube from
+  `vista:item/television` plus the special screen. The item renderer centres the
+  cube on the origin, so the screen sits at `z = -0.505` instead of the block
+  space face at `z = 0`.
+- The television, wave gate, view finder and mirror items showed raw translation
+  keys (`item.vista.television`). 26.1's `BlockItem` no longer overrides
+  `getDescriptionId`, so the items need their own `item.vista.*` entries; they
+  have them.
+- The sky and the fog were black in every feed. The dummy feed camera never runs
+  `Camera#tick`, so its `EnvironmentAttributeProbe` stayed empty and the fog and
+  sky extraction used the default colour. `VistaLevelRenderer#setupCamera` ticks
+  the probe at the camera position before the level is extracted.
+- A view finder that was not the last one submitted kept the last pose: 26.1
+  defers `submitModelPart` and stores the `ModelPart` by reference, so every
+  render state shared the renderer's single model. The model is baked once per
+  block entity and looked up from a weak cache in `extractRenderState`; each
+  finder keeps its own head and legs rotation.
+- Sneak-to-eject did nothing with an empty hand. 26.1 sends an empty-hand click
+  through `useWithoutItem`, which `TVBlock` did not override, so the click never
+  reached `TVBlockEntity`; it delegates to `interactWithPlayerItem` with an empty
+  stack now. The `sneak_to_eject` config still has to be on for sneak to eject;
+  with it off, sneak keeps pausing.
+- Long cassette strips (the 96x20448 and 96x16128 PNGs) repeated a few rows and
+  flickered. `AnimatedStripTexture` built the strip data from the original image,
+  then reshaped it into a tiled atlas when a dimension was over half the maximum
+  texture size, leaving the old single-column layout in the UV math. The strip
+  data is rebuilt with the atlas dimensions after the reshape, so every frame
+  samples its own tile; the GIF path already did this.
+
+The cross-dimension feed is not part of this pass: the client still holds one
+`ClientLevel`, so a feed cannot render another dimension without a second level
+and server chunk streaming. That limitation is unchanged from the fifth pass and
+from 1.21.11.
+
+Checks: `./gradlew build` is green. The sixth-pass fixes have not been seen in a
+running client; the bugs were reported from a play test, not verified fixed.
+
 ### Vista 26.1 — the branch, the first session in a world, and the feed crash
 
 - The tree is on branch `26.1` now (a worktree in `wt-26.1` at the repository

@@ -34,21 +34,25 @@ import org.joml.Quaternionf;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 
 public class ViewFinderBlockEntityRenderer
         implements BlockEntityRenderer<ViewFinderBlockEntity, ViewFinderBlockEntityRenderer.State> {
 
-    private final ModelPart head;
-    private final ModelPart legs;
-    private final ModelPart legsVisual;
-    private final ModelPart pivot;
-    private final ModelPart lens;
-    private final ModelPart base;
-    private final ModelPart model;
-
     public static class State extends BlockEntityRenderState {
         public BlockState blockState;
+        // one baked model per block entity: 26.1 defers model part rendering, so a model shared by
+        // the renderer would be posed by the last view finder submitted and every other one would
+        // freeze at that angle
+        public ModelPart model;
+        public ModelPart legs;
+        public ModelPart legsVisual;
+        public ModelPart pivot;
+        public ModelPart head;
+        public ModelPart lens;
+        public ModelPart base;
         public Quaternionf blockRotation = new Quaternionf();
         public Quaternionf headRotation = new Quaternionf();
         public float yaw;
@@ -59,16 +63,30 @@ public class ViewFinderBlockEntityRenderer
         public boolean debug;
     }
 
+    private final Map<ViewFinderBlockEntity, ModelParts> modelCache = new WeakHashMap<>();
+
+    private static final class ModelParts {
+        final ModelPart model;
+        final ModelPart legs;
+        final ModelPart legsVisual;
+        final ModelPart pivot;
+        final ModelPart head;
+        final ModelPart lens;
+        final ModelPart base;
+
+        ModelParts() {
+            this.model = createMesh().bakeRoot();
+            this.legs = model.getChild("legs");
+            this.legsVisual = legs.getChild("legs_visual");
+            this.pivot = legs.getChild("head_pivot");
+            this.head = pivot.getChild("head");
+            this.lens = pivot.getChild("lens");
+            this.base = model.getChild("base");
+        }
+    }
+
     public ViewFinderBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         VistaModClient.ensureTexture(VistaModClient.VIEW_FINDER_TEXTURE);
-        ModelPart model = context.bakeLayer(VistaModClient.VIEWFINDER_MODEL);
-        this.legs = model.getChild("legs");
-        this.legsVisual = legs.getChild("legs_visual");
-        this.pivot = legs.getChild("head_pivot");
-        this.head = pivot.getChild("head");
-        this.lens = pivot.getChild("lens");
-        this.base = model.getChild("base");
-        this.model = model;
     }
 
     @Override
@@ -90,6 +108,15 @@ public class ViewFinderBlockEntityRenderer
     public void extractRenderState(ViewFinderBlockEntity tile, State state, float partialTick,
                                    Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderState.extractBase(tile, state, overlay);
+        ModelParts model = this.modelCache.computeIfAbsent(tile, t -> new ModelParts());
+        state.model = model.model;
+        state.legs = model.legs;
+        state.legsVisual = model.legsVisual;
+        state.pivot = model.pivot;
+        state.head = model.head;
+        state.lens = model.lens;
+        state.base = model.base;
+
         state.blockState = tile.getBlockState();
         state.blockRotation = state.blockState.getValue(ViewFinderBlock.FACING)
                 .getOpposite().getRotation();
@@ -111,14 +138,14 @@ public class ViewFinderBlockEntityRenderer
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector,
                        CameraRenderState cameraState) {
-        this.legs.yRot = -state.yaw;
-        this.pivot.xRot = state.pitch;
-        this.pivot.zRot = 0;
+        state.legs.yRot = -state.yaw;
+        state.pivot.xRot = state.pitch;
+        state.pivot.zRot = 0;
 
-        this.legsVisual.visible = !state.controlled;
-        this.head.visible = !state.controlled;
-        this.base.visible = true;
-        this.lens.visible = false;
+        state.legsVisual.visible = !state.controlled;
+        state.head.visible = !state.controlled;
+        state.base.visible = true;
+        state.lens.visible = false;
 
         int light = state.lightCoords;
         int overlay = OverlayTexture.NO_OVERLAY;
@@ -127,24 +154,24 @@ public class ViewFinderBlockEntityRenderer
         poseStack.translate(0.5, 0.5, 0.5);
         poseStack.mulPose(state.blockRotation);
 
-        collector.submitModelPart(this.model, poseStack,
+        collector.submitModelPart(state.model, poseStack,
                 RenderTypes.entitySolid(VistaModClient.VIEW_FINDER_TEXTURE), light, overlay, null);
 
         ItemStack lens = state.lensItem;
         if (!state.controlled && !lens.isEmpty() && !state.liveFeed) {
 
-            this.base.visible = false;
-            this.legsVisual.visible = false;
-            this.head.visible = false;
-            this.lens.visible = true;
+            state.base.visible = false;
+            state.legsVisual.visible = false;
+            state.head.visible = false;
+            state.lens.visible = true;
 
             Identifier lensTexture = VistaModClient.VIEW_FINDER_LENS_TEXTURES.apply(lens.getItem());
-            collector.submitModelPart(this.model, poseStack, RenderTypes.entityCutout(lensTexture),
+            collector.submitModelPart(state.model, poseStack, RenderTypes.entityCutout(lensTexture),
                     light, overlay, null);
 
             Identifier emissiveTexture = VistaModClient.VIEW_FINDER_LENS_EMISSIVE_TEXTURES.apply(lens.getItem());
             if (emissiveTexture != null) {
-                collector.submitModelPart(this.model, poseStack, RenderTypes.breezeEyes(emissiveTexture),
+                collector.submitModelPart(state.model, poseStack, RenderTypes.breezeEyes(emissiveTexture),
                         light, overlay, null);
             }
         }
