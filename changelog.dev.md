@@ -617,8 +617,8 @@ Fixed in the sixth pass, after the in-game bug report:
   `base` model only for the display properties and draws no geometry. The item
   definition is a `minecraft:composite` now, the cube from
   `vista:item/television` plus the special screen. The item renderer centres the
-  cube on the origin, so the screen sits at `z = -0.505` instead of the block
-  space face at `z = 0`.
+  cube by `-0.5`; the screen quad stays in block space at `(0.5, 0.5, -0.005)`,
+  on the cube's north face.
 - The television, wave gate, view finder and mirror items showed raw translation
   keys (`item.vista.television`). 26.1's `BlockItem` no longer overrides
   `getDescriptionId`, so the items need their own `item.vista.*` entries; they
