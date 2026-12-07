@@ -43,6 +43,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -89,6 +90,13 @@ public class VistaModClient {
         Identifier id = Utils.getID(item);
         return lensTexture(id.getPath());
     });
+
+    /**
+     * A dye is not a pane item, but it uses the pane texture with the same colour. The texture is
+     * resolved by colour so a dye in the lens slot looks exactly like the matching pane.
+     */
+    public static final Function<DyeColor, Identifier> VIEW_FINDER_FILTER_LENS_TEXTURES = Util.memoize(
+            color -> lensTexture(color.getName() + "_stained_glass_pane"));
 
     public static final Function<Item, @Nullable Identifier> VIEW_FINDER_LENS_EMISSIVE_TEXTURES = Util.memoize(item -> {
         Identifier id = Utils.getID(item);

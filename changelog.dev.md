@@ -5,6 +5,50 @@ Minecraft version. Player-facing changes live in `changelog.md`.
 
 ## [Unreleased]
 
+### Vista 26.1 — live feed filter, nested TV box, resolution and crash
+
+- The colour filter reuses the existing lens slot and `DataComponents.DYE`; there is no new
+  block-entity field, NBT key or packet. `ViewFinderBlockEntity#getFilterColor` recognises a dye
+  first and falls back to `BlocksColorAPI` for the existing stained-glass panes. A sneaking dye
+  click replaces the lens only when the slot is empty or already holds a filter; a brush removes
+  only an actual colour filter, never a skull or a plain pane. Both paths update the container and
+  send the existing block update, so the item's normal client update drives the post effect.
+- `ViewFinderBlockEntityRenderer` resolves a dye to
+  `textures/entity/view_finder/lenses/<dye>_stained_glass_pane.png` through the new
+  `VistaModClient.VIEW_FINDER_FILTER_LENS_TEXTURES` map. `LiveFeedVideoSource` uses the same helper,
+  so the view finder and any television showing it get the same existing tint post effect.
+- A television screen is submitted even when its chunk section is not in the current pass, because
+  `TvBlockEntityRenderer#shouldRenderOffScreen` is true on Fabric. A feed therefore showed the
+  screen but not the television cube. The renderer now submits the block model through a
+  `BlockModelRenderState` only when `LevelRenderer#isSectionCompiledAndVisible` is false during a
+  feed, with the baked model parts cached per block state. Normal views are untouched and the
+  fallback is not submitted when the section is already visible.
+- A per-size multiplier on the live feed render target was tried and removed. `camera_view.fsh`
+  derives its triad grid as `8 * pixel_density * pixelEffectRes` and divides the texture size back
+  out of `normalizedTriadPerPixel`, so the screen always shows one texture texel per feed pixel: a
+  larger target only paid for itself, about 2.9x the fill of a 1x1 refresh, and could not change the
+  picture. The visible detail is the feed texture size (`live_feed.resolution_scale`);
+  `pixel_density` only sets how many triad samples each texel receives.
+- The live feed defaults are back to 10 max updates per second (4 minimum) and a 16.66 ms update
+  budget, with the feed render distance at 8 chunks instead of 64. Each refresh is a full level
+  render, so the refresh rate is what a television costs: 30 started from 10 tripled it on top of
+  the larger targets above and cost more game fps than the shorter draw distance saved.
+- The world-switch crash was `ProjectionMatrixBuffer` holding a GPU buffer that had already been
+  closed, so the first feed in the new world died in `writeToBuffer`. `VistaLevelRenderer` now drops
+  the wrapper in `onLevelRendererAllChanged`, which the existing `LevelRenderer#allChanged` mixin
+  already calls on a world change and on a resource reload, so the next feed allocates a fresh one.
+  It also checks the wrapped `GpuBuffer` with `isClosed()` before writing, through one
+  `vista.accesswidener` field entry, so a buffer closed without that hook cannot come back either.
+  No accessor mixin was needed.
+
+- A second client crash, `Gizmos cannot be created here! No GizmoCollector has been registered`, came
+  from `LevelRenderer#extractLevel` emitting the enabled debug renderers while a feed was drawing.
+  The feed pass runs outside the frame graph that normally installs a collector, so it now wraps
+  `extractLevel` in `Gizmos.withCollector(GizmoCollector.NOOP)` and drops those gizmos.
+
+Checks for this pass: `:common:compileJava` and `:fabric:compileJava` pass. No client was launched,
+so the filter, the nested box, the new refresh rate and the crash fix have not been seen in game.
+
 ### Rules
 
 - `AGENTS.md` rewritten for the 26.x target: the mod is **Fabric only**, NeoForge
@@ -645,8 +689,11 @@ Fixed in the sixth pass, after the in-game bug report:
 - Sneak-to-eject did nothing with an empty hand. 26.1 sends an empty-hand click
   through `useWithoutItem`, which `TVBlock` did not override, so the click never
   reached `TVBlockEntity`; it delegates to `interactWithPlayerItem` with an empty
-  stack now. The `sneak_to_eject` config still has to be on for sneak to eject;
-  with it off, sneak keeps pausing.
+  stack now. The eject branch is gated by the same predicate as the pause branch
+  (`!pauseClick`), so a click only ejects on the side of the `sneak_to_eject`
+  mapping that asks for it. Before, a television with no redstone power skipped
+  the pause branch and ejected on any click, sneak included. The
+  `sneak_to_eject` option and its lang keys stay.
 - Long cassette strips (the 96x20448 and 96x16128 PNGs) repeated a few rows and
   flickered. `AnimatedStripTexture` built the strip data from the original image,
   then reshaped it into a tiled atlas when a dimension was over half the maximum

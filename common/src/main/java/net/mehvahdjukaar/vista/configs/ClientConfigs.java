@@ -108,7 +108,7 @@ public class ClientConfigs {
         builder.icon("television").push("television");
         RENDER_DISTANCE = builder
                 .comment("Render distance that television will use when rendering the live feed. Decreasing this will improve the performance of TVs, possibly by a lot")
-                .define("render_distance", 64, 1, 2048);
+                .define("render_distance", 8, 1, 2048);
 
         builder.comment("Turns off all the tv screen effects and draws it as a simple texture. Disabling can make the render slightly faster. All below options will be ignored if this is disabled");
         SCREEN_EFFECTS = builder.pushFeature("screen_effects");
@@ -142,7 +142,7 @@ public class ClientConfigs {
 
         LIVE_FEED_RESOLUTION_SCALE = builder
                 .worldReload()
-                .comment("Scale factor for live feed resolution. A tv screen is 12x12 pixels, this number multiplies that area")
+                .comment("Scale factor for live feed resolution. A tv screen is 12x12 pixels, this number multiplies that area. Raising it sharpens close-up screens, but the CRT sampling grid caps what a screen can show at 8 * pixel_density * screen pixels samples, so a 1x1 stops improving around 11 while every step still costs fill rate")
                 .define("resolution_scale", 8, 1, 32);
 
         RENDER_DEBUG = builder

@@ -23,9 +23,11 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.VisibleForDebug;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -187,7 +189,7 @@ public class ViewFinderBlockEntityRenderer
             state.lensPivot.getChild("head").visible = false;
             state.lensLens.visible = true;
 
-            Identifier lensTexture = VistaModClient.VIEW_FINDER_LENS_TEXTURES.apply(lens.getItem());
+            Identifier lensTexture = getLensTexture(lens);
             collector.submitModelPart(state.lensModel, poseStack, RenderTypes.entityCutout(lensTexture),
                     light, overlay, null);
 
@@ -202,6 +204,14 @@ public class ViewFinderBlockEntityRenderer
         if (state.debug) {
             renderDebug(state, poseStack, collector);
         }
+    }
+
+    private static Identifier getLensTexture(ItemStack lens) {
+        DyeColor dye = lens.get(DataComponents.DYE);
+        if (dye != null) {
+            return VistaModClient.VIEW_FINDER_FILTER_LENS_TEXTURES.apply(dye);
+        }
+        return VistaModClient.VIEW_FINDER_LENS_TEXTURES.apply(lens.getItem());
     }
 
     public static LayerDefinition createMesh() {

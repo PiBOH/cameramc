@@ -1,7 +1,6 @@
 package net.mehvahdjukaar.vista.client.video_source;
 
 
-import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.mehvahdjukaar.moonlight.api.util.math.Vec2i;
 import net.mehvahdjukaar.vista.client.CrtOverlay;
 import net.mehvahdjukaar.vista.client.VistaRenderTypes;
@@ -15,7 +14,6 @@ import net.mehvahdjukaar.vista.common.view_finder.ViewFinderBlockEntity;
 import net.mehvahdjukaar.vista.integration.CompatHandler;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,8 +34,7 @@ public class LiveFeedVideoSource implements IVideoSource {
         if (filterItem.isEmpty()) {
             return;
         }
-        Item item = filterItem.getItem();
-        DyeColor color = BlocksColorAPI.getColor(item);
+        DyeColor color = ViewFinderBlockEntity.getFilterColor(filterItem);
         if (color != null) {
             this.postShader = VistaRenderTypes.getColoredShader(color);
         }

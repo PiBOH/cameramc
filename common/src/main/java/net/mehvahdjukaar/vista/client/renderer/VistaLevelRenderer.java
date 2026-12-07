@@ -29,6 +29,8 @@ import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gizmos.GizmoCollector;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
@@ -187,6 +189,9 @@ public class VistaLevelRenderer {
             MANAGED_STATES.clear();
         }
         invalidateManagedGraphs();
+        //the old renderer's GL buffers are gone here: keeping this one made the first feed in a new
+        //world die in writeToBuffer with "Buffer already closed"
+        projectionBuffer = null;
     }
 
     public static DummyCamera getDummyCamera() {
@@ -286,7 +291,12 @@ public class VistaLevelRenderer {
             // culling and section compilation for this camera, then the extract pass that builds
             // entity/block entity/weather/chunk draw lists for this camera
             lr.update(camera);
-            lr.extractLevel(deltaTracker, camera, partialTicks);
+            //26.1 emits debug gizmos from extractLevel and throws when no collector is installed.
+            //A feed render happens outside the normal frame, so a debug overlay such as the support
+            //block renderer killed the game here. Discard the gizmos for this pass instead.
+            try (Gizmos.TemporaryCollection ignored = Gizmos.withCollector(GizmoCollector.NOOP)) {
+                lr.extractLevel(deltaTracker, camera, partialTicks);
+            }
 
             LevelRenderState levelState = ((LevelRendererAccessor) lr).vista$getLevelRenderState();
             CameraRenderState cameraState = levelState.cameraRenderState;
@@ -295,7 +305,9 @@ public class VistaLevelRenderer {
             cameraState.fogData = setupFog(mc, camera, level, deltaTracker, renderDistance, partialTicks);
 
             Matrix4f projection = new Matrix4f(cameraState.projectionMatrix);
-            if (projectionBuffer == null) {
+            //onLevelRendererAllChanged drops the wrapper, but a device reset can close the GPU buffer
+            //without that hook running: writing into a closed one killed the game in writeToBuffer
+            if (projectionBuffer == null || projectionBuffer.buffer.isClosed()) {
                 projectionBuffer = new ProjectionMatrixBuffer("vista feed projection");
             }
             RenderSystem.setProjectionMatrix(projectionBuffer.getBuffer(projection),

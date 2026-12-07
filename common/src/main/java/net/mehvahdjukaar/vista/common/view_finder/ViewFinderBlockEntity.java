@@ -4,6 +4,7 @@ import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
 import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
+import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.mehvahdjukaar.moonlight.api.misc.OrientationRig;
 import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
@@ -16,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
@@ -30,6 +32,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
@@ -248,10 +251,24 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         return this.saveWithoutMetadata(registries);
     }
 
+    /**
+     * The lens slot accepts a coloured pane, or a dye that is rendered with the matching pane
+     * texture. Keeping the dye in the existing slot means the filter is already part of the
+     * container NBT and the block update packet, so no extra state or sync is needed.
+     */
+    @Nullable
+    public static DyeColor getFilterColor(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        DyeColor dye = stack.get(DataComponents.DYE);
+        if (dye != null) return dye;
+        return BlocksColorAPI.getColor(stack.getItem());
+    }
+
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
-        return this.isEmpty() && (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof StainedGlassPaneBlock) ||
-                (CompatHandler.SUPPLEMENTARIES && stack.is(ItemTags.SKULLS));
+        return this.isEmpty() && (stack.has(DataComponents.DYE)
+                || stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof StainedGlassPaneBlock
+                || CompatHandler.SUPPLEMENTARIES && stack.is(ItemTags.SKULLS));
     }
 
     @Override

@@ -15,13 +15,17 @@ import net.mehvahdjukaar.vista.configs.CommonConfigs;
 import net.mehvahdjukaar.vista.network.ClientBoundControlViewFinderPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.GameType;
@@ -44,6 +48,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -186,6 +192,16 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         ItemStack heldItem = player.getItemInHand(hand);
         if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
+            if (player.getAbilities().mayBuild) {
+                if (heldItem.is(Items.BRUSH)) {
+                    InteractionResult removed = removeFilter(tile, level, pos, player);
+                    if (removed.consumesAction()) return removed;
+                }
+                if (player.isSecondaryUseActive() && heldItem.has(DataComponents.DYE)) {
+                    InteractionResult inserted = insertFilter(tile, level, pos, player, heldItem);
+                    if (inserted.consumesAction()) return inserted;
+                }
+            }
             if (CommonConfigs.isViewFinderGuiEnabled()) {
                 openGuiOrView(tile, level, pos, player, stack, hitResult);
                 return level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
@@ -217,6 +233,69 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
             return level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    /**
+     * A dye is stored in the lens slot as-is. The renderer and the feed both derive their colour
+     * from DataComponents.DYE, so no extra block entity state is involved.
+     */
+    private static InteractionResult insertFilter(ViewFinderBlockEntity tile, Level level, BlockPos pos,
+                                                  Player player, ItemStack heldItem) {
+        DyeColor newColor = heldItem.get(DataComponents.DYE);
+        if (newColor == null) return InteractionResult.PASS;
+        ItemStack current = tile.getDisplayedItem();
+        DyeColor currentColor = ViewFinderBlockEntity.getFilterColor(current);
+        if (!current.isEmpty() && currentColor == null) {
+            warn(level, player, "message.vista.viewfinder.lens_occupied");
+            return InteractionResult.PASS;
+        }
+        if (currentColor == newColor) {
+            warn(level, player, "message.vista.viewfinder.filter_already_set");
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide()) return InteractionResult.CONSUME;
+
+        if (!current.isEmpty()) Utils.addItemOrDrop(player, tile.removeItem(0, 1));
+        tile.setItem(0, heldItem.copyWithCount(1));
+        if (!player.getAbilities().instabuild) heldItem.shrink(1);
+        //ItemDisplayTile#setChanged sends the client update that re-applies the filter shader
+        tile.setChanged();
+        level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        sendActionBar(player, Component.translatable("message.vista.viewfinder.filter_set",
+                Component.translatable("color.minecraft." + newColor.getName())));
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * The brush only takes an actual colour filter, never a pane head or a plain glass lens.
+     */
+    private static InteractionResult removeFilter(ViewFinderBlockEntity tile, Level level, BlockPos pos,
+                                                  Player player) {
+        ItemStack current = tile.getDisplayedItem();
+        if (current.isEmpty() || ViewFinderBlockEntity.getFilterColor(current) == null) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide()) return InteractionResult.CONSUME;
+
+        Utils.addItemOrDrop(player, tile.removeItem(0, 1));
+        tile.setChanged();
+        level.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
+        sendActionBar(player, Component.translatable("message.vista.viewfinder.filter_removed"));
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * A hint only: the click keeps running the normal interaction, so a lens holding a head does not
+     * lock the player out of the view finder.
+     */
+    private static void warn(Level level, Player player, String key) {
+        if (!level.isClientSide()) sendActionBar(player, Component.translatable(key));
+    }
+
+    private static void sendActionBar(Player player, Component message) {
+        if (player instanceof ServerPlayer sp) {
+            sp.sendOverlayMessage(message);
+        }
     }
 
     // GUI path: a normal click looks straight through the view finder; sneaking opens the screen to

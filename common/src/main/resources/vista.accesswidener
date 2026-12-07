@@ -63,3 +63,6 @@ mutable field net/minecraft/client/renderer/LevelRenderer prevCamRotY D
 accessible field net/minecraft/client/renderer/LevelRenderer lastViewDistance I
 mutable field net/minecraft/client/renderer/LevelRenderer lastViewDistance I
 accessible method net/minecraft/client/renderer/LevelRenderer applyFrustum (Lnet/minecraft/client/renderer/culling/Frustum;)V
+
+# a feed's projection buffer can outlive the GPU buffer it wraps, and close() is the only way to ask
+accessible field net/minecraft/client/renderer/ProjectionMatrixBuffer buffer Lcom/mojang/blaze3d/buffers/GpuBuffer;

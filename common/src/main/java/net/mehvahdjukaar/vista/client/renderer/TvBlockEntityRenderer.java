@@ -16,7 +16,11 @@ import net.mehvahdjukaar.vista.common.tv.IntAnimationState;
 import net.mehvahdjukaar.vista.common.tv.TVBlock;
 import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -25,6 +29,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Brightness;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,12 +37,19 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class TvBlockEntityRenderer
         implements BlockEntityRenderer<TVBlockEntity, TvBlockEntityRenderer.State> {
+
+    private static final Map<BlockState, List<BlockStateModelPart>> BOX_MODEL_CACHE = new HashMap<>();
 
     public static class State extends BlockEntityRenderState {
         public BlockState blockState;
@@ -52,6 +64,11 @@ public class TvBlockEntityRenderer
         public float uInset;
         public float vInset;
         public int light;
+        // a TV screen is drawn even when its section is not visible (shouldRenderOffScreen). In a
+        // feed that left the screen floating without its wooden box, so the block model is submitted
+        // again only when the section itself is missing from the current pass.
+        @Nullable
+        public BlockModelRenderState boxModel;
         @Nullable
         public VideoFrame frame;
         @Nullable
@@ -107,11 +124,21 @@ public class TvBlockEntityRenderer
         state.debugId = null;
         state.debugExtra = null;
         state.frame = null;
+        state.boxModel = null;
+
+        Direction dir = state.blockState.getValue(TVBlock.FACING);
+        Level level = tile.getLevel();
+        int skyBrightness = level.getBrightness(LightLayer.SKY, tile.getBlockPos().relative(dir));
+        state.light = new Brightness(15, skyBrightness).pack();
+
+        if (VistaLevelRenderer.isRenderingLiveFeed()
+                && !Minecraft.getInstance().levelRenderer.isSectionCompiledAndVisible(tile.getBlockPos())) {
+            state.boxModel = createBoxModel(state.blockState);
+        }
 
         // node and wires show regardless of the screen being on
         if (!tile.isScreenOn(partialTick)) return;
 
-        Direction dir = state.blockState.getValue(TVBlock.FACING);
         LOD lod = LOD.at(tile);
         Vec2i screenSize = tile.getScreenPixelSize();
         Vec2 screenCenter = tile.getScreenBlockCenter();
@@ -146,10 +173,6 @@ public class TvBlockEntityRenderer
 
         IVideoSource videoSource = tile.getVideoSource();
 
-        Level level = tile.getLevel();
-        int skyBrightness = level.getBrightness(LightLayer.SKY, tile.getBlockPos().relative(dir));
-        state.light = new Brightness(15, skyBrightness).pack();
-
         float quadW = screenSize.x() / 32f;
         float quadH = screenSize.y() / 32f;
 
@@ -174,6 +197,11 @@ public class TvBlockEntityRenderer
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector,
                        CameraRenderState cameraState) {
+        BlockModelRenderState box = state.boxModel;
+        if (box != null) {
+            box.submit(poseStack, collector, state.light, OverlayTexture.NO_OVERLAY, 0);
+        }
+
         VideoFrame frame = state.frame;
         if (frame != null) {
             Direction dir = state.blockState.getValue(TVBlock.FACING);
@@ -204,6 +232,20 @@ public class TvBlockEntityRenderer
             ScreenDebugText.draw(state.debugId, LiveFeedTexturesManager.SCHEDULER.get(),
                     state.debugPos, state.debugExtra);
         }
+    }
+
+    private static BlockModelRenderState createBoxModel(BlockState state) {
+        //one baked variant per state: a television box has no random model parts
+        List<BlockStateModelPart> parts = BOX_MODEL_CACHE.computeIfAbsent(state, s -> {
+            Minecraft mc = Minecraft.getInstance();
+            BlockStateModel model = mc.getModelManager().getBlockStateModelSet().get(s);
+            List<BlockStateModelPart> collected = new ArrayList<>();
+            model.collectParts(RandomSource.create(0L), collected);
+            return List.copyOf(collected);
+        });
+        BlockModelRenderState renderState = new BlockModelRenderState();
+        renderState.setupModel(new Matrix4f(), false).addAll(parts);
+        return renderState;
     }
 
     public static void addQuad(VertexConsumer builder, PoseStack.Pose pose,

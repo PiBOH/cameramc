@@ -194,7 +194,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
 
-        //toggle pause
+        //the click that pauses is the one that must not eject; the other one ejects
         boolean pauseClick = player.isSecondaryUseActive() != CommonConfigs.TV_SNEAK_TO_EJECT.get();
         if (!isEmpty && powered && pauseClick) {
             this.paused = !this.paused;
@@ -202,7 +202,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
 
-        if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
+        if (!isEmpty && !pauseClick && (canPlaceItem(0, stack) || stack.isEmpty())) {
             level.playSound(player, worldPosition, VistaMod.CASSETTE_EJECT_SOUND.get(),
                     SoundSource.BLOCKS, 1, 1);
             //pop current
