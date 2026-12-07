@@ -197,7 +197,9 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
                     InteractionResult removed = removeFilter(tile, level, pos, player);
                     if (removed.consumesAction()) return removed;
                 }
-                if (player.isSecondaryUseActive() && ViewFinderBlockEntity.getFilterColor(heldItem) != null) {
+                //a dye always means a filter: nothing else uses one on a view finder, and asking for
+                //sneak left players unable to colour it when their sneak was not registered
+                if (ViewFinderBlockEntity.getFilterColor(heldItem) != null) {
                     InteractionResult inserted = insertFilter(tile, level, pos, player, heldItem);
                     if (inserted.consumesAction()) return inserted;
                 }
