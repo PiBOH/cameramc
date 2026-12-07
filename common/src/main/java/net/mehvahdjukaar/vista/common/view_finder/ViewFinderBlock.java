@@ -193,13 +193,13 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
             if (player.getAbilities().mayBuild) {
-                if (heldItem.is(Items.BRUSH)) {
+                //brush or sneak takes the filter off, whatever is in hand
+                if (heldItem.is(Items.BRUSH) || player.isSecondaryUseActive()) {
                     InteractionResult removed = removeFilter(tile, level, pos, player);
                     if (removed.consumesAction()) return removed;
                 }
-                //a dye always means a filter: nothing else uses one on a view finder, and asking for
-                //sneak left players unable to colour it when their sneak was not registered
-                if (ViewFinderBlockEntity.getFilterColor(heldItem) != null) {
+                //a dye always means a filter: nothing else uses one on a view finder
+                if (!player.isSecondaryUseActive() && ViewFinderBlockEntity.getFilterColor(heldItem) != null) {
                     InteractionResult inserted = insertFilter(tile, level, pos, player, heldItem);
                     if (inserted.consumesAction()) return inserted;
                 }
@@ -231,6 +231,11 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         // only the GUI path handles empty-hand clicks; legacy mode keeps its item-driven interaction
         if (CommonConfigs.isViewFinderGuiEnabled() && level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
+            //an empty hand in sneak takes the filter off; anything else opens the screen
+            if (player.isSecondaryUseActive()) {
+                InteractionResult removed = removeFilter(tile, level, pos, player);
+                if (removed.consumesAction()) return removed;
+            }
             openGuiOrView(tile, level, pos, player, ItemStack.EMPTY, hitResult);
             return level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }

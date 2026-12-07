@@ -44,10 +44,9 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   image of the world you are already looking at.
 - A live feed that shows a mirror or another screen no longer crashes the game while the picture updates.
 - Your own player is visible in a view finder or a mirror again, instead of leaving an empty frame.
-- Right-clicking a view finder with a dye installs a colour filter, on whatever lens is there, and the
-  lens that was in the slot goes back to the player instead of the dye being refused. No sneak is
-  needed: a dye has no other use on a view finder, and asking for sneak left the filter unreachable
-  when the game did not register it. Right-clicking with a brush removes the filter. Dyeing a lens that already has that colour says so and still opens the view
+- Right-clicking a view finder with a dye installs a colour filter on whatever lens is there, and the
+  lens that was in the slot goes back to the player instead of the dye being refused. Sneak-right-
+  clicking it, with or without an item, or right-clicking it with a brush, takes the filter off again. Dyeing a lens that already has that colour says so and still opens the view
   finder. The filter uses the matching coloured lens and the existing feed tint, and stays with the view
   finder when it is broken and placed again.
 - A television seen through another television keeps its full casing instead of appearing as a bare
