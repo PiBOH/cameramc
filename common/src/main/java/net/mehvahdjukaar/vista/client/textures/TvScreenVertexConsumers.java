@@ -59,7 +59,7 @@ public class TvScreenVertexConsumers {
     @Nullable
     public static VideoFrame getNoiseFrame(Vec2i scale, IntAnimationState switchAnim) {
         return createFrame(DUMMY_TEXTURE, scale, 1, 1,
-                CrtOverlay.NONE, switchAnim, IntAnimationState.MAX_ANIM, VideoFrame::of);
+                CrtOverlay.NONE, switchAnim, IntAnimationState.MAX_ANIM, 0, VideoFrame::of);
     }
 
     @Nullable
@@ -154,7 +154,7 @@ public class TvScreenVertexConsumers {
         int frameIndex = directFrameIndex ? progressToFrameIndex(stripData, value) : value;
 
         return createFrame(textureId, scale, stripData.frameRelativeW(), stripData.frameRelativeH(),
-                overlay, switchAnim, IntAnimationState.NO_ANIM,
+                overlay, switchAnim, IntAnimationState.NO_ANIM, 0,
                 rt -> VideoFrame.of(rt, buffer ->
                         new AnimatedStripVertexConsumer(frameIndex, stripData, buffer, directFrameIndex)));
     }
@@ -172,7 +172,7 @@ public class TvScreenVertexConsumers {
                                                     IntAnimationState switchAnim,
                                                     IntAnimationState noiseAnim) {
         return createFrame(textureId, scale, 1, 1,
-                overlay, switchAnim, noiseAnim, VideoFrame::of);
+                overlay, switchAnim, noiseAnim, 0, VideoFrame::of);
     }
 
     /**
@@ -185,9 +185,10 @@ public class TvScreenVertexConsumers {
                                                   CrtOverlay overlay,
                                                   Vec2i scale,
                                                   IntAnimationState switchAnim,
-                                                  IntAnimationState noiseAnim) {
+                                                  IntAnimationState noiseAnim,
+                                                  int tint) {
         return createFrame(textureId, scale, 1, 1,
-                overlay, switchAnim, noiseAnim,
+                overlay, switchAnim, noiseAnim, tint,
                 rt -> VideoFrame.of(rt, FlipVerticalVertexConsumer::new));
     }
 
@@ -262,6 +263,7 @@ public class TvScreenVertexConsumers {
                                          CrtOverlay overlay,
                                          IntAnimationState switchAnim,
                                          IntAnimationState noiseAnim,
+                                         int tint,
                                          Function<RenderType, VideoFrame> func) {
         boolean hasSfx = hasSfx();
         if (!hasSfx && switchAnim.isDecreasing()) return null;
@@ -269,7 +271,7 @@ public class TvScreenVertexConsumers {
         RenderType rt = hasSfx ?
                 VistaRenderTypes.crtRenderType(texture, scale,
                         frameW, frameH,
-                        switchAnim, noiseAnim, overlay) :
+                        switchAnim, noiseAnim, overlay, tint) :
                 RenderTypes.entitySolid(texture); //for normal
         return func.apply(rt);
     }

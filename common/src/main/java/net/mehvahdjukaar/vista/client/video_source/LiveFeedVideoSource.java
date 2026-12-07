@@ -22,6 +22,8 @@ public class LiveFeedVideoSource implements IVideoSource {
     private final ViewFinderBlockEntity viewFinder;
     private LiveFeedTexturesManager.Handle textureHandle;
     private Vec2i lastScreenSize = Vec2i.ZERO;
+    private int tint = 0;
+    //only for the fullscreen view through the finder, which goes through the screen post chain
     private Identifier postShader = null;
 
     public LiveFeedVideoSource(ViewFinderBlockEntity viewFinder) {
@@ -40,12 +42,23 @@ public class LiveFeedVideoSource implements IVideoSource {
     private void updateFilterShader() {
         ItemStack filterItem = viewFinder.getDisplayedItem();
         DyeColor color = filterItem.isEmpty() ? null : ViewFinderBlockEntity.getFilterColor(filterItem);
+        //0 means no filter; the alpha bit keeps black distinct from none
+        this.tint = color == null ? 0 : 0xFF000000 | (color.getTextColor() & 0xFFFFFF);
         this.postShader = color == null ? null : VistaRenderTypes.getColoredShader(color);
     }
 
     @Nullable
     public Identifier getPostShader() {
         return postShader;
+    }
+
+    /**
+     * Packed ARGB of the lens filter, 0 when there is none. The screen shader applies it while it
+     * samples the frame: a post chain on the feed target ran and loaded fine, but never changed a
+     * single pixel, so this is where the colour is actually applied.
+     */
+    public int getFilterTint() {
+        return tint;
     }
 
     @Override
@@ -63,14 +76,14 @@ public class LiveFeedVideoSource implements IVideoSource {
                     viewFinder.getBroadcastUUID(), screenSize);
             this.lastScreenSize = screenSize;
         }
-        LiveFeedTexture tex = textureHandle.getTexture(postShader, shouldUpdate, showsTime);
+        LiveFeedTexture tex = textureHandle.getTexture(null, shouldUpdate, showsTime);
 
         VideoFrame frame = null;
         if (tex != null && tex.hasRendered()) {
             CrtOverlay overlay = tex.getOverlay(paused);
             Identifier textureLocation = tex.getTextureLocation();
             frame = TvScreenVertexConsumers.getRenderTargetFrame(textureLocation,
-                    overlay, pixelEffectRes, switchAnim, staticAnim);
+                    overlay, pixelEffectRes, switchAnim, staticAnim, tint);
         }
         if (frame == null) {
             frame = TvScreenVertexConsumers.getNoiseFrame(pixelEffectRes, switchAnim);

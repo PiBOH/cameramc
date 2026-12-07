@@ -20,6 +20,9 @@ uniform sampler2D Sampler1;
 #define Smear             TextureMat[1].w
 #define VignetteIntensity TextureMat[2].x
 #define EnableEnergyNormalize TextureMat[2].y
+// colour filter of the view finder behind this feed: (r, g, b, on)
+#define TintColor         TextureMat[3].rgb
+#define TintEnabled       TextureMat[3].a
 
 // Base kernel radius used if the dynamic one computes smaller.
 // (Dynamic radius grows with Smear; this is a floor.)
@@ -101,6 +104,10 @@ vec3 sampleImage(
     }
 
     vec3 color = texture(Sampler0, uv).rgb;
+    if (TintEnabled > 0.5) {
+        //a coloured lens darkens the channels it does not let through, like the old grade pass
+        color *= mix(vec3(1.0), TintColor, 0.7);
+    }
 
     if (vOverlayEnabled == 1) {
         vec2 spriteUV = (uv - frameOriginUV) / SpriteDimensions;

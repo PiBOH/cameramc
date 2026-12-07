@@ -112,15 +112,16 @@ public class VistaRenderTypes {
 
     private record CrtKey(Identifier texture, float frameW, float frameH, Vec2i scale,
                           IntAnimationState turnOnAnim, IntAnimationState staticAnim,
-                          CrtOverlay overlay) {
+                          CrtOverlay overlay, int tint) {
     }
 
     private static final Map<CrtKey, RenderType> CRT_RENDER_TYPES = new ConcurrentHashMap<>();
 
     public static RenderType crtRenderType(
             Identifier id, Vec2i scale, float frameW, float frameH,
-            IntAnimationState turnOnAnim, IntAnimationState staticAnim, CrtOverlay overlay) {
-        CrtKey key = new CrtKey(id, frameW, frameH, scale, turnOnAnim, staticAnim, overlay);
+            IntAnimationState turnOnAnim, IntAnimationState staticAnim, CrtOverlay overlay,
+            int tint) {
+        CrtKey key = new CrtKey(id, frameW, frameH, scale, turnOnAnim, staticAnim, overlay, tint);
         return CRT_RENDER_TYPES.computeIfAbsent(key, VistaRenderTypes::createCrtRenderType);
     }
 
@@ -154,7 +155,13 @@ public class VistaRenderTypes {
                     key.turnOnAnim.getValue(pt),
                     pixelDensity * key.scale.x(), pixelDensity * key.scale.y(), 1f, // Smear
                     ClientConfigs.VIGNETTE.get(),
-                    0f // EnableEnergyNormalize
+                    0f, // EnableEnergyNormalize
+                    // colour filter on the screen: the post chain ran on the feed target but never
+                    // showed up, so the tint is applied where the frame is sampled instead
+                    key.tint == 0 ? 1f : ((key.tint >> 16) & 0xFF) / 255f,
+                    key.tint == 0 ? 1f : ((key.tint >> 8) & 0xFF) / 255f,
+                    key.tint == 0 ? 1f : (key.tint & 0xFF) / 255f,
+                    key.tint == 0 ? 0f : 1f
             );
         });
     }
@@ -221,12 +228,12 @@ public class VistaRenderTypes {
      * Packs up to 12 per-draw floats into the texture matrix, column by column: {@code TextureMat[0] = (v0, v1, v2, v3)}.
      */
     private static Matrix4f params(float... values) {
-        float[] v = new float[11];
+        float[] v = new float[]{0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 1f};
         System.arraycopy(values, 0, v, 0, Math.min(values.length, v.length));
         return new Matrix4f(
                 v[0], v[1], v[2], v[3],
                 v[4], v[5], v[6], v[7],
-                v[8], v[9], v[10], 0f,
-                0f, 0f, 0f, 1f);
+                v[8], v[9], v[10], v[11],
+                v[12], v[13], v[14], v[15]);
     }
 }

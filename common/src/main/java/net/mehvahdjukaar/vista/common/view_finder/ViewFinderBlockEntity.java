@@ -161,6 +161,10 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         return locked;
     }
 
+    /**
+     * Shader for the fullscreen view through the finder. The television feed does not use it: that
+     * chain ran on the feed target without changing a pixel, so the screen shader tints instead.
+     */
     public @Nullable Identifier getLensShader() {
         return videoSource.getPostShader();
     }
