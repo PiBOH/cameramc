@@ -231,11 +231,6 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         // only the GUI path handles empty-hand clicks; legacy mode keeps its item-driven interaction
         if (CommonConfigs.isViewFinderGuiEnabled() && level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
-            //an empty hand in sneak takes the filter off; anything else opens the screen
-            if (player.isSecondaryUseActive()) {
-                InteractionResult removed = removeFilter(tile, level, pos, player);
-                if (removed.consumesAction()) return removed;
-            }
             openGuiOrView(tile, level, pos, player, ItemStack.EMPTY, hitResult);
             return level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }

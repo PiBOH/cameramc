@@ -29,15 +29,18 @@ public class LiveFeedVideoSource implements IVideoSource {
     }
 
     public void onItemChanged() {
+        updateFilterShader();
+    }
+
+    /**
+     * Resolved on every drawn frame. The client only learns about the lens through the block entity
+     * update, and that used to leave the tint null for good when it arrived before the video source
+     * existed, so a dye could sit in the slot and never colour the picture.
+     */
+    private void updateFilterShader() {
         ItemStack filterItem = viewFinder.getDisplayedItem();
-        this.postShader = null;
-        if (filterItem.isEmpty()) {
-            return;
-        }
-        DyeColor color = ViewFinderBlockEntity.getFilterColor(filterItem);
-        if (color != null) {
-            this.postShader = VistaRenderTypes.getColoredShader(color);
-        }
+        DyeColor color = filterItem.isEmpty() ? null : ViewFinderBlockEntity.getFilterColor(filterItem);
+        this.postShader = color == null ? null : VistaRenderTypes.getColoredShader(color);
     }
 
     @Nullable
@@ -52,6 +55,8 @@ public class LiveFeedVideoSource implements IVideoSource {
             int videoAnimationTick, boolean paused,
             IntAnimationState switchAnim, IntAnimationState staticAnim,
             boolean showsTime) {
+
+        updateFilterShader();
 
         if (textureHandle == null || !lastScreenSize.equals(screenSize)) {
             this.textureHandle = LiveFeedTexturesManager.createHandle(
