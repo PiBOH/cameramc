@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
 import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.misc.OrientationRig;
 import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.vista.VistaMod;
@@ -261,6 +262,14 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         if (stack.isEmpty()) return null;
         DyeColor dye = stack.get(DataComponents.DYE);
         if (dye != null) return dye;
+        //a dye can reach this without the component, and its name already carries the colour
+        String path = Utils.getID(stack.getItem()).getPath();
+        if (path.endsWith("_dye")) {
+            String name = path.substring(0, path.length() - "_dye".length());
+            for (DyeColor c : DyeColor.values()) {
+                if (c.getName().equals(name)) return c;
+            }
+        }
         return BlocksColorAPI.getColor(stack.getItem());
     }
 

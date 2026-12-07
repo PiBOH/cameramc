@@ -192,11 +192,6 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         ItemStack heldItem = player.getItemInHand(hand);
         if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
-            //temporary probe for the dye report, removed once the click is diagnosed
-            VistaMod.LOGGER.info("view finder click: item={} dye={} sneak={} mayBuild={} gui={} lens={}",
-                    Utils.getID(heldItem.getItem()), heldItem.get(DataComponents.DYE),
-                    player.isSecondaryUseActive(), player.getAbilities().mayBuild,
-                    CommonConfigs.isViewFinderGuiEnabled(), Utils.getID(tile.getDisplayedItem().getItem()));
             if (player.getAbilities().mayBuild) {
                 if (heldItem.is(Items.BRUSH)) {
                     InteractionResult removed = removeFilter(tile, level, pos, player);
