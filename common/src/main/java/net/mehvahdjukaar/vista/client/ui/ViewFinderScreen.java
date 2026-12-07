@@ -20,6 +20,10 @@ import org.joml.Quaternionf;
 public class ViewFinderScreen extends VistaContainerScreen<ViewFinderMenu> {
 
     private static final Identifier BACKGROUND = VistaMod.res("textures/gui/viewfinder.png");
+    //the panel is 176x166 inside a 256x256 canvas: the blit needs the canvas size or the whole
+    //texture is squeezed into the panel and every slot and widget lands outside it
+    private static final int TEXTURE_WIDTH = 256;
+    private static final int TEXTURE_HEIGHT = 256;
     private static final Identifier VIEW_SPRITE = VistaMod.res("viewfinder/view");
     private static final Identifier VIEW_HOVERED_SPRITE = VistaMod.res("viewfinder/view_highlighted");
     private static final Identifier VIEW_DISABLED_SPRITE = VistaMod.res("viewfinder/view_disabled");
@@ -98,7 +102,7 @@ public class ViewFinderScreen extends VistaContainerScreen<ViewFinderMenu> {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos,
-                0f, 0f, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+                0f, 0f, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 
     private final class ViewButton extends Button {

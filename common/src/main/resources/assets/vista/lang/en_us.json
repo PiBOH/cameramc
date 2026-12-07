@@ -44,7 +44,6 @@
   "subtitles.vista.television.turn_off": "Television Off",
   "message.vista.viewfinder.control": "Press %1$s to Dismount, %2$s to Lock/Unlock",
   "message.vista.viewfinder.filter_set": "Filter set: %s",
-  "message.vista.viewfinder.filter_already_set": "That filter is already installed",
   "message.vista.viewfinder.filter_removed": "Filter removed",
   "gui.vista.viewfinder.view": "Look through",
   "item.vista.music_disc_sojourn": "Music Disc",

@@ -253,9 +253,9 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         if (newColor == null) return InteractionResult.PASS;
         ItemStack current = tile.getDisplayedItem();
         DyeColor currentColor = ViewFinderBlockEntity.getFilterColor(current);
+        //the dye that is already in there takes itself off, so the same item both sets and clears it
         if (currentColor == newColor) {
-            warn(level, player, "message.vista.viewfinder.filter_already_set");
-            return InteractionResult.PASS;
+            return removeFilter(tile, level, pos, player);
         }
         if (level.isClientSide()) return InteractionResult.CONSUME;
 
