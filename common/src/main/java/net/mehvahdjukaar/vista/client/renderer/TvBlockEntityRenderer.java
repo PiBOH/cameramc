@@ -170,14 +170,10 @@ public class TvBlockEntityRenderer
         int videoTicks = tile.getPlaybackTicks();
         boolean showsTime = tile.showsTime();
 
-        IVideoSource videoSource = tile.getVideoSource();
-        Vec2i effectRes = ClientConfigs.SCALE_PIXELS.get()
+        state.pixelEffectRes = ClientConfigs.SCALE_PIXELS.get()
                 ? screenSize : TVBlockEntity.MIN_SCREEN_PIXEL_SIZE_VEC;
-        //a live feed is a render of the world, so a small screen has very few texels; cassette art is
-        //authored at the shared size and stays untouched
-        state.pixelEffectRes = videoSource instanceof BroadcastVideoSource
-                ? boosted(effectRes, LiveFeedTexturesManager.screenBoost(screenSize))
-                : effectRes;
+
+        IVideoSource videoSource = tile.getVideoSource();
 
         float quadW = screenSize.x() / 32f;
         float quadH = screenSize.y() / 32f;
@@ -238,11 +234,6 @@ public class TvBlockEntityRenderer
             ScreenDebugText.draw(state.debugId, LiveFeedTexturesManager.SCHEDULER.get(),
                     state.debugPos, state.debugExtra);
         }
-    }
-
-    private static Vec2i boosted(Vec2i size, float boost) {
-        if (boost == 1f) return size;
-        return new Vec2i(Math.round(size.x() * boost), Math.round(size.y() * boost));
     }
 
     private static BlockModelRenderState createBoxModel(BlockState state) {

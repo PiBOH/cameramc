@@ -52,10 +52,7 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 - A television seen through another television keeps its full casing instead of appearing as a bare
   screen. The previous attempt asked the level renderer whether the section was drawn, and it answers
   yes for the pinned sections a feed renders, so the casing was never added.
-- Feeds draw less of the world by default, so televisions cost less and the game stutters less around them.
-- Live feeds on 1, 2 and 3 block televisions are 70%, 50% and 30% sharper. A feed is a render of the
-  world, so a small screen sampled very few texels and looked blocky next to cassette art, which is
-  drawn at the shared scale and is untouched.
+- Feeds draw less of the world by default, so televisions cost less and the game stutters less around them. The picture on screen keeps the same sharpness as before.
 - Fixed a crash when entering a world after leaving another one: the feed could keep a projection buffer whose GPU buffer had already been closed.
 - Fixed a crash while a television showed a feed with a debug overlay such as the support block highlighter enabled.
 

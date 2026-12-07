@@ -192,12 +192,17 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         ItemStack heldItem = player.getItemInHand(hand);
         if (heldItem.is(VistaMod.HOLLOW_CASSETTE.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.getBlockEntity(pos) instanceof ViewFinderBlockEntity tile) {
+            //temporary probe for the dye report, removed once the click is diagnosed
+            VistaMod.LOGGER.info("view finder click: item={} dye={} sneak={} mayBuild={} gui={} lens={}",
+                    Utils.getID(heldItem.getItem()), heldItem.get(DataComponents.DYE),
+                    player.isSecondaryUseActive(), player.getAbilities().mayBuild,
+                    CommonConfigs.isViewFinderGuiEnabled(), Utils.getID(tile.getDisplayedItem().getItem()));
             if (player.getAbilities().mayBuild) {
                 if (heldItem.is(Items.BRUSH)) {
                     InteractionResult removed = removeFilter(tile, level, pos, player);
                     if (removed.consumesAction()) return removed;
                 }
-                if (player.isSecondaryUseActive() && heldItem.has(DataComponents.DYE)) {
+                if (player.isSecondaryUseActive() && ViewFinderBlockEntity.getFilterColor(heldItem) != null) {
                     InteractionResult inserted = insertFilter(tile, level, pos, player, heldItem);
                     if (inserted.consumesAction()) return inserted;
                 }
@@ -242,7 +247,7 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
      */
     private static InteractionResult insertFilter(ViewFinderBlockEntity tile, Level level, BlockPos pos,
                                                   Player player, ItemStack heldItem) {
-        DyeColor newColor = heldItem.get(DataComponents.DYE);
+        DyeColor newColor = ViewFinderBlockEntity.getFilterColor(heldItem);
         if (newColor == null) return InteractionResult.PASS;
         ItemStack current = tile.getDisplayedItem();
         DyeColor currentColor = ViewFinderBlockEntity.getFilterColor(current);

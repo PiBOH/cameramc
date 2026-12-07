@@ -6,7 +6,6 @@ import net.mehvahdjukaar.vista.VistaMod;
 import net.mehvahdjukaar.vista.client.AdaptiveUpdateScheduler;
 import net.mehvahdjukaar.vista.client.renderer.ScreenDebugText;
 import net.mehvahdjukaar.vista.client.renderer.VistaLevelRenderer;
-import net.mehvahdjukaar.vista.common.tv.TVBlockEntity;
 import net.mehvahdjukaar.vista.configs.ClientConfigs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.VisibleForDebug;
@@ -53,11 +52,10 @@ public class LiveFeedTexturesManager {
         @Nullable
         public LiveFeedTexture getTexture(@Nullable Identifier postShader, boolean requiresUpdate, boolean showsTime) {
 
-            float boost = ClientConfigs.LIVE_FEED_RESOLUTION_SCALE.get() * screenBoost(screenSize);
             LiveFeedTexture texture = DynamicTextureRenderer.requestTexture(textureId, () ->
                     new LiveFeedTexture(textureId,
-                            Math.round(screenSize.x() * boost),
-                            Math.round(screenSize.y() * boost),
+                            screenSize.x() * ClientConfigs.LIVE_FEED_RESOLUTION_SCALE.get(),
+                            screenSize.y() * ClientConfigs.LIVE_FEED_RESOLUTION_SCALE.get(),
                             uuid));
 
 
@@ -80,23 +78,6 @@ public class LiveFeedTexturesManager {
             }
             return texture;
         }
-    }
-
-    /**
-     * A feed renders the world, so a 1x1 screen samples 96 texels across ~12 pixels and looks blocky
-     * next to cassette art, which is authored at the shared size. Small screens get a sharper
-     * picture; walls of 4 blocks or more keep the shared scale, where the extra samples would only
-     * cost fill rate.
-     */
-    public static float screenBoost(Vec2i screenSize) {
-        int blocks = Math.max(1, (Math.max(screenSize.x(), screenSize.y())
-                + (16 - TVBlockEntity.MIN_SCREEN_PIXEL_SIZE)) / 16);
-        return switch (blocks) {
-            case 1 -> 1.7f;
-            case 2 -> 1.5f;
-            case 3 -> 1.3f;
-            default -> 1f;
-        };
     }
 
     private static boolean canUpdateFromCurrentPass(UUID uuid) {
