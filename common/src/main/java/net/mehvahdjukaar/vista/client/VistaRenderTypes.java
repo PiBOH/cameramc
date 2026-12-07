@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>
  * Layout used by the shaders, one vec4 per matrix column:
  * <ul>
- *     <li>camera view: (spriteW, spriteH, overlayIndex, noiseIntensity), (fadeAnimation, tpp.x, tpp.y, smear), (vignette, energyNormalize, -, -)</li>
+      *     <li>camera view: (spriteW, spriteH, overlayIndex, noiseIntensity), (fadeAnimation, tpp.x, tpp.y, smear), (vignette, energyNormalize, -, -), (tintR, tintG, tintB, tintOn)</li>
  *     <li>mirror: (tilesX, tilesY, fade, distortion)</li>
  *     <li>noise: (noiseIntensity, vignette, -, -)</li>
  * </ul>
@@ -156,6 +156,7 @@ public class VistaRenderTypes {
                     pixelDensity * key.scale.x(), pixelDensity * key.scale.y(), 1f, // Smear
                     ClientConfigs.VIGNETTE.get(),
                     0f, // EnableEnergyNormalize
+                    0f, 0f, // TextureMat[2].zw stay unused, the tint owns the whole fourth column
                     // colour filter on the screen: the post chain ran on the feed target but never
                     // showed up, so the tint is applied where the frame is sampled instead
                     key.tint == 0 ? 1f : ((key.tint >> 16) & 0xFF) / 255f,

@@ -11,7 +11,8 @@ uniform sampler2D Sampler1;
 /* per-draw parameters packed by VistaRenderTypes in the texture matrix.
    TextureMat[0] = (spriteW, spriteH, overlayIndex, noiseIntensity)
    TextureMat[1] = (fadeAnimation, triadsPerPixel.x, triadsPerPixel.y, smear)
-   TextureMat[2] = (vignetteIntensity, enableEnergyNormalize, -, -) */
+   TextureMat[2] = (vignetteIntensity, enableEnergyNormalize, -, -)
+   TextureMat[3] = (tintR, tintG, tintB, tintOn) */
 #define SpriteDimensions  TextureMat[0].xy
 #define OverlayIndex      int(TextureMat[0].z)
 #define NoiseIntensity    TextureMat[0].w
