@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every Vista feature: televisions, cassettes, viewfinders, mirrors, wave gates and picture tapes.">
+<title>Features — Vista</title>
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="icon.png"><script defer src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="index.html">Main Page</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">On this page</h2>
+<ul><li><a href="#television">Television</a></li><li><a href="#cassettes">Cassettes</a></li><li><a href="#viewfinder">Viewfinder</a></li><li><a href="#mirrors">Mirrors</a></li><li><a href="#wave-gate">Wave gate</a></li><li><a href="#picture-tape">Picture tape</a></li><li><a href="#video">Video playback</a></li></ul>
+<h2 class="sidebar-heading">Project links</h2>
+<ul><li><a href="downloads.html">Download jars</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/PiBOH/cameramc">Source on GitHub</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="index.html">Main Page</a> / Features</p>
+<h1>Features</h1>
+<p class="lead">Everything Vista adds, and what each block actually does. Each section links to its own guide.</p>
+
+<h2 id="television">Television</h2>
+<p>A television block is a display. Place several next to each other and they merge into a single screen, up to the size in the config. The screen renders its own framebuffer, so it keeps playing when you walk away or when the chunk leaves the view frustum.</p>
+<ul>
+<li>Right click inserts or pauses a cassette; sneak and right click ejects it.</li>
+<li>Square aspect ratio by default for multi-block screens, or stretched, which fills the screen but distorts the image.</li>
+<li>Power state, cassette progress and screen contents are saved with the block entity.</li>
+<li>Optional electricity hook for powered furniture from other mods.</li>
+</ul>
+<p><a href="docs/television.html">Television guide →</a></p>
+
+<h2 id="cassettes">Cassettes</h2>
+<p>Cassettes are the media. Each built-in tape carries its own animation, duration and tooltip credit, and the list is data-driven so a resource pack can add more.</p>
+<ul>
+<li><strong>Hollow cassette</strong>: records the location it was linked to and plays whatever is there.</li>
+<li>Tapes are compared by id, so a cassette keeps working when moved between dimensions only if it was linked.</li>
+<li>Insert and eject have their own subtitles and sounds.</li>
+</ul>
+<p><a href="docs/cassettes.html">Cassette guide →</a></p>
+
+<h2 id="viewfinder">Viewfinder</h2>
+<p>A viewfinder is a camera you can look through from a distance. Mount it, then interact from anywhere to see through its lens. The HUD shows where you are looking, and the view can be locked.</p>
+<ul>
+<li>Press the dismount key to leave the view; lock and unlock with the second key.</li>
+<li>Zoom is configurable, and the lens can be restricted in yaw and pitch.</li>
+<li>Works with the television and mirror code path, so the same perspective texture applies.</li>
+</ul>
+<p><a href="docs/viewfinder.html">Viewfinder guide →</a></p>
+
+<h2 id="mirrors">Mirrors</h2>
+<p>Mirror blocks rendered from the point of view of the player's reflection. Connected mirror blocks form one plane, with frame pieces chosen automatically for edges and corners.</p>
+<ul>
+<li>The silvering fades in instead of popping, so a freshly placed mirror is not a black hole.</li>
+<li>Crystalline, dropped by elder guardians, is the crafting ingredient.</li>
+<li>Funny mode for players who install the right companion mod; otherwise a small, subtle distortion.</li>
+</ul>
+<p><a href="docs/mirrors.html">Mirror guide →</a></p>
+
+<h2 id="wave-gate">Wave gate</h2>
+<p>A wave gate hides what is behind it with a rippling surface. Point it at a target and it renders the world from that spot, distorted by the wave shader.</p>
+<ul>
+<li>The target is set through the wave gate edit screen.</li>
+<li>Uses the block atlas, so the surface texture is a normal block texture.</li>
+<li>Can be disabled in the config like every other screen feature.</li>
+</ul>
+<p><a href="docs/wave-gate.html">Wave gate guide →</a></p>
+
+<h2 id="picture-tape">Picture tape</h2>
+<p>A picture tape holds filled maps and plays them back as animation frames, with a configurable speed in ticks.</p>
+<ul>
+<li>Holds up to <code>max_entries</code> maps, set in the config.</li>
+<li>Tooltips show how many maps and pictures it holds and the playback speed.</li>
+<li>Can be disabled entirely; the recipe disappears with it.</li>
+</ul>
+
+<h2 id="video">Video playback</h2>
+<p>Tapes can be backed by a video file, which needs <strong>FFmpeg</strong>. It is an external binary, not a mod dependency: Vista asks once whether to download it and where from.</p>
+<div class="notice warning"><strong>No binaries are shipped.</strong> If you decline the download, video feeds stay disabled and every other feature keeps working.</div>
+
+<h2>What this port changes</h2>
+<table><caption>Compared with the original mod</caption>
+<tr><th>Area</th><th>This repository</th></tr>
+<tr><td>Loaders</td><td>Fabric only. The NeoForge tree is gone.</td></tr>
+<tr><td>Dependencies</td><td>Fabric API at most. Moonlight, Architectury, Cloth Config and Mod Menu were removed.</td></tr>
+<tr><td>Configuration</td><td>JSON files instead of an in-game settings screen.</td></tr>
+<tr><td>Create contraptions</td><td>Not available: the bundled companion was removed.</td></tr>
+</table>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="index.html">Main Page</a><a href="features.html">Features</a><a href="downloads.html">Downloads</a><a href="docs.html">Docs</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="https://github.com/PiBOH/cameramc/issues">Contact / Issues</a></div><div class="container footer-note">Vista is distributed under the <a href="about.html#license">Supplementaries Team License v1.6</a>. Original mod by MehVahdJukaar.</div></footer>
+</body></html>

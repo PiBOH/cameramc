@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vista configuration reference: every key in vista-common.json and vista-client.json.">
+<title>Configuration — Vista</title>
+<link rel="stylesheet" href="../styles.css"><link rel="icon" type="image/png" href="../icon.png"><script defer src="../script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-main">
+<a class="brand" href="../index.html"><span class="brand-mark"><img src="../icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+</div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
+<li><a href="../index.html">Main Page</a></li><li><a href="../features.html">Features</a></li><li><a href="../downloads.html">Downloads</a></li><li><a href="../docs.html" aria-current="page">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
+</ul></nav></header>
+<main id="main-content" class="page-layout">
+<aside class="sidebar">
+<h2 class="sidebar-heading">On this page</h2>
+<ul><li><a href="#files">Files</a></li><li><a href="#common">Common</a></li><li><a href="#client-television">Client: television</a></li><li><a href="#client-mirror">Client: mirror</a></li><li><a href="#client-other">Client: the rest</a></li><li><a href="#editing">Editing rules</a></li></ul>
+<h2 class="sidebar-heading">Guides</h2>
+<ul><li><a href="getting-started.html">Getting started</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul>
+</aside>
+<section class="content">
+<p class="breadcrumb">You are here: <a href="../index.html">Main Page</a> / <a href="../docs.html">Documentation</a> / Configuration</p>
+<h1>Configuration</h1>
+<p class="lead">Two JSON files, no in-game settings screen. This page lists every key with its default.</p>
+
+<h2 id="files">Files</h2>
+<table><tr><th>File</th><th>Side</th><th>What it holds</th></tr>
+<tr><td><code>config/vista-common.json</code></td><td>Both</td><td>Gameplay and block behaviour: sizes, recipes, drops, power.</td></tr>
+<tr><td><code>config/vista-client.json</code></td><td>Client</td><td>Rendering only: resolution, update rates, noise, shader switches.</td></tr></table>
+<p>Both are created on first launch with every key and its default. Editing <code>vista-common.json</code> on a server is enough to change behaviour for everyone; the client file is per player.</p>
+
+<h2 id="common">Common: <code>vista-common.json</code></h2>
+<table><caption>television</caption><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>television.max_connected_size</code></td><td>8</td><td>Maximum side of a merged TV screen, in blocks. 1 disables multi-block TVs.</td></tr>
+<tr><td><code>television.square_aspect_ratio</code></td><td>true</td><td>Keeps the picture square on a rectangular screen. Off stretches it to fill.</td></tr>
+<tr><td><code>television.sneak_to_eject</code></td><td>false</td><td>Swaps clicks: right click pauses, sneak + right click ejects.</td></tr>
+<tr><td><code>television.consume_energy</code></td><td>false</td><td>Makes a TV draw energy to stay on.</td></tr>
+<tr><td><code>television.energy_consumption_rate</code></td><td>20</td><td>Energy per tick when the above is on.</td></tr>
+<tr><td><code>television.use_furniture_electricity</code></td><td>false</td><td>Uses powered-furniture electricity instead of energy, when that mod is installed.</td></tr>
+</table>
+<table><caption>picture tape, mirror, wave gate</caption><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>picture_tape.enabled</code></td><td>true</td><td>Hides the picture tape and its recipe when false.</td></tr>
+<tr><td><code>picture_tape.max_entries</code></td><td>32</td><td>Maps a single picture tape can hold.</td></tr>
+<tr><td><code>mirror.enabled</code></td><td>true</td><td>Disables the block, the item, the recipe and the crystalline drop together.</td></tr>
+<tr><td><code>mirror.max_connected_size</code></td><td>8</td><td>Maximum side of a merged mirror plane.</td></tr>
+<tr><td><code>mirror.square_aspect_ratio</code></td><td>true</td><td>Same idea as the television setting, for mirrors.</td></tr>
+<tr><td><code>mirror.placement</code></td><td>BOTH</td><td>Which faces accept a mirror: <code>NEAR</code>, <code>FAR</code> or <code>BOTH</code>.</td></tr>
+<tr><td><code>wave_gate.enabled</code></td><td>true</td><td>Turns the wave gate surface off.</td></tr>
+<tr><td><code>wave_gate.craftable</code></td><td>false</td><td>Adds the wave gate recipe. Off by default.</td></tr>
+</table>
+<table><caption>viewfinder and drops</caption><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>view_finder.interaction</code></td><td>GUI</td><td><code>GUI</code> opens the view screen; <code>LEGACY</code> looks through directly.</td></tr>
+<tr><td><code>view_finder.send_viewed_chunks</code></td><td>4</td><td>Chunks around the camera sent to a client that is looking through it.</td></tr>
+<tr><td><code>view_finder.load_viewed_chunks</code></td><td>false</td><td>Loads those chunks server-side. Costs performance on a busy server.</td></tr>
+<tr><td><code>drops.creeper_drop</code></td><td>true</td><td>Whether creepers drop their cassette.</td></tr>
+<tr><td><code>drops.chest_drop</code></td><td>true</td><td>Whether the loot chest entry is added.</td></tr>
+</table>
+
+<h2 id="client-television">Client: television</h2>
+<table><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>television.render_distance</code></td><td>64</td><td>Distance at which a TV still renders its framebuffer.</td></tr>
+<tr><td><code>television.screen_effects</code></td><td>true</td><td>CRT effects: scanlines, smear, static.</td></tr>
+<tr><td><code>television.pixel_density</code></td><td>1.37</td><td>Size of the emulated pixels. Higher is chunkier.</td></tr>
+<tr><td><code>television.constant_pixel_density</code></td><td>true</td><td>Keeps pixel size constant when the screen grows.</td></tr>
+<tr><td><code>television.vignette</code></td><td>1.0</td><td>Corner darkening, 0 to 1. Forced to 0 with a shader pack, which already vignettes.</td></tr>
+<tr><td><code>television.turn_off_animation</code></td><td>true</td><td>Plays the collapse animation when a TV is switched off.</td></tr>
+<tr><td><code>television.live_feed.max_update_fps</code></td><td>10</td><td>Refresh rate of a live feed when it is being watched.</td></tr>
+<tr><td><code>television.live_feed.min_update_fps</code></td><td>4</td><td>Refresh rate when idle.</td></tr>
+<tr><td><code>television.live_feed.update_distance</code></td><td>24</td><td>Distance at which a feed still refreshes.</td></tr>
+<tr><td><code>television.live_feed.resolution_scale</code></td><td>8</td><td>Framebuffer divisor: 8 means one eighth of the window resolution.</td></tr>
+<tr><td><code>television.live_feed.render_debug</code></td><td>false</td><td>Draws the feed outline and target for debugging.</td></tr>
+<tr><td><code>television.live_feed.linked_feed_display_mode</code></td><td>CIPHERED</td><td>How a linked cassette shows its destination: <code>HIDDEN</code>, <code>COORDINATES</code> or <code>CIPHERED</code>.</td></tr>
+</table>
+
+<h2 id="client-mirror">Client: mirror</h2>
+<table><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>mirror.render_distance</code></td><td>64</td><td>Distance at which a mirror still renders.</td></tr>
+<tr><td><code>mirror.resolution_scale</code></td><td>8</td><td>Framebuffer divisor for the reflection.</td></tr>
+<tr><td><code>mirror.update_mode</code></td><td>RENDER_TICK_END</td><td><code>TEXTURE_REFRESH</code> or <code>RENDER_TICK_END</code>: when the reflection is refreshed.</td></tr>
+<tr><td><code>mirror.max_update_fps</code> / <code>min_update_fps</code> / <code>idle_update_fps</code></td><td>60 / 10 / 10</td><td>Refresh budget, active and idle.</td></tr>
+<tr><td><code>mirror.throttling_update_ms</code></td><td>6</td><td>Minimum time between two refreshes.</td></tr>
+<tr><td><code>mirror.smooth_reflection</code></td><td>false</td><td>Smooth filtering of the reflection texture.</td></tr>
+<tr><td><code>mirror.recursion.mode</code></td><td>RECURSIVE</td><td><code>OFF</code>, <code>SHARED</code> or <code>RECURSIVE</code>: whether mirrors reflect other mirrors.</td></tr>
+<tr><td><code>mirror.recursion.max_depth</code></td><td>1</td><td>How deep the recursion goes. 0 disables it.</td></tr>
+<tr><td><code>mirror.recursion.resolution_divider</code></td><td>2.0</td><td>Resolution penalty per recursion level.</td></tr>
+<tr><td><code>mirror.recursion.distance_divider</code></td><td>2.0</td><td>Distance penalty per recursion level.</td></tr>
+</table>
+
+<h2 id="client-other">Client: the rest</h2>
+<table><tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>picture_tape.scaling_mode</code></td><td>COVER</td><td>How a map fills the screen: <code>COVER</code>, <code>CONTAIN</code> or <code>STRETCH</code>.</td></tr>
+<tr><td><code>wave_gate.media_engine</code></td><td>TRY_FFMPEG_FIRST_THEN_VLC</td><td>Video backend preference.</td></tr>
+<tr><td><code>wave_gate.ffmpeg_enabled</code></td><td>true</td><td>Master switch for video playback.</td></tr>
+<tr><td><code>wave_gate.resolution_scale</code></td><td>8</td><td>Video framebuffer divisor.</td></tr>
+<tr><td><code>wave_gate.scaling_mode</code></td><td>COVER</td><td>How video fills the surface.</td></tr>
+<tr><td><code>wave_gate.bilinear_sampling</code></td><td>false</td><td>Bilinear instead of nearest sampling.</td></tr>
+<tr><td><code>wave_gate.audio_mode</code></td><td>REQUIRE_SPEAKER</td><td>Audio playback policy.</td></tr>
+<tr><td><code>wave_gate.audio_volume</code></td><td>1.0</td><td>Volume, 0 to 1.</td></tr>
+<tr><td><code>wave_gate.safe_urls</code></td><td>[]</td><td>Regex list of URLs allowed as video sources. Empty means any.</td></tr>
+<tr><td><code>general.iris_warn_screen_off</code></td><td>false</td><td>Hides the Iris warning screen.</td></tr>
+<tr><td><code>general.veil_warn_screen_off</code></td><td>false</td><td>Hides the Veil warning screen.</td></tr>
+</table>
+
+<h2 id="editing">Editing rules</h2>
+<ul>
+<li>Save valid JSON; a syntax error makes the mod fall back to defaults for that file.</li>
+<li>Restart the game (or the server) after saving. Nothing is hot-reloaded.</li>
+<li>A key you delete is recreated with its default on the next launch.</li>
+<li>Values outside the documented range are clamped, not rejected.</li>
+</ul>
+</section></main>
+<footer class="site-footer"><div class="container footer-links"><a href="../index.html">Main Page</a><a href="../features.html">Features</a><a href="../downloads.html">Downloads</a><a href="../docs.html">Docs</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a></footer>
+</body></html>
