@@ -51,6 +51,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.branch }}
+          fetch-depth: 0
 
       - name: JDK toolchain
         uses: actions/setup-java@v4
@@ -66,13 +67,42 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Moonlight is not on any public maven: build the branch that publishes the
+      # version this branch pins, into .ignore/maven, before Vista.
+      - name: Publish Moonlight
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          pin=$(sed -n 's/^moonlight_version=//p' version.txt | tr -d '\r')
+          if [ -z "$pin" ]; then
+            echo "::error::version.txt has no moonlight_version"
+            exit 1
+          fi
+          dep=''
+          for branch in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin \
+                  | sed 's#^origin/##' | grep -E '^moonlight-' || true); do
+            if git show "origin/$branch:version.txt" 2>/dev/null | tr -d '\r' \
+                | grep -qx "mod_version=$pin"; then
+              dep="$branch"
+              break
+            fi
+          done
+          if [ -z "$dep" ]; then
+            echo "::error::no branch publishes Moonlight $pin, which this version.txt pins"
+            exit 1
+          fi
+          echo "Moonlight $pin comes from $dep"
+          git worktree add "$dep" "origin/$dep"
+          "$dep/gradlew" --no-daemon -p "$dep" \
+            -Dmaven.repo.local="$PWD/.ignore/maven" publishToMavenLocal
+
       - name: Build
         run: ./gradlew build --no-daemon -Porg.gradle.java.installations.paths=$JAVA_HOME_21_X64
 
       - uses: actions/upload-artifact@v4
         with:
           name: jar-${{ matrix.branch }}
-          path: build/libs/*.jar
+          path: fabric/build/libs/vista-*.jar
           if-no-files-found: error
 
   publish:
