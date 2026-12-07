@@ -30,9 +30,8 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   is called **Television** instead of showing a raw translation key.
 - Feeds show the sky and the fog at any time of day.
 - A view finder's head follows your aim again when several of them are placed.
-- A television only ejects its cassette on the click the `sneak_to_eject` option asks for: with it
-  on, right click pauses and sneak-right-click ejects; with it off, sneak pauses and a normal click
-  inserts or ejects. A redstone-off television no longer pops the cassette out on the pause click.
+- Cassette swapping works again. With `sneak_to_eject` off, which is the default, sneak pauses and a
+  normal click inserts or ejects; with it on, sneak ejects and a normal click pauses.
 - Cassette videos with very long strips play every frame once, instead of flickering and repeating a few
   frames.
 
@@ -45,9 +44,18 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   image of the world you are already looking at.
 - A live feed that shows a mirror or another screen no longer crashes the game while the picture updates.
 - Your own player is visible in a view finder or a mirror again, instead of leaving an empty frame.
-- Sneak-right-clicking a view finder with a dye installs a colour filter; right-clicking it with a brush removes it. A hint is shown when it cannot be installed, and the click still opens the view finder instead of being swallowed. The filter uses the matching coloured lens and the existing feed tint, and stays with the view finder when it is broken and placed again.
-- A television seen through another television keeps its full casing instead of appearing as a bare screen.
-- Feeds draw less of the world by default, so televisions cost less and the game stutters less around them. The picture on screen keeps the same sharpness as before.
+- Sneak-right-clicking a view finder with a dye installs a colour filter on whatever lens is there, and
+  the lens that was in the slot goes back to the player instead of the dye being refused. Right-clicking
+  with a brush removes it. Dyeing a lens that already has that colour says so and still opens the view
+  finder. The filter uses the matching coloured lens and the existing feed tint, and stays with the view
+  finder when it is broken and placed again.
+- A television seen through another television keeps its full casing instead of appearing as a bare
+  screen. The previous attempt asked the level renderer whether the section was drawn, and it answers
+  yes for the pinned sections a feed renders, so the casing was never added.
+- Feeds draw less of the world by default, so televisions cost less and the game stutters less around them.
+- Live feeds on 1, 2 and 3 block televisions are 70%, 50% and 30% sharper. A feed is a render of the
+  world, so a small screen sampled very few texels and looked blocky next to cassette art, which is
+  drawn at the shared scale and is untouched.
 - Fixed a crash when entering a world after leaving another one: the feed could keep a projection buffer whose GPU buffer had already been closed.
 - Fixed a crash while a television showed a feed with a debug overlay such as the support block highlighter enabled.
 

@@ -194,7 +194,8 @@ public class TVBlockEntity extends ItemDisplayTile {
             return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
 
-        //the click that pauses is the one that must not eject; the other one ejects
+        //original click mapping: with sneak_to_eject off, sneak pauses and a normal click ejects or
+        //inserts, which is also the only way to swap a cassette
         boolean pauseClick = player.isSecondaryUseActive() != CommonConfigs.TV_SNEAK_TO_EJECT.get();
         if (!isEmpty && powered && pauseClick) {
             this.paused = !this.paused;
@@ -202,7 +203,7 @@ public class TVBlockEntity extends ItemDisplayTile {
             return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
 
-        if (!isEmpty && !pauseClick && (canPlaceItem(0, stack) || stack.isEmpty())) {
+        if (!isEmpty && (canPlaceItem(0, stack) || stack.isEmpty())) {
             level.playSound(player, worldPosition, VistaMod.CASSETTE_EJECT_SOUND.get(),
                     SoundSource.BLOCKS, 1, 1);
             //pop current

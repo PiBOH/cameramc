@@ -131,8 +131,9 @@ public class TvBlockEntityRenderer
         int skyBrightness = level.getBrightness(LightLayer.SKY, tile.getBlockPos().relative(dir));
         state.light = new Brightness(15, skyBrightness).pack();
 
-        if (VistaLevelRenderer.isRenderingLiveFeed()
-                && !Minecraft.getInstance().levelRenderer.isSectionCompiledAndVisible(tile.getBlockPos())) {
+        //always during a feed: isSectionCompiledAndVisible answers true for the pinned sections the
+        //feed renders, so it cannot tell whether that pass actually draws this block model
+        if (VistaLevelRenderer.isRenderingLiveFeed()) {
             state.boxModel = createBoxModel(state.blockState);
         }
 
@@ -161,8 +162,6 @@ public class TvBlockEntityRenderer
         //geometry and the block model be submitted separately, so the layering transform alone is
         //not enough to settle the depth
         state.screenZ = -0.505;
-        state.pixelEffectRes = ClientConfigs.SCALE_PIXELS.get()
-                ? screenSize : TVBlockEntity.MIN_SCREEN_PIXEL_SIZE_VEC;
 
         boolean paused = tile.isPaused();
         boolean shouldUpdate = !paused && lod.within(ClientConfigs.UPDATE_DISTANCE.get());
@@ -172,6 +171,13 @@ public class TvBlockEntityRenderer
         boolean showsTime = tile.showsTime();
 
         IVideoSource videoSource = tile.getVideoSource();
+        Vec2i effectRes = ClientConfigs.SCALE_PIXELS.get()
+                ? screenSize : TVBlockEntity.MIN_SCREEN_PIXEL_SIZE_VEC;
+        //a live feed is a render of the world, so a small screen has very few texels; cassette art is
+        //authored at the shared size and stays untouched
+        state.pixelEffectRes = videoSource instanceof BroadcastVideoSource
+                ? boosted(effectRes, LiveFeedTexturesManager.screenBoost(screenSize))
+                : effectRes;
 
         float quadW = screenSize.x() / 32f;
         float quadH = screenSize.y() / 32f;
@@ -232,6 +238,11 @@ public class TvBlockEntityRenderer
             ScreenDebugText.draw(state.debugId, LiveFeedTexturesManager.SCHEDULER.get(),
                     state.debugPos, state.debugExtra);
         }
+    }
+
+    private static Vec2i boosted(Vec2i size, float boost) {
+        if (boost == 1f) return size;
+        return new Vec2i(Math.round(size.x() * boost), Math.round(size.y() * boost));
     }
 
     private static BlockModelRenderState createBoxModel(BlockState state) {

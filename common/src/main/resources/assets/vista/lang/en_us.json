@@ -46,7 +46,6 @@
   "message.vista.viewfinder.filter_set": "Filter set: %s",
   "message.vista.viewfinder.filter_already_set": "That filter is already installed",
   "message.vista.viewfinder.filter_removed": "Filter removed",
-  "message.vista.viewfinder.lens_occupied": "Remove the current lens first",
   "gui.vista.viewfinder.view": "Look through",
   "item.vista.music_disc_sojourn": "Music Disc",
   "jukebox_song.vista.sojourn": "Hlzfss - Sojourn",

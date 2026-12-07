@@ -142,7 +142,7 @@ public class ClientConfigs {
 
         LIVE_FEED_RESOLUTION_SCALE = builder
                 .worldReload()
-                .comment("Scale factor for live feed resolution. A tv screen is 12x12 pixels, this number multiplies that area. Raising it sharpens close-up screens, but the CRT sampling grid caps what a screen can show at 8 * pixel_density * screen pixels samples, so a 1x1 stops improving around 11 while every step still costs fill rate")
+                .comment("Scale factor for live feed resolution. A tv screen is 12x12 pixels, this number multiplies that area. Raising it sharpens close-up screens but every step costs fill rate. Screens of 1, 2 and 3 blocks also get a built-in 1.7, 1.5 and 1.3 boost on top of this, because a feed renders the world and a small screen samples very few texels")
                 .define("resolution_scale", 8, 1, 32);
 
         RENDER_DEBUG = builder

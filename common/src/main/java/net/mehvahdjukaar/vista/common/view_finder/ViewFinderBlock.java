@@ -237,7 +237,8 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
 
     /**
      * A dye is stored in the lens slot as-is. The renderer and the feed both derive their colour
-     * from DataComponents.DYE, so no extra block entity state is involved.
+     * from DataComponents.DYE, so no extra block entity state is involved. Whatever sat in the slot
+     * goes back to the player, so a plain pane or a head does not block colouring the view finder.
      */
     private static InteractionResult insertFilter(ViewFinderBlockEntity tile, Level level, BlockPos pos,
                                                   Player player, ItemStack heldItem) {
@@ -245,10 +246,6 @@ public class ViewFinderBlock extends DirectionalBlock implements EntityBlock, IR
         if (newColor == null) return InteractionResult.PASS;
         ItemStack current = tile.getDisplayedItem();
         DyeColor currentColor = ViewFinderBlockEntity.getFilterColor(current);
-        if (!current.isEmpty() && currentColor == null) {
-            warn(level, player, "message.vista.viewfinder.lens_occupied");
-            return InteractionResult.PASS;
-        }
         if (currentColor == newColor) {
             warn(level, player, "message.vista.viewfinder.filter_already_set");
             return InteractionResult.PASS;
