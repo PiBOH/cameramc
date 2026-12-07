@@ -48,8 +48,6 @@ public class LiveFeedTexture extends PerspectiveTexture {
     // ids of files in assets/vista/post_effect/
     private static final Identifier CAMERA_POST_PIPELINE = VistaMod.res("posterize_camera");
 
-    @Nullable
-    private Identifier extraPostChainID;
     private boolean disconnected = false;
     private boolean showsTime = false;
     private boolean hasRendered = false;
@@ -63,7 +61,6 @@ public class LiveFeedTexture extends PerspectiveTexture {
 
     public LiveFeedTexture(Identifier resourceLocation, int width, int height, UUID id) {
         super(resourceLocation, width, height, id);
-        this.extraPostChainID = null;
     }
 
     /**
@@ -166,9 +163,6 @@ public class LiveFeedTexture extends PerspectiveTexture {
         //reload left a closed chain (and its closed buffers) in its cache, and the next process
         //died with "Buffer already closed". Resolve the current chain on every use instead.
         processChain(shaderManager, CAMERA_POST_PIPELINE, target);
-        if (extraPostChainID != null) {
-            processChain(shaderManager, extraPostChainID, target);
-        }
     }
 
     private static void processChain(ShaderManager shaderManager, Identifier chainId, RenderTarget target) {
@@ -186,15 +180,6 @@ public class LiveFeedTexture extends PerspectiveTexture {
             VistaMod.LOGGER.warn("Failed to load shader: {}", id, e);
             return null;
         }
-    }
-
-    public boolean setPostChain(@Nullable Identifier newPostChainId) {
-        Identifier currentShader = this.extraPostChainID;
-        if (Objects.equals(currentShader, newPostChainId)) {
-            return false;
-        }
-        this.extraPostChainID = newPostChainId;
-        return true;
     }
 
     @Override

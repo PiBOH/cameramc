@@ -76,7 +76,7 @@ public class LiveFeedVideoSource implements IVideoSource {
                     viewFinder.getBroadcastUUID(), screenSize);
             this.lastScreenSize = screenSize;
         }
-        LiveFeedTexture tex = textureHandle.getTexture(null, shouldUpdate, showsTime);
+        LiveFeedTexture tex = textureHandle.getTexture(shouldUpdate, showsTime);
 
         VideoFrame frame = null;
         if (tex != null && tex.hasRendered()) {

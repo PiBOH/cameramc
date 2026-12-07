@@ -50,7 +50,7 @@ public class LiveFeedTexturesManager {
         }
 
         @Nullable
-        public LiveFeedTexture getTexture(@Nullable Identifier postShader, boolean requiresUpdate, boolean showsTime) {
+        public LiveFeedTexture getTexture(boolean requiresUpdate, boolean showsTime) {
 
             LiveFeedTexture texture = DynamicTextureRenderer.requestTexture(textureId, () ->
                     new LiveFeedTexture(textureId,
@@ -66,9 +66,6 @@ public class LiveFeedTexturesManager {
 
             texture.markReferenced(requiresUpdate);
 
-            if (texture.setPostChain(postShader)) {
-                requiresUpdate = true;
-            }
             if (requiresUpdate && !canUpdateFromCurrentPass(uuid)) {
                 requiresUpdate = false;
             }
