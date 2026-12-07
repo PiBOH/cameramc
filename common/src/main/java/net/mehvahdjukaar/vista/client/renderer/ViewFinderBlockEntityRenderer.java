@@ -23,7 +23,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.VisibleForDebug;
@@ -207,7 +206,8 @@ public class ViewFinderBlockEntityRenderer
     }
 
     private static Identifier getLensTexture(ItemStack lens) {
-        DyeColor dye = lens.get(DataComponents.DYE);
+        //the same resolver as the filter, so a dye without the component still gets its pane texture
+        DyeColor dye = ViewFinderBlockEntity.getFilterColor(lens);
         if (dye != null) {
             return VistaModClient.VIEW_FINDER_FILTER_LENS_TEXTURES.apply(dye);
         }
