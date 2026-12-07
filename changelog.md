@@ -52,6 +52,9 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
   finder when it is broken and placed again.
 - The view finder screen is no longer squeezed: its panel, lens slot, buttons and the inventory line
   up again, instead of the slots spilling outside a shrunken background.
+- The lens slot in the view finder screen takes a dye or another lens over the one that is already
+  there, and the old lens goes back to you, so the colour can be set from the screen and not only
+  with a click on the block.
 - A television seen through another television keeps its full casing instead of appearing as a bare
   screen. The previous attempt asked the level renderer whether the section was drawn, and it answers
   yes for the pinned sections a feed renders, so the casing was never added.

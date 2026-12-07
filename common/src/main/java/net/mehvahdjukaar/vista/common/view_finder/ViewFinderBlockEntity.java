@@ -273,11 +273,19 @@ public class ViewFinderBlockEntity extends ItemDisplayTile implements IOneUserIn
         return BlocksColorAPI.getColor(stack.getItem());
     }
 
+    /**
+     * What may sit in the lens slot at all, whether or not the slot is taken. The menu swaps the
+     * lens with this, so a dye or another lens replaces the one there instead of being refused.
+     */
+    public static boolean isValidLens(ItemStack stack) {
+        return stack.has(DataComponents.DYE)
+                || stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof StainedGlassPaneBlock
+                || CompatHandler.SUPPLEMENTARIES && stack.is(ItemTags.SKULLS);
+    }
+
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
-        return this.isEmpty() && (stack.has(DataComponents.DYE)
-                || stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof StainedGlassPaneBlock
-                || CompatHandler.SUPPLEMENTARIES && stack.is(ItemTags.SKULLS));
+        return this.isEmpty() && isValidLens(stack);
     }
 
     @Override

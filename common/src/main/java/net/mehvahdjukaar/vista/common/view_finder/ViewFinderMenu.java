@@ -110,7 +110,9 @@ public class ViewFinderMenu extends AbstractContainerMenu implements IContainerP
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return this.container.canPlaceItem(this.index, stack);
+            //taken or not: the menu swaps and hands the old lens back to the player, so the filter
+            //can be applied from the screen too and not only with a click on the block
+            return ViewFinderBlockEntity.isValidLens(stack);
         }
 
         @Override
