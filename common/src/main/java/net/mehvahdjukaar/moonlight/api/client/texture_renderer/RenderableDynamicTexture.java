@@ -50,7 +50,7 @@ public class RenderableDynamicTexture extends AbstractTexture implements Tickabl
         RenderSystem.assertOnRenderThread();
         this.textureLocation = resourceLocation;
         this.drawingFunction = (Consumer<? super RenderableDynamicTexture>) textureDrawingFunction;
-        this.target = new TextureTarget(resourceLocation.toString(), width, height, true);
+        this.target = new TextureTarget(resourceLocation.toString(), width, height, true, com.mojang.blaze3d.GpuFormat.RGBA8_UNORM);
         this.texture = target.getColorTexture();
         this.textureView = target.getColorTextureView();
         this.sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
@@ -91,7 +91,7 @@ public class RenderableDynamicTexture extends AbstractTexture implements Tickabl
         }
         RenderSystem.assertOnRenderThread();
         RenderSystem.getDevice().createCommandEncoder()
-                .clearColorAndDepthTextures(target.getColorTexture(), 0, target.getDepthTexture(), 1);
+                .clearColorAndDepthTextures(target.getColorTexture(), new org.joml.Vector4f(0,0,0,0), target.getDepthTexture(), 1.0);
 
         GpuTextureView oldColor = RenderSystem.outputColorTextureOverride;
         GpuTextureView oldDepth = RenderSystem.outputDepthTextureOverride;
@@ -128,7 +128,7 @@ public class RenderableDynamicTexture extends AbstractTexture implements Tickabl
         GpuTexture color = target.getColorTexture();
         int width = target.width;
         int height = target.height;
-        int pixelSize = color.getFormat().pixelSize();
+        int pixelSize = color.getFormat().blockSize();
         NativeImage image = getPixels();
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
@@ -137,7 +137,7 @@ public class RenderableDynamicTexture extends AbstractTexture implements Tickabl
             encoder.copyTextureToBuffer(color, buffer, 0, () -> {
             }, 0);
             awaitGpu(encoder);
-            try (GpuBuffer.MappedView view = encoder.mapBuffer(buffer, true, false)) {
+            try (var view = buffer.map(false, false)) {
                 ByteBuffer data = view.data();
                 for (int y = 0; y < height; y++) {
                     for (int x = 0; x < width; x++) {

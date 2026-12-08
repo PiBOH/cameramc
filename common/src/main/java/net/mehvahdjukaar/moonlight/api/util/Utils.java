@@ -406,7 +406,7 @@ public class Utils {
         p.isValidSpawn((blockState, blockGetter, pos, entityType) ->
                 blockState.isFaceSturdy(blockGetter, pos, Direction.UP) && blockState.getLightEmission() < 14);
         p.mapColor(blockBehaviour.defaultMapColor());
-        p.emissiveRendering((blockState, blockGetter, blockPos) -> false);
+        p.emissiveRendering(s -> false);
         //TODO: this isnt safe anymore... in 1.21
         return p;
     }

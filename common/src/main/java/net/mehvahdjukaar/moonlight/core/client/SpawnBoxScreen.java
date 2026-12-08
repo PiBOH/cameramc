@@ -41,17 +41,17 @@ public class SpawnBoxScreen extends Screen {
     }
 
     public static void open(SpawnBoxBlockEntity spawnBoxBlockEntity) {
-        Minecraft.getInstance().setScreen(new SpawnBoxScreen(spawnBoxBlockEntity));
+        Minecraft.getInstance().setScreenAndShow(new SpawnBoxScreen(spawnBoxBlockEntity));
     }
 
     private void save() {
         if (this.sendToServer()) {
-            this.minecraft.setScreen(null);
+            this.minecraft.setScreenAndShow(null);
         }
     }
 
     private void onCancel() {
-        this.minecraft.setScreen(null);
+        this.minecraft.setScreenAndShow(null);
     }
 
     @Override

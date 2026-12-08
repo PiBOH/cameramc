@@ -130,7 +130,7 @@ public class MediaButton {
         String finalUrl = getLink(url);
         Button.OnPress onPress = op -> ConfirmLinkScreen.confirmLinkNow(parent, finalUrl);
 
-        var button = new SpriteIconButton.Builder(CommonComponents.EMPTY, onPress, true)
+        var button = SpriteIconButton.builder(CommonComponents.EMPTY, onPress, true)
                 .sprite(texture, iconW, iconH)
                 .size(iconW + 6, iconH + 6)
                 .build();

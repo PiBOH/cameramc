@@ -34,7 +34,7 @@
     "${mod_id}-common.mixins.json"
   ],
   "depends": {
-    "fabric-api": ">=0.155.2+26.1.2",
+    "fabric-api": ">=0.161.1+26.2",
     "minecraft": "=${minecraft_version}"
   },
   "custom": {

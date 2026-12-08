@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Projection;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -150,7 +151,7 @@ public class DynamicTextureRenderer {
         drawAsInGUI(tex, (pose, collector) -> {
             ItemStackRenderState itemState = new ItemStackRenderState();
             mc.getItemModelResolver().updateForTopItem(itemState, stack, ItemDisplayContext.GUI, mc.level, mc.player, 0);
-            mc.gameRenderer.getLighting().setupFor(itemState.usesBlockLight() ?
+            mc.gameRenderer.lighting().setupFor(itemState.usesBlockLight() ?
                     Lighting.Entry.ITEMS_3D : Lighting.Entry.ITEMS_FLAT);
 
             pose.translate(GUI_BOX / 2, GUI_BOX / 2, 0);
@@ -182,13 +183,12 @@ public class DynamicTextureRenderer {
         RenderSystem.backupProjectionMatrix();
         PROJECTION.setupOrtho(-1000, 1000, GUI_BOX, GUI_BOX, true);
         RenderSystem.setProjectionMatrix(projectionBuffer.getBuffer(PROJECTION), ProjectionType.ORTHOGRAPHIC);
-        mc.gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D);
+        mc.gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_3D);
 
-        FeatureRenderDispatcher dispatcher = mc.gameRenderer.getFeatureRenderDispatcher();
+        SubmitNodeStorage storage = new SubmitNodeStorage();
         try {
-            drawFunction.accept(new PoseStack(), dispatcher.getSubmitNodeStorage());
-            dispatcher.renderAllFeatures();
-            mc.renderBuffers().bufferSource().endBatch();
+            drawFunction.accept(new PoseStack(), storage);
+            mc.gameRenderer.featureRenderDispatcher().renderAllFeatures(storage);
         } finally {
             RenderSystem.restoreProjectionMatrix();
             RenderSystem.outputColorTextureOverride = oldColor;

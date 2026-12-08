@@ -207,6 +207,11 @@ public class FakeServerLevel extends ServerLevel {
     }
 
     public static class ReadOlyServerLevelData implements ServerLevelData {
+        @Override
+        public void setAllowCommands(boolean allowCommands) {
+            wrapped.setAllowCommands(allowCommands);
+        }
+
         public final String name;
         public final ServerLevelData wrapped;
 

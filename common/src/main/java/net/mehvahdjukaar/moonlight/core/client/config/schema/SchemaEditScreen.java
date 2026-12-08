@@ -56,14 +56,14 @@ public class SchemaEditScreen extends ConfigPageScreen {
         JsonElement currentJson = encode(codec, current);
         JsonElement defaultJson = encode(codec, option.defaultValue());
         SchemaForm form = SchemaForm.build(option.title(), codec.schema(), currentJson, defaultJson);
-        FormEdit edit = new FormEdit(ConfigEditSession.scratch(Minecraft.getInstance().screen), form.editedValue(), codec,
+        FormEdit edit = new FormEdit(ConfigEditSession.scratch(Minecraft.getInstance().gui.screen()), form.editedValue(), codec,
                 putInto(outerSession, option, onChange));
         return new SchemaEditScreen(form.rootPage(), null, edit);
     }
 
     public static Screen create(ConfigOption.ListOption option, ConfigEditSession outerSession, Runnable onChange) {
         SchemaCategory.ListEntries page = SchemaForm.listOptionEntries(option, outerSession.valueOrPendingValue(option));
-        FormEdit edit = new FormEdit(ConfigEditSession.scratch(Minecraft.getInstance().screen), page, Codec.STRING.listOf(),
+        FormEdit edit = new FormEdit(ConfigEditSession.scratch(Minecraft.getInstance().gui.screen()), page, Codec.STRING.listOf(),
                 putInto(outerSession, option, onChange));
         return new SchemaEditScreen(page, null, edit);
     }
@@ -100,7 +100,7 @@ public class SchemaEditScreen extends ConfigPageScreen {
 
     @Override
     public void openCategory(ConfigCategory cat) {
-        this.minecraft.setScreen(new SchemaEditScreen(cat, this, edit));
+        this.minecraft.setScreenAndShow(new SchemaEditScreen(cat, this, edit));
     }
 
     @Override
@@ -192,7 +192,7 @@ public class SchemaEditScreen extends ConfigPageScreen {
         var value = result.result();
         if (value.isPresent()) {
             edit.onDone.accept(value.get());
-            this.minecraft.setScreen(edit.session.returnScreen());
+            this.minecraft.setScreenAndShow(edit.session.returnScreen());
         } else {
             this.error = Component.translatable("gui.moonlight.config.schema_invalid",
                     result.error().map(DataResult.Error::message).orElse(""));
@@ -201,7 +201,7 @@ public class SchemaEditScreen extends ConfigPageScreen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(isRoot() ? edit.session.returnScreen() : parentPage);
+        this.minecraft.setScreenAndShow(isRoot() ? edit.session.returnScreen() : parentPage);
     }
 
     @Override

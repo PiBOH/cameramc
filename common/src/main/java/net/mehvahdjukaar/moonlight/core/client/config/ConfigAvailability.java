@@ -29,7 +29,7 @@ enum ConfigAvailability {
     static ConfigAvailability of(ModConfigHolder holder) {
         if (!holder.isLoaded()) return NOT_IN_WORLD;
         Minecraft mc = Minecraft.getInstance();
-        if (holder.isSynced() && mc.getCurrentServer() != null && !mc.isSingleplayer()) return SERVER_CONTROLLED;
+        if (holder.isSynced() && mc.getCurrentServer() != null && !mc.isLocalServer()) return SERVER_CONTROLLED;
         return EDITABLE;
     }
 }

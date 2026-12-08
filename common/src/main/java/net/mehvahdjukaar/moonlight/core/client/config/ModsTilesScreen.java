@@ -114,7 +114,7 @@ public class ModsTilesScreen extends Screen {
                 : ModsTilesScreen.configScreenFor(modId, null, null);
         if (screen == null) return false;
         Minecraft mc = Minecraft.getInstance();
-        mc.schedule(() -> mc.setScreen(screen));
+        mc.schedule(() -> mc.setScreenAndShow(screen));
         return true;
     }
 
@@ -166,7 +166,7 @@ public class ModsTilesScreen extends Screen {
 
         this.addRenderableWidget(new IconButton(this.width / 2 - 154, this.height - 28, 140, 20,
                 Component.translatable("gui.moonlight.config.discover_mods"), MoonlightIcons.DISCOVER_MODS,
-                b -> this.minecraft.setScreen(new DiscoverModsScreen(this))));
+                b -> this.minecraft.setScreenAndShow(new DiscoverModsScreen(this))));
         IconButton openFolder = new IconButton(this.width / 2 - 10, this.height - 28, 20, 20,
                 CommonComponents.EMPTY, MoonlightIcons.FOLDER, b -> openConfigFolder());
         openFolder.setTooltip(Tooltip.create(Component.translatable("gui.moonlight.config.open_folder")));
@@ -348,7 +348,7 @@ public class ModsTilesScreen extends Screen {
                     Screen s = configScreenFor(modId, this, background);
                     if (s != null) {
                         GuiHelper.playClickSound();
-                        this.minecraft.setScreen(s);
+                        this.minecraft.setScreenAndShow(s);
                         return true;
                     }
                 }
@@ -359,7 +359,7 @@ public class ModsTilesScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent);
+        this.minecraft.setScreenAndShow(parent);
     }
 
 }

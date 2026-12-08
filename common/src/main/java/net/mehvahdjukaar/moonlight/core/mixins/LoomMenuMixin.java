@@ -14,7 +14,7 @@ public abstract class LoomMenuMixin {
     @ModifyExpressionValue(method = "quickMoveStack", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", ordinal = 0))
     private Item moonlight$shiftClickCustomBanners(Item original) {
-        if (original instanceof ILoomItem) return Items.WHITE_BANNER;
+        if (original instanceof ILoomItem) return Items.BANNER.white();
         return original;
     }
 }

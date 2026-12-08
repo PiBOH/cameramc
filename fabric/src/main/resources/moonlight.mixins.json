@@ -24,7 +24,6 @@
     "PackRepositoryAccessor",
     "PistonStructureResolverMixin",
     "PoiTypeAccessor",
-    "RegistryMixin",
     "ServerPackSourceMixin"
   ],
   "injectors": {

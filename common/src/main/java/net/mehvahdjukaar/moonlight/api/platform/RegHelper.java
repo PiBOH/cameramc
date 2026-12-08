@@ -16,7 +16,7 @@ import net.mehvahdjukaar.moonlight.api.util.DispenserHelper;
 import net.mehvahdjukaar.moonlight.core.MoonlightClient;
 import net.mehvahdjukaar.moonlight.core.misc.AttachmentBuilderImpl;
 import net.mehvahdjukaar.moonlight.core.pack.DynamicResourcesInternals;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -67,7 +67,7 @@ import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.block.WeatheringCopperBlocks;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -229,8 +229,8 @@ public class RegHelper {
         return register(name, () -> pieceType, Registries.STRUCTURE_PIECE);
     }
 
-    public static <T extends StructureProcessor> RegSupplier<StructureProcessorType<T>> registerStructureProcessor(Identifier name, MapCodec<T> codec) {
-        return register(name, () -> () -> codec, Registries.STRUCTURE_PROCESSOR);
+    public static <T extends StructureProcessor> RegSupplier<MapCodec<T>> registerStructureProcessor(Identifier name, MapCodec<T> codec) {
+        return register(name, () -> codec, Registries.STRUCTURE_PROCESSOR);
     }
 
     public static <T extends StructurePlacement> RegSupplier<StructurePlacementType<T>> registerStructurePlacementType(Identifier name, MapCodec<T> codec) {
@@ -781,14 +781,11 @@ public class RegHelper {
         return map;
     }
 
-    //same order as the WeatheringCopperBlocks record
+    //same order as the WeatheringCopperCollection states
     private static final List<String> COPPER_PREFIXES = List.of("", "exposed_", "weathered_", "oxidized_",
             "waxed_", "waxed_exposed_", "waxed_weathered_", "waxed_oxidized_");
-    private static final List<Function<WeatheringCopperBlocks, Block>> COPPER_GETTERS = List.of(
-            WeatheringCopperBlocks::unaffected, WeatheringCopperBlocks::exposed, WeatheringCopperBlocks::weathered, WeatheringCopperBlocks::oxidized,
-            WeatheringCopperBlocks::waxed, WeatheringCopperBlocks::waxedExposed, WeatheringCopperBlocks::waxedWeathered, WeatheringCopperBlocks::waxedOxidized);
 
-    public static Supplier<WeatheringCopperBlocks> registerWeatheringCopperBlocks(
+    public static Supplier<WeatheringCopperCollection<Block>> registerWeatheringCopperBlocks(
             Identifier baseName, Function<BlockBehaviour.Properties, ? extends Block> waxedFactory,
             BiFunction<WeatheringCopper.WeatherState, BlockBehaviour.Properties, ? extends Block> weatheringFactory,
             Function<WeatheringCopper.WeatherState, BlockBehaviour.Properties> propertiesByState) {
@@ -802,11 +799,12 @@ public class RegHelper {
                     waxedFactory, () -> propertiesByState.apply(state)));
         }
 
-        return Suppliers.memoize(() -> new WeatheringCopperBlocks(blocks.get(0).get(), blocks.get(1).get(), blocks.get(2).get(), blocks.get(3).get(),
-                blocks.get(4).get(), blocks.get(5).get(), blocks.get(6).get(), blocks.get(7).get()));
+        return Suppliers.memoize(() -> new WeatheringCopperCollection<>(
+                new WeatheringCopperCollection.ByState<>(blocks.get(0).get(), blocks.get(1).get(), blocks.get(2).get(), blocks.get(3).get()),
+                new WeatheringCopperCollection.ByState<>(blocks.get(4).get(), blocks.get(5).get(), blocks.get(6).get(), blocks.get(7).get())));
     }
 
-    public static Supplier<WeatheringCopperBlocks> registerWeatheringCopperBlocksWithItems(
+    public static Supplier<WeatheringCopperCollection<Block>> registerWeatheringCopperBlocksWithItems(
             Identifier baseName, Function<BlockBehaviour.Properties, ? extends Block> waxedFactory,
             BiFunction<WeatheringCopper.WeatherState, BlockBehaviour.Properties, ? extends Block> weatheringFactory,
             Function<WeatheringCopper.WeatherState, BlockBehaviour.Properties> propertiesByState) {
@@ -815,15 +813,17 @@ public class RegHelper {
         return blocks;
     }
 
-    public static Supplier<WeatheringCopperItems> registerWeatheringCopperItems(
-            Identifier baseName, BiFunction<Function<WeatheringCopperBlocks, Block>, Item.Properties, ? extends Item> factory) {
+    public static Supplier<WeatheringCopperCollection<Item>> registerWeatheringCopperItems(
+            Identifier baseName, BiFunction<Function<WeatheringCopperCollection<Block>, Block>, Item.Properties, ? extends Item> factory) {
         List<Supplier<? extends Item>> items = new ArrayList<>();
         for (int i = 0; i < 8; i++) {
-            var g = COPPER_GETTERS.get(i);
-            items.add(registerBlockItem(baseName.withPrefix(COPPER_PREFIXES.get(i)), p -> factory.apply(g, p), new Item.Properties()));
+            final int index = i;
+            items.add(registerBlockItem(baseName.withPrefix(COPPER_PREFIXES.get(i)),
+                    p -> factory.apply(collection -> collection.asList().get(index), p), new Item.Properties()));
         }
-        return Suppliers.memoize(() -> new WeatheringCopperItems(items.get(0).get(), items.get(1).get(), items.get(2).get(), items.get(3).get(),
-                items.get(4).get(), items.get(5).get(), items.get(6).get(), items.get(7).get()));
+        return Suppliers.memoize(() -> new WeatheringCopperCollection<>(
+                new WeatheringCopperCollection.ByState<>(items.get(0).get(), items.get(1).get(), items.get(2).get(), items.get(3).get()),
+                new WeatheringCopperCollection.ByState<>(items.get(4).get(), items.get(5).get(), items.get(6).get(), items.get(7).get())));
     }
 
     public interface LootInjectEvent {

@@ -11,7 +11,7 @@ import java.util.Objects;
 public final class ConfigGuiColors {
 
     public static int chat(ChatFormatting color) {
-        return ARGB.opaque(Objects.requireNonNull(color.getColor()));
+        return ARGB.opaque(Objects.requireNonNull(net.minecraft.network.chat.TextColor.fromLegacyFormat(color)).getValue());
     }
 
     public static final int PANEL_BG = 0xFF101010; // popups, description bands

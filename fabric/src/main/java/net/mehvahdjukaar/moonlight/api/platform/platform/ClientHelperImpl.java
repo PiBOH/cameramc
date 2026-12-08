@@ -37,7 +37,6 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidRenderer;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -423,8 +422,8 @@ public class ClientHelperImpl {
         MoonlightFabricClient.addClientTask(() -> eventListener.accept(new ClientHelper.PictureInPictureEvent() {
             @Override
             public <T extends PictureInPictureRenderState> void register(
-                    Class<T> stateClass, Function<MultiBufferSource.BufferSource, PictureInPictureRenderer<T>> factory) {
-                PictureInPictureRendererRegistry.register(context -> factory.apply(context.bufferSource()));
+                    Class<T> stateClass, Supplier<PictureInPictureRenderer<T>> factory) {
+                PictureInPictureRendererRegistry.register(context -> factory.get());
             }
         }));
     }

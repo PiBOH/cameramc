@@ -32,6 +32,4 @@ dependencies {
     modCompileOnly ("dev.onyxstudios.cardinal-components-api:cardinal-components-item:${cca_version}")
     modCompileOnly ("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cca_version}")
 
-    modRuntimeOnly("maven.modrinth:nekomas-fixed:0.5.2-26.1.2")
-
 }

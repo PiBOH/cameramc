@@ -43,18 +43,9 @@ transitive-accessible method net/minecraft/client/renderer/ItemInHandRenderer ap
 transitive-accessible method net/minecraft/client/renderer/ItemInHandRenderer applyItemArmAttackTransform (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
 
 #lighting
-accessible field com/mojang/blaze3d/platform/Lighting DIFFUSE_LIGHT_0 Lorg/joml/Vector3f;
-mutable field com/mojang/blaze3d/platform/Lighting DIFFUSE_LIGHT_0 Lorg/joml/Vector3f;
-accessible field com/mojang/blaze3d/platform/Lighting DIFFUSE_LIGHT_1 Lorg/joml/Vector3f;
-mutable field com/mojang/blaze3d/platform/Lighting DIFFUSE_LIGHT_1 Lorg/joml/Vector3f;
 
-accessible field com/mojang/blaze3d/platform/Lighting NETHER_DIFFUSE_LIGHT_0 Lorg/joml/Vector3f;
-mutable field com/mojang/blaze3d/platform/Lighting NETHER_DIFFUSE_LIGHT_0 Lorg/joml/Vector3f;
-accessible field com/mojang/blaze3d/platform/Lighting NETHER_DIFFUSE_LIGHT_1 Lorg/joml/Vector3f;
-mutable field com/mojang/blaze3d/platform/Lighting NETHER_DIFFUSE_LIGHT_1 Lorg/joml/Vector3f;
 
 #gui light directions are baked in the lighting ubo, shade fix has to push them again
-accessible method com/mojang/blaze3d/platform/Lighting updateBuffer (Lcom/mojang/blaze3d/platform/Lighting$Entry;Lorg/joml/Vector3f;Lorg/joml/Vector3f;)V
 transitive-accessible method net/minecraft/world/level/block/state/properties/BlockSetType register (Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 transitive-accessible method net/minecraft/world/level/block/state/properties/WoodType register (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
 
@@ -151,7 +142,6 @@ accessible field net/minecraft/client/gui/components/AbstractSelectionList INWOR
 
 #render pipelines for our mipmapped/additive render types
 accessible field net/minecraft/client/renderer/RenderPipelines TEXT_SNIPPET Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
-accessible field net/minecraft/client/renderer/RenderPipelines FOG_SNIPPET Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
 accessible field net/minecraft/client/renderer/RenderPipelines PARTICLE_SNIPPET Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
 accessible method net/minecraft/client/renderer/rendertype/RenderType create (Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType;
 

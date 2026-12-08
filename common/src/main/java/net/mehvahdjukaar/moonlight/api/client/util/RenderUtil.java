@@ -60,7 +60,7 @@ public class RenderUtil {
             renderState.cardinalLighting = level.cardinalLighting();
             renderState.lightEngine = level.getLightEngine();
         }
-        collector.submitMovingBlock(poseStack, renderState);
+        collector.submitMovingBlock(poseStack, renderState, 0);
     }
 
     public static BlockStateModel getBlockModel(BlockState state) {
@@ -79,7 +79,7 @@ public class RenderUtil {
                                         int light, int overlay) {
         List<BlockStateModelPart> parts = new ArrayList<>();
         ClientHelper.collectModelParts(model, level, pos, state, random, parts);
-        RenderType renderType = cutout ? Sheets.cutoutBlockSheet() : Sheets.translucentBlockSheet();
+        RenderType renderType = cutout ? Sheets.cutoutBlockItemSheet() : Sheets.translucentBlockItemSheet();
         collector.submitBlockModel(poseStack, renderType, parts, NO_TINTS, light, overlay, 0);
     }
 

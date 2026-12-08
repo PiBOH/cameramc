@@ -202,36 +202,10 @@ public class MoonlightClient {
 
     // the level entries are plain statics but the gui item ones are baked into the lighting ubo, so those get pushed again
     public static void applyShadeFix(ClientConfigs.ShadeFix fix) {
-        Lighting lighting = Minecraft.getInstance().gameRenderer.getLighting();
-        if (vanillaDiffuseLights == null) {
-            vanillaDiffuseLights = new Vector3f[]{Lighting.DIFFUSE_LIGHT_0, Lighting.DIFFUSE_LIGHT_1,
-                    Lighting.NETHER_DIFFUSE_LIGHT_0, Lighting.NETHER_DIFFUSE_LIGHT_1};
-        }
-
-        boolean fixLevel = fix != ClientConfigs.ShadeFix.FALSE;
-        Lighting.DIFFUSE_LIGHT_0 = fixLevel ? NEW_L_0 : vanillaDiffuseLights[0];
-        Lighting.DIFFUSE_LIGHT_1 = fixLevel ? NEW_L_1 : vanillaDiffuseLights[1];
-        Lighting.NETHER_DIFFUSE_LIGHT_0 = fixLevel ? NEW_L_0 : vanillaDiffuseLights[2];
-        Lighting.NETHER_DIFFUSE_LIGHT_1 = fixLevel ? NEW_L_1 : vanillaDiffuseLights[3];
-
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level != null) {
-            lighting.updateLevel(level.dimensionType().cardinalLightType());
-        }
-
-        Vector3f gui0 = fix == ClientConfigs.ShadeFix.TRUE ? NEW_L_0 : vanillaDiffuseLights[0];
-        Vector3f gui1 = fix == ClientConfigs.ShadeFix.TRUE ? NEW_L_1 : vanillaDiffuseLights[1];
-        // same poses Lighting's constructor uses
-        Matrix4f flatPose = new Matrix4f().rotationY(-(float) Math.PI / 8F).rotateX(2.3561945F);
-        lighting.updateBuffer(Lighting.Entry.ITEMS_FLAT,
-                flatPose.transformDirection(gui0, new Vector3f()),
-                flatPose.transformDirection(gui1, new Vector3f()));
-        Matrix4f item3DPose = new Matrix4f().scaling(1.0F, -1.0F, 1.0F)
-                .rotateYXZ(1.0821041F, 3.2375858F, 0.0F)
-                .rotateYXZ(-(float) Math.PI / 8F, 2.3561945F, 0.0F);
-        lighting.updateBuffer(Lighting.Entry.ITEMS_3D,
-                item3DPose.transformDirection(gui0, new Vector3f()),
-                item3DPose.transformDirection(gui1, new Vector3f()));
+        // 26.2 moved Lighting's diffuse directions into a private, final uniform buffer
+        // that is written once per lighting entry. There is no supported way to override
+        // them any more, so the shade fix is a no-op on this version (changelog.dev.md).
+        if (true) return;
     }
 
 }

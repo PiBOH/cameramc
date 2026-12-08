@@ -73,6 +73,6 @@ public class PostShadersHelper {
     public static void processScreenEffects(GraphicsResourceAllocator resourcePool) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        SCREEN.process(mc.getMainRenderTarget(), resourcePool);
+        SCREEN.process(mc.gameRenderer.mainRenderTarget(), resourcePool);
     }
 }

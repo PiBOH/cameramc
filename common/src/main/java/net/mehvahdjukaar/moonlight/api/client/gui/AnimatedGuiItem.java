@@ -10,12 +10,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
@@ -59,8 +58,8 @@ public final class AnimatedGuiItem {
 
     public static class Renderer extends PictureInPictureRenderer<State> {
 
-        public Renderer(MultiBufferSource.BufferSource bufferSource) {
-            super(bufferSource);
+        public Renderer() {
+            super();
         }
 
         @Override
@@ -79,7 +78,7 @@ public final class AnimatedGuiItem {
         }
 
         @Override
-        protected void renderToTexture(State state, PoseStack poseStack) {
+        protected void renderToTexture(State state, PoseStack poseStack, SubmitNodeCollector collector) {
             Minecraft mc = Minecraft.getInstance();
             ItemStackRenderState itemState = new ItemStackRenderState();
             mc.getItemModelResolver().updateForTopItem(itemState, state.stack(), ItemDisplayContext.GUI,
@@ -98,13 +97,11 @@ public final class AnimatedGuiItem {
             }
 
             poseStack.scale(s, -s, -s);
-            Lighting lighting = mc.gameRenderer.getLighting();
+            Lighting lighting = mc.gameRenderer.lighting();
             lighting.setupFor(blockModel ? Lighting.Entry.ITEMS_3D : Lighting.Entry.ITEMS_FLAT);
 
-            FeatureRenderDispatcher dispatcher = mc.gameRenderer.getFeatureRenderDispatcher();
-            itemState.submit(poseStack, dispatcher.getSubmitNodeStorage(), LightCoordsUtil.FULL_BRIGHT,
+            itemState.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT,
                     OverlayTexture.NO_OVERLAY, 0);
-            dispatcher.renderAllFeatures();
         }
 
         @Override

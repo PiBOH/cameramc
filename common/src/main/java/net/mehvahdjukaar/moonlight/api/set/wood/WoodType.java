@@ -15,6 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BoatItem;
@@ -148,9 +149,9 @@ public class WoodType extends BlockType {
         var v = toVanillaBoat();
         if (v != null) return v;
         if (this.isBambooLike()) {
-            return EntityType.BAMBOO_RAFT;
+            return EntityTypes.BAMBOO_RAFT;
         }
-        return EntityType.OAK_BOAT;
+        return EntityTypes.OAK_BOAT;
     }
 
     /**

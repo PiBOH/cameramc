@@ -73,7 +73,7 @@ public abstract class DynamicRenderedBlockTile extends BlockEntity implements IE
 
     protected boolean getFancyDistance(Vec3 cameraPos) {
         if (LOD.isScoping()) return true;
-        return cameraPos.distanceToSqr(this.getBlockPos().getCenter()) <= LOD.NEAR_DIST;
+        return cameraPos.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(this.getBlockPos())) <= LOD.NEAR_DIST;
     }
 
 }

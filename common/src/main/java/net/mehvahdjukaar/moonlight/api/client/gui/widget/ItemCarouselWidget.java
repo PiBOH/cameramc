@@ -93,7 +93,7 @@ public class ItemCarouselWidget extends AbstractWidget {
         for (Map.Entry<ResourceKey<Item>, Item> e : BuiltInRegistries.ITEM.entrySet()) {
             if (!e.getKey().identifier().getNamespace().equals(modId)) continue;
             Item item = e.getValue();
-            if (!item.isEnabled(features) || !I18n.exists(item.getDescriptionId())) continue;
+            if (!item.isEnabled(features) || !net.minecraft.locale.Language.getInstance().has(item.getDescriptionId())) continue;
             ItemStack stack = Utils.displayStack(item);
             if (stack.isEmpty() || hasNoModel(stack)) continue;
             found.add(stack);

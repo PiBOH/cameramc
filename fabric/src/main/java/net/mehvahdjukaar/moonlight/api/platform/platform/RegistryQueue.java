@@ -6,6 +6,7 @@ import net.mehvahdjukaar.moonlight.api.misc.Registrator;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.minecraft.core.*;
+import net.minecraft.core.Holder.Kind;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -64,18 +65,15 @@ public class RegistryQueue<T> {
         }
 
 
-        @Override
-        public T get() {
+            public T get() {
             return value();
         }
 
-        @Override
-        public Identifier getId() {
+            public Identifier getId() {
             return id.identifier();
         }
 
-        @Override
-        public ResourceKey<T> getKey() {
+            public ResourceKey<T> getKey() {
             return id;
         }
 
@@ -97,8 +95,7 @@ public class RegistryQueue<T> {
             registryKey = null;
         }
 
-        @Override
-        public T value() {
+            public T value() {
             initialize(true);
             if (this.holder == null) {
                 if (this.valueBeingRegistered != null) return this.valueBeingRegistered;
@@ -108,86 +105,71 @@ public class RegistryQueue<T> {
             return (T) this.holder.value();
         }
 
-        @Override
-        public boolean isBound() {
+            public boolean isBound() {
             initialize(false);
             return this.holder != null && this.holder.isBound();
         }
 
-        @Override
-        public boolean is(Identifier location) {
+            public boolean is(Identifier location) {
             return this.id.identifier().equals(location);
         }
 
-        @Override
-        public boolean is(ResourceKey<T> resourceKey) {
+            public boolean is(ResourceKey<T> resourceKey) {
             return resourceKey == this.id;
         }
 
-        @Override
-        public boolean is(Predicate<ResourceKey<T>> predicate) {
+            public boolean is(Predicate<ResourceKey<T>> predicate) {
             return predicate.test(this.id);
         }
 
-        @Override
-        public boolean is(TagKey<T> tagKey) {
+            public boolean is(TagKey<T> tagKey) {
             initialize(false);
             return this.holder != null && this.holder.is(tagKey);
         }
 
-        @Override
-        public boolean is(Holder<T> holder) {
+            public boolean is(Holder<T> holder) {
             initialize(false);
             return this.holder != null && this.holder.is(holder);
         }
 
-        @Override
-        public Stream<TagKey<T>> tags() {
+            public Stream<TagKey<T>> tags() {
             initialize(false);
             return this.holder != null ? this.holder.tags() : Stream.empty();
         }
 
-        @Override
-        public Either<ResourceKey<T>, T> unwrap() {
+            public Either<ResourceKey<T>, T> unwrap() {
             return Either.left(this.id);
         }
 
-        @Override
-        public Optional<ResourceKey<T>> unwrapKey() {
+            public Optional<ResourceKey<T>> unwrapKey() {
             return Optional.of(this.id);
         }
 
-        @Override
-        public Kind kind() {
+            public Kind kind() {
             return Kind.REFERENCE;
         }
 
-        @Override
-        public boolean canSerializeIn(HolderOwner<T> owner) {
+            public boolean canSerializeIn(HolderOwner<T> owner) {
             initialize(false);
             return this.holder != null && this.holder.canSerializeIn(owner);
         }
 
-        @Override
-        public boolean areComponentsBound() {
+            public boolean areComponentsBound() {
             initialize(false);
             return this.holder != null && this.holder.areComponentsBound();
         }
 
-        @Override
-        public DataComponentMap components() {
+            public DataComponentMap components() {
             initialize(true);
             return this.holder.components();
         }
 
-        @Override
-        public boolean equals(Object obj) {
+            public boolean equals(Object obj) {
             if (this == obj) return true;
             return obj instanceof Holder<?> h && h.kind() == Kind.REFERENCE && h.is((ResourceKey) this.id);
         }
 
-        @Override
-        public int hashCode() {
+            public int hashCode() {
             //very hacky could cause issues
             if (this.holder == null) {
                 return this.id.hashCode();
@@ -195,20 +177,14 @@ public class RegistryQueue<T> {
             return this.holder.hashCode();
         }
 
-        @Override
-        public String toString() {
+            public String toString() {
             return String.format(Locale.ENGLISH, "RegistryHolderSupplier{%s}", this.id);
         }
 
         public Holder<T> getDelegate() {
             initialize(false);
             var h = this.holder;
-            if (h instanceof RegistryQueue.RegEntryHolder<?> ro) {
-                return (Holder<T>) ro.getDelegate();
-            } else if (h != null) {
-                return h;
-            }
-            return this;
+            return h != null ? h : Holder.direct(this.value());
         }
     }
 }

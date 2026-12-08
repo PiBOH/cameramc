@@ -54,7 +54,7 @@ public class FallingBlockRendererGeneric<T extends FallingBlockEntity> extends E
                        CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(-0.5, 0, -0.5);
-        collector.submitMovingBlock(poseStack, state.movingBlockRenderState);
+        collector.submitMovingBlock(poseStack, state.movingBlockRenderState, 0);
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
     }

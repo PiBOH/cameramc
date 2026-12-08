@@ -33,11 +33,11 @@ public final class LOD {
 
     public static LOD at(BlockPos objPos) {
         Minecraft mc = Minecraft.getInstance();
-        return LOD.at(mc.gameRenderer.getMainCamera(), objPos.getCenter());
+        return LOD.at(mc.gameRenderer.mainCamera(), net.minecraft.world.phys.Vec3.atCenterOf(objPos));
     }
 
     public static LOD at(Camera camera, BlockPos objPos) {
-        return LOD.at(camera, objPos.getCenter());
+        return LOD.at(camera, net.minecraft.world.phys.Vec3.atCenterOf(objPos));
     }
 
     public static LOD at(Camera camera, Vec3 objCenter) {

@@ -108,8 +108,8 @@ public final class ConfigControllers {
                         s.put(o, c);
                         onChange.run();
                     },
-                    currentColor -> Minecraft.getInstance().setScreen(
-                            new ColorPickerScreen(currentColor, o.hasAlpha, Minecraft.getInstance().screen, picked -> {
+                    currentColor -> Minecraft.getInstance().setScreenAndShow(
+                            new ColorPickerScreen(currentColor, o.hasAlpha, Minecraft.getInstance().gui.screen(), picked -> {
                                 s.put(o, picked);
                                 onChange.run();
                             })));
@@ -222,7 +222,7 @@ public final class ConfigControllers {
 
         Factory<ConfigOption.ListOption> listFactory = (o, s, onChange, w) -> {
             IconButton button = new IconButton(0, 0, w, CONTROL_HEIGHT, listLabel(s.valueOrPendingValue(o)), MoonlightIcons.EDIT, b ->
-                    Minecraft.getInstance().setScreen(SchemaEditScreen.create(o, s, onChange)));
+                    Minecraft.getInstance().setScreenAndShow(SchemaEditScreen.create(o, s, onChange)));
             return new ConfigControl<List<String>>(button, list -> button.setMessage(listLabel(list)));
         };
         register(ConfigOption.ListOption.class, listFactory);
@@ -231,7 +231,7 @@ public final class ConfigControllers {
         register(ConfigOption.JsonOption.class, (o, s, onChange, w) -> {
             Button button = new IconButton(0, 0, w, CONTROL_HEIGHT,
                     Component.translatable("gui.moonlight.config.edit"), MoonlightIcons.EDIT, b ->
-                    Minecraft.getInstance().setScreen(new JsonEditScreen(o.title(), o.description(), s.valueOrPendingValue(o), Minecraft.getInstance().screen, edited -> {
+                    Minecraft.getInstance().setScreenAndShow(new JsonEditScreen(o.title(), o.description(), s.valueOrPendingValue(o), Minecraft.getInstance().gui.screen(), edited -> {
                         s.put(o, edited);
                         onChange.run();
                     })));
@@ -245,7 +245,7 @@ public final class ConfigControllers {
         register(schemaClass, (o, s, onChange, w) -> {
             Button button = new IconButton(0, 0, w, CONTROL_HEIGHT,
                     Component.translatable("gui.moonlight.config.edit"), MoonlightIcons.EDIT, b ->
-                    Minecraft.getInstance().setScreen(SchemaEditScreen.create(o, s, onChange)));
+                    Minecraft.getInstance().setScreenAndShow(SchemaEditScreen.create(o, s, onChange)));
             return new ConfigControl<>(button, v -> {
             });
         });

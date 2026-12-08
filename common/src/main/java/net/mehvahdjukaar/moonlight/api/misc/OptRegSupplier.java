@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import com.mojang.datafixers.util.Either;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Holder.Kind;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.HolderOwner;
 import net.minecraft.core.Registry;
@@ -57,12 +58,10 @@ public class OptRegSupplier<A> implements RegSupplier<A> {
     }
 
     @Nullable
-    @Override
     public A value() {
         return this.get();
     }
 
-    @Override
     public boolean isBound() {
         if (isPresent()) {
             return holderSupplier.get().isBound();
@@ -70,34 +69,28 @@ public class OptRegSupplier<A> implements RegSupplier<A> {
         return false;
     }
 
-    @Override
     public boolean is(Identifier location) {
         return this.id.equals(location);
     }
 
-    @Override
     public boolean is(ResourceKey<A> resourceKey) {
         return this.key.equals(resourceKey);
     }
 
-    @Override
     public boolean is(Predicate<ResourceKey<A>> predicate) {
         return predicate.test(this.key);
     }
 
-    @Override
     public boolean is(TagKey<A> tag) {
         Holder<A> h = holderSupplier.get();
         return h != null && h.is(tag);
     }
 
-    @Override
     public boolean is(Holder<A> holder) {
         Holder<A> h = holderSupplier.get();
         return h != null && h.equals(holder);
     }
 
-    @Override
     public Stream<TagKey<A>> tags() {
         Holder<A> h = holderSupplier.get();
         if (h != null) {
@@ -106,17 +99,14 @@ public class OptRegSupplier<A> implements RegSupplier<A> {
         return Stream.empty();
     }
 
-    @Override
     public Either<ResourceKey<A>, A> unwrap() {
         return Either.right(this.get());
     }
 
-    @Override
     public Optional<ResourceKey<A>> unwrapKey() {
         return Optional.ofNullable(this.key);
     }
 
-    @Override
     public Kind kind() {
         if (isPresent()) {
             return holderSupplier.get().kind();
@@ -124,19 +114,16 @@ public class OptRegSupplier<A> implements RegSupplier<A> {
         return Kind.DIRECT;
     }
 
-    @Override
     public boolean areComponentsBound() {
         Holder<A> h = holderSupplier.get();
         return h != null && h.areComponentsBound();
     }
 
-    @Override
     public DataComponentMap components() {
         Holder<A> h = holderSupplier.get();
         return h != null ? h.components() : DataComponentMap.EMPTY;
     }
 
-    @Override
     public boolean canSerializeIn(HolderOwner<A> owner) {
         if (isPresent()) {
             return holderSupplier.get().canSerializeIn(owner);
@@ -156,18 +143,15 @@ public class OptRegSupplier<A> implements RegSupplier<A> {
     }
 
     @Nullable
-    @Override
     public A get() {
         return supp.get();
     }
 
-    @Override
     public Identifier getId() {
         return id;
     }
 
     @Nullable
-    @Override
     public ResourceKey<A> getKey() {
         return key;
     }

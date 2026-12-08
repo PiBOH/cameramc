@@ -11,7 +11,7 @@ import java.util.function.Supplier;
  * Supplier of a builtin registry. for the others use HolderRef or OptHolderRef
  */
 // maybe implement holder here
-public interface RegSupplier<T> extends Supplier<T>, Holder<T> {
+public interface RegSupplier<T> extends Supplier<T> {
 
     @Override
     T get();

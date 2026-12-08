@@ -31,7 +31,7 @@ public abstract class AnchoredPopup implements Popup {
     }
 
     public void open() {
-        if (Minecraft.getInstance().screen instanceof PopupHost host) {
+        if (Minecraft.getInstance().gui.screen() instanceof PopupHost host) {
             this.layer = host.getOverlayLayer();
             onOpened();
             this.layer.open(this);
