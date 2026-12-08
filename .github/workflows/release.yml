@@ -1,16 +1,13 @@
 name: release
 
-# Builds every version branch and stores the jars on the `releases` branch as
-# releases/<mod version>/vista-<mod version>+<minecraft>.jar.
-# Nothing is published anywhere else: the repository is private and the
-# upstream license forbids public distribution.
+# Builds every version branch and stores the result on the `releases` branch as
+# releases/<minecraft target>/: the Vista jar of that target together with the
+# dependencies it needs at runtime (Moonlight, codecui), so one folder is a
+# complete, working install for that Minecraft version.
+# Nothing is published anywhere else: the upstream license forbids public
+# distribution.
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Release folder on the releases branch, e.g. 6.0.0'
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -31,7 +28,7 @@ jobs:
           set -euo pipefail
           branches=$(git ls-remote --heads origin \
             | awk '{print $2}' | sed 's#refs/heads/##' \
-            | grep -E '^(1\.21\.[0-9]+|26\.[0-9]+)$' | sort -V | paste -sd, -)
+            | grep -E '^(1\.21\.[0-9]+x?|26\.[0-9]+)$' | sort -V | paste -sd, -)
           if [ -z "$branches" ]; then
             echo "::error::no version branches found (expected names like 1.21.11 or 26.2)"
             exit 1
@@ -70,6 +67,7 @@ jobs:
       # Moonlight is not on any public maven: build the branch that publishes the
       # version this branch pins, into .ignore/maven, before Vista.
       - name: Publish Moonlight
+        id: moon
         run: |
           set -euo pipefail
           git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
@@ -92,6 +90,7 @@ jobs:
             exit 1
           fi
           echo "Moonlight $pin comes from $dep"
+          echo "branch=$dep" >> "$GITHUB_OUTPUT"
           git worktree add "$dep" "origin/$dep"
           "$dep/gradlew" --no-daemon -p "$dep" \
             -Dmaven.repo.local="$PWD/.ignore/maven" publishToMavenLocal
@@ -99,10 +98,33 @@ jobs:
       - name: Build
         run: ./gradlew build --no-daemon -Porg.gradle.java.installations.paths=$JAVA_HOME_21_X64
 
+      # One folder per Minecraft target: Vista plus what it needs at runtime.
+      - name: Collect release files
+        run: |
+          set -euo pipefail
+          dep='${{ steps.moon.outputs.branch }}'
+          out="$PWD/release-out"
+          mkdir -p "$out"
+          cp fabric/build/libs/vista-*.jar "$out/"
+          find "$dep/fabric/build/libs" -name '*.jar' \
+            ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} "$out/" \;
+          cache="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1/net.mehvahdjukaar/codecui-fabric"
+          if [ -d "$cache" ]; then
+            find "$cache" -name 'codecui-fabric-*.jar' \
+              ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} "$out/" \;
+          fi
+          mod=$(sed -n 's/^mod_version=//p' version.txt | tr -d '\r')
+          mc=$(sed -n 's/^minecraft_version=//p' version.txt | tr -d '\r')
+          printf 'branch=%s\nmod_version=%s\nminecraft_version=%s\n' \
+            '${{ matrix.branch }}' "$mod" "$mc" > "$out/meta.properties"
+          ls -l "$out"
+          count=$(find "$out" -name 'vista-*.jar' | wc -l)
+          if [ "$count" -eq 0 ]; then echo "::error::no Vista jar produced"; exit 1; fi
+
       - uses: actions/upload-artifact@v4
         with:
-          name: jar-${{ matrix.branch }}
-          path: fabric/build/libs/vista-*.jar
+          name: rel-${{ matrix.branch }}
+          path: release-out
           if-no-files-found: error
 
   publish:
@@ -121,27 +143,43 @@ jobs:
       - name: Collect jars
         run: |
           set -euo pipefail
-          version='${{ inputs.version }}'
-          case "$version" in
-            ''|*[!0-9A-Za-z._-]*) echo "::error::invalid version '$version'"; exit 1 ;;
-          esac
-          mkdir -p "releases/$version"
-          rm -f "releases/$version"/*.jar
-          find incoming -name '*.jar' ! -name '*-sources.jar' -exec cp {} "releases/$version/" \;
-          count=$(find "releases/$version" -name '*.jar' | wc -l)
-          if [ "$count" -eq 0 ]; then echo "::error::no jars collected"; exit 1; fi
-          echo "collected $count jars:"
-          ls -l "releases/$version"
+          shopt -s nullglob
+          versions=()
+          for dir in incoming/rel-*; do
+            branch=$(sed -n 's/^branch=//p' "$dir/meta.properties" | tr -d '\r')
+            mod=$(sed -n 's/^mod_version=//p' "$dir/meta.properties" | tr -d '\r')
+            case "$branch" in
+              ''|*[!0-9A-Za-z._-]*) echo "::error::invalid target '$branch'"; exit 1 ;;
+            esac
+            target="releases/$branch"
+            mkdir -p "$target"
+            # replace the previous build of this target instead of piling jars up
+            rm -f "$target"/*.jar
+            find "$dir" -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' \
+              -exec cp {} "$target/" \;
+            count=$(find "$target" -name '*.jar' | wc -l)
+            if [ "$count" -eq 0 ]; then echo "::error::no jars for $branch"; exit 1; fi
+            echo "$branch (vista $mod):"
+            ls -l "$target"
+            versions+=("$mod")
+          done
+          printf '%s\n' "${versions[@]}" | sort -u > /tmp/mods.txt
+          if [ "$(wc -l < /tmp/mods.txt)" -eq 1 ]; then
+            echo "subject=v$(cat /tmp/mods.txt): jars for every supported Minecraft version" >> "$GITHUB_OUTPUT"
+          else
+            echo "subject=release: jars for every supported Minecraft version" >> "$GITHUB_OUTPUT"
+          fi
+        id: collect
 
       - name: Commit to releases branch
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "releases/${{ inputs.version }}"
+          git add releases
           if git diff --cached --quiet; then
-            echo "nothing new for ${{ inputs.version }}"
+            echo "nothing new to release"
             exit 0
           fi
-          git commit -m "v${{ inputs.version }}: jars for every supported Minecraft version"
+          git commit -m '${{ steps.collect.outputs.subject }}'
           git push origin releases
