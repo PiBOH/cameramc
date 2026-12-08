@@ -44,7 +44,7 @@ modern Minecraft, **Fabric only**, plus the source of its required dependency
 | `1.21.x`, `26.1`, `26.2`, `26.3` | One branch per Minecraft target actually ported, Fabric only. A branch exists only once its code compiles. |
 | `moonlight-1.21.x`, `moonlight-26.1`, `moonlight-26.2`, `moonlight-26.3` | The Moonlight source for that target, Fabric only. One branch per target, exists only once it compiles. |
 | `codecui-26.x` (only if needed) | Same role for codecui, only when the pinned version is missing from a public maven. |
-| `releases` | Build output only, **one branch for every version of the mod**: `releases/<mod version>/vista-<mod version>+<minecraft>.jar`, one jar for each Minecraft version inside the same folder. No source files there, ever. |
+| `releases` | Build output only, **one branch for every Minecraft version**: `<minecraft>/<mod version>/` holds `vista-<mod version>+<minecraft>.jar` and, next to it, every dependency that install needs (Moonlight, codecui), so each folder is a complete install. No source files there, ever. |
 | `gh-pages` | The published website, served by GitHub Pages from `.website/` on `main`. Never edited by hand. |
 
 - **One branch = one Minecraft version**, for Vista and for Moonlight alike. The
@@ -59,9 +59,12 @@ modern Minecraft, **Fabric only**, plus the source of its required dependency
   then the pin bump in `version.txt` of the Vista branch that uses it.
 - Never rewrite the `releases` branch history and never hand-edit a jar into it:
   `.github/workflows/release.yml` is the only writer. It builds every version
-  branch, first the dependencies, then Vista, and drops the jar into
-  `releases/<mod version>/`, so a single folder holds the jar of the mod for
-  every Minecraft version it supports.
+  branch, first the dependencies, then Vista, and drops the jars into
+  `<minecraft>/<mod version>/` on the `releases` branch: the Minecraft version
+  folder, then the mod version folder, and inside it the Vista jar plus the
+  Moonlight and codecui jars that install needs. One folder is one complete,
+  working install; a missing dependency fails the run instead of shipping a
+  partial folder.
 - Patch release pairs may share a branch (`26.1` covers 26.1.2, `1.21.9` covers
   1.21.9 and 1.21.10) through `minecraft_dep`, but only after the pair has been
   compiled.

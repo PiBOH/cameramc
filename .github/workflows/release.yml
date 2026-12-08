@@ -1,7 +1,7 @@
 name: release
 
 # Builds every version branch and stores the result on the `releases` branch as
-# releases/<minecraft target>/: the Vista jar of that target together with the
+# <minecraft target>/<mod version>/: the Vista jar of that target together with
 # dependencies it needs at runtime (Moonlight, codecui), so one folder is a
 # complete, working install for that Minecraft version.
 # Nothing is published anywhere else: the upstream license forbids public
@@ -179,7 +179,15 @@ jobs:
             case "$branch" in
               ''|*[!0-9A-Za-z._-]*) echo "::error::invalid target '$branch'"; exit 1 ;;
             esac
-            target="releases/$branch"
+            mc=$(sed -n 's/^minecraft_version=//p' "$dir/meta.properties" | tr -d '')
+            case "$mc" in
+              ''|*[!0-9A-Za-z._-]*) echo "::error::invalid minecraft version '$mc'"; exit 1 ;;
+            esac
+            case "$mod" in
+              ''|*[!0-9A-Za-z._+-]*) echo "::error::invalid mod version '$mod'"; exit 1 ;;
+            esac
+            # <minecraft>/<mod version>/: the install folder for that Minecraft version
+            target="$mc/$mod"
             mkdir -p "$target"
             # replace the previous build of this target instead of piling jars up
             rm -f "$target"/*.jar
@@ -192,7 +200,7 @@ jobs:
                 exit 1
               fi
             done
-            echo "$branch (vista $mod):"
+            echo "$mc / $mod (vista $mod):"
             ls -l "$target"
             versions+=("$mod")
           done
@@ -209,7 +217,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases
+          rm -rf incoming
+          # the old releases/<target>/ layout is replaced by <minecraft>/<mod version>/
+          git rm -r --ignore-unmatch releases > /dev/null 2>&1 || true
+          git add -A
           if git diff --cached --quiet; then
             echo "nothing new to release"
             exit 0
