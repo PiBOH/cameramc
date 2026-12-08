@@ -81,13 +81,13 @@ public class ModWarningScreen extends Screen {
     protected void init() {
         super.init();
         this.exitButton = this.addRenderableWidget(Button.builder(CommonComponents.GUI_PROCEED, (pressed) -> {
-            Minecraft.getInstance().setScreen(this.lastScreen);
+            Minecraft.getInstance().setScreenAndShow(this.lastScreen);
         }).bounds(this.width / 2 + 5, this.height * 5 / 6, 150, 20).build());
         this.exitButton.active = false;
 
         this.disaleButton = this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.vista.warning_screen.turn_off"), (pressed) -> {
-                    Minecraft.getInstance().setScreen(this.lastScreen);
+                    Minecraft.getInstance().setScreenAndShow(this.lastScreen);
                     onTurnOff.run();
                 }).bounds(this.width / 2 - 155, this.height * 5 / 6, 150, 20).build());
         this.disaleButton.active = false;
@@ -121,7 +121,7 @@ public class ModWarningScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(this.lastScreen);
+        Minecraft.getInstance().setScreenAndShow(this.lastScreen);
     }
 
     @Override

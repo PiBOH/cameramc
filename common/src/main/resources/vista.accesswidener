@@ -33,12 +33,7 @@ accessible field net/minecraft/client/renderer/GameRenderer mainCamera Lnet/mine
 mutable field net/minecraft/client/renderer/GameRenderer mainCamera Lnet/minecraft/client/Camera;
 accessible field net/minecraft/client/renderer/GameRenderer effectActive Z
 
-accessible field net/minecraft/client/Minecraft mainRenderTarget Lcom/mojang/blaze3d/pipeline/RenderTarget;
-mutable field net/minecraft/client/Minecraft mainRenderTarget Lcom/mojang/blaze3d/pipeline/RenderTarget;
 
-accessible field net/minecraft/client/renderer/LevelRenderer lastCameraSectionY I
-accessible field net/minecraft/client/renderer/LevelRenderer lastCameraSectionX I
-accessible field net/minecraft/client/renderer/LevelRenderer lastCameraSectionZ I
 accessible field net/minecraft/client/renderer/LevelRenderer viewArea Lnet/minecraft/client/renderer/ViewArea;
 accessible field net/minecraft/client/renderer/LevelRenderer sectionOcclusionGraph Lnet/minecraft/client/renderer/SectionOcclusionGraph;
 accessible field net/minecraft/client/renderer/LevelRenderer visibleSections Lit/unimi/dsi/fastutil/objects/ObjectArrayList;
@@ -50,19 +45,6 @@ accessible field net/minecraft/client/sounds/SoundEngine instanceToChannel Ljava
 
 accessible field com/mojang/blaze3d/platform/NativeImage pixels J
 
-accessible field net/minecraft/client/renderer/LevelRenderer prevCamX D
-mutable field net/minecraft/client/renderer/LevelRenderer prevCamX D
-accessible field net/minecraft/client/renderer/LevelRenderer prevCamY D
-mutable field net/minecraft/client/renderer/LevelRenderer prevCamY D
-accessible field net/minecraft/client/renderer/LevelRenderer prevCamZ D
-mutable field net/minecraft/client/renderer/LevelRenderer prevCamZ D
-accessible field net/minecraft/client/renderer/LevelRenderer prevCamRotX D
-mutable field net/minecraft/client/renderer/LevelRenderer prevCamRotX D
-accessible field net/minecraft/client/renderer/LevelRenderer prevCamRotY D
-mutable field net/minecraft/client/renderer/LevelRenderer prevCamRotY D
-accessible field net/minecraft/client/renderer/LevelRenderer lastViewDistance I
-mutable field net/minecraft/client/renderer/LevelRenderer lastViewDistance I
-accessible method net/minecraft/client/renderer/LevelRenderer applyFrustum (Lnet/minecraft/client/renderer/culling/Frustum;)V
 
 # a feed's projection buffer can outlive the GPU buffer it wraps, and close() is the only way to ask
 accessible field net/minecraft/client/renderer/ProjectionMatrixBuffer buffer Lcom/mojang/blaze3d/buffers/GpuBuffer;

@@ -198,9 +198,11 @@ public class LiveFeedTexture extends PerspectiveTexture {
         Matrix4f matrix = new Matrix4f().scale(scale, scale, 1.0F);
 
         DynamicTextureRenderer.drawAsInGUI(target, (pose, collector) -> {
-            font.drawInBatch(text, x, y, -1, shadow, matrix,
-                    mc.renderBuffers().bufferSource(), Font.DisplayMode.NORMAL, backColor,
-                    LightCoordsUtil.FULL_BRIGHT);
+            // 26.2 dropped the batched font path: text is a submit node now
+            pose.last().pose().mul(matrix);
+            collector.submitText(pose, x, y,
+                    net.minecraft.util.FormattedCharSequence.forward(text, net.minecraft.network.chat.Style.EMPTY),
+                    shadow, Font.DisplayMode.NORMAL, -1, backColor, LightCoordsUtil.FULL_BRIGHT, 0);
         });
     }
 

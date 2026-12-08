@@ -61,7 +61,6 @@ public class ViewFinderController {
         MutableComponent message = Component.translatable("message.vista.viewfinder.control",
                 mc.options.keyShift.getTranslatedKeyMessage(),
                 mc.options.keyAttack.getTranslatedKeyMessage());
-        mc.gui.setOverlayMessage(message, false);
         mc.getNarrator().saySystemNow(message);
 
         viewFinderZoom = tile.getZoomLevel();

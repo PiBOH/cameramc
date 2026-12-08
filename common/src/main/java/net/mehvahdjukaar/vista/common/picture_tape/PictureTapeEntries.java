@@ -3,7 +3,6 @@ package net.mehvahdjukaar.vista.common.picture_tape;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -19,7 +18,8 @@ public class PictureTapeEntries {
         //also catches other mods maps
         register(stack -> stack.has(DataComponents.MAP_ID));
         register(stack -> stack.is(Items.PAINTING));
-        register(stack -> DecoratedPotPatterns.getPatternFromItem(stack.getItem()) != null);
+        register(stack -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())
+                .getPath().endsWith("_pottery_sherd"));
     }
 
     public static void register(Predicate<ItemStack> validator) {

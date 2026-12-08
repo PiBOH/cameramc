@@ -234,7 +234,7 @@ public class VistaModClient {
                 newScreen = ModWarningScreen.createIris(newScreen);
             }
         }
-        if (newScreen != screen) Minecraft.getInstance().setScreen(newScreen);
+        if (newScreen != screen) Minecraft.getInstance().setScreenAndShow(newScreen);
     }
 
 
@@ -293,7 +293,7 @@ public class VistaModClient {
 
     //tv clock stops with game but speaker stream would keep going. only touch our own channels
     private static void syncSoundPause(Minecraft minecraft) {
-        boolean isGamePaused = minecraft.isPaused() && minecraft.screen != null;
+        boolean isGamePaused = minecraft.isPaused() && minecraft.gui.screen() != null;
         if (!isGamePaused && !soundsPausedByUs) {
             return;
         }

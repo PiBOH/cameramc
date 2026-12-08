@@ -2,12 +2,12 @@
 # dependency pin. build.gradle.kts maps these into the project properties the
 # convention plugins read (AGENTS.md section 3).
 mod_version=6.0.0
-minecraft_version=26.1.2
-minecraft_dep=>=26.1.2 <26.2
+minecraft_version=26.2
+minecraft_dep=>=26.2 <26.3
 java_version=25
-fabric_loader_version=0.19.3
-fabric_api_version=0.155.2+26.1.2
-moonlight_version=26.1.2-4.4.2
-moonlight_min_version=26.1.2-4.4.2
-codecui_version=26.1.2-1.4.7
+fabric_loader_version=0.20.1
+fabric_api_version=0.161.1+26.2
+moonlight_version=26.2-4.4.2
+moonlight_min_version=26.2-4.4.2
+codecui_version=26.2-1.4.12
 mixin_squared_version=0.1.1

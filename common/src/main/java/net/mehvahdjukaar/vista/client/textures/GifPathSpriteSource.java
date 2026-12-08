@@ -90,7 +90,7 @@ public class GifPathSpriteSource implements SpriteSource {
 
             int w = wh[0], h = wh[1];
 
-            int maxTextureSize = RenderSystem.getDevice().getMaxTextureSize() / 2;
+            int maxTextureSize = RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize() / 2;
             NativeImage strip = buildTiledAtlas(frames, w, h, maxTextureSize);
 
             return new GifFrames(strip, w, h, frameTicks);

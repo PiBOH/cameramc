@@ -383,7 +383,7 @@ public class TVBlockEntity extends ItemDisplayTile {
     public ScreenRect getScreenRect() {
         Direction facing = this.getBlockState().getValue(TVBlock.FACING);
         Vec2 relativeCenter = getScreenBlockCenter();
-        Vec3 center = this.getBlockPos().getCenter()
+        Vec3 center = net.minecraft.world.phys.Vec3.atCenterOf(this.getBlockPos())
                 .add(MthUtils.rotateVec3(new Vec3(relativeCenter.x, relativeCenter.y, 0.5), facing.getOpposite()));
         Vec3 normal = new Vec3(facing.step()).normalize();
         return new ScreenRect(center, normal, getScreenPixelWidth() / 16f, getScreenPixelHeight() / 16f);

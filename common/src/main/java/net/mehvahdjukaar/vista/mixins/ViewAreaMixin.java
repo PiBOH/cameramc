@@ -43,7 +43,7 @@ public class ViewAreaMixin implements IViewAreaExt {
     @Override
     public void vista$setPinnedSectionDirty(int secX, int secY, int secZ, boolean reRenderOnMainThread) {
         var section = vista$pinnedSections == null ? null : vista$pinnedSections.get(secX, secY, secZ);
-        if (section != null) section.setDirty(reRenderOnMainThread);
+        if (section != null) section.reset();
     }
 
     @Override

@@ -29,7 +29,6 @@ public class ViewFinderHud {
     }
 
     public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-        if (mc.options.hideGui) return;
 
         float deltaTicks = deltaTracker.getGameTimeDeltaTicks();
         this.scopeScale = Mth.lerp(0.5F * deltaTicks, this.scopeScale, 1.125F);

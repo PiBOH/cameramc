@@ -36,6 +36,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -170,12 +171,12 @@ public class VistaLevelRenderer {
     public static void invalidateManagedGraphs() {
         LevelRenderer lr = Minecraft.getInstance().levelRenderer;
         if (lr != null) {
-            lr.getSectionOcclusionGraph().invalidate();
+            lr.sectionOcclusionGraph().invalidate();
         }
     }
 
     public static void removePinnedFromVisibleSections(LevelRenderer lr) {
-        lr.getVisibleSections().removeIf(s -> ((IPinnableRenderSection) s).vista$isPinned());
+        lr.visibleSections().removeIf(s -> ((IPinnableRenderSection) s).vista$isPinned());
     }
 
     public static void registerManagedState(Object state) {
@@ -288,18 +289,9 @@ public class VistaLevelRenderer {
 
             setupCamera(mc, camera, canvas, level, fov, customProjection, renderDistance, partialTicks);
 
-            // culling and section compilation for this camera, then the extract pass that builds
-            // entity/block entity/weather/chunk draw lists for this camera
-            lr.update(camera);
-            //26.1 emits debug gizmos from extractLevel and throws when no collector is installed.
-            //A feed render happens outside the normal frame, so a debug overlay such as the support
-            //block renderer killed the game here. Discard the gizmos for this pass instead.
-            try (Gizmos.TemporaryCollection ignored = Gizmos.withCollector(GizmoCollector.NOOP)) {
-                lr.extractLevel(deltaTracker, camera, partialTicks);
-            }
-
-            LevelRenderState levelState = ((LevelRendererAccessor) lr).vista$getLevelRenderState();
-            CameraRenderState cameraState = levelState.cameraRenderState;
+            // 26.2 folded update/extractLevel/renderLevel into LevelRenderer.render, so the feed
+            // builds its own camera state and hands it straight to the single entry point.
+            CameraRenderState cameraState = new CameraRenderState();
             camera.extractRenderState(cameraState, partialTicks);
             cameraState.fogType = camera.getFluidInCamera();
             cameraState.fogData = setupFog(mc, camera, level, deltaTracker, renderDistance, partialTicks);
@@ -316,9 +308,9 @@ public class VistaLevelRenderer {
             GpuBufferSlice terrainFog = fogRenderer().getBuffer(FogRenderer.FogMode.WORLD);
             Matrix4f modelViewMatrix = new Matrix4f(cameraState.viewRotationMatrix);
 
-            lr.renderLevel(com.mojang.blaze3d.resource.GraphicsResourceAllocator.UNPOOLED,
+            lr.render(com.mojang.blaze3d.resource.GraphicsResourceAllocator.UNPOOLED,
                     deltaTracker, false, cameraState, modelViewMatrix, terrainFog,
-                    cameraState.fogData.color, true, levelState.chunkSectionsToRender);
+                    cameraState.fogData.color, true);
 
             if (applyPostChain) {
                 text.applyPostChain();
@@ -377,7 +369,7 @@ public class VistaLevelRenderer {
                 : new Matrix4f().perspective(fov * Mth.DEG_TO_RAD,
                 (float) target.width / (float) target.height,
                 ViewFinderBlockEntity.NEAR_PLANE, depthFar,
-                RenderSystem.getDevice().isZZeroToOne());
+                RenderSystem.getDevice().getDeviceInfo().isZZeroToOne());
         accessor.vista$getProjection().setupPerspective(ViewFinderBlockEntity.NEAR_PLANE, depthFar,
                 fov, target.width, target.height);
 
@@ -397,7 +389,7 @@ public class VistaLevelRenderer {
         if (camera instanceof FeedCamera feedCamera) {
             dummyCameraEntity = cameraEntity(feedCamera, level);
         } else {
-            dummyCameraEntity = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+            dummyCameraEntity = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level);
             camera.setEntity(dummyCameraEntity);
         }
         Vec3 pos = tile.getCameraEyePos(partialTicks);
@@ -415,7 +407,7 @@ public class VistaLevelRenderer {
 
     private static Entity cameraEntity(FeedCamera camera, Level level) {
         if (camera.feedEntity == null || camera.feedEntity.level() != level) {
-            camera.feedEntity = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+            camera.feedEntity = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level);
         }
         return camera.feedEntity;
     }

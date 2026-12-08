@@ -29,7 +29,7 @@ public class WaveGateScreen extends Screen {
     }
 
     public static void open(WaveGateBlockEntity te) {
-        Minecraft.getInstance().setScreen(new WaveGateScreen(te));
+        Minecraft.getInstance().setScreenAndShow(new WaveGateScreen(te));
     }
 
 
@@ -83,7 +83,7 @@ public class WaveGateScreen extends Screen {
 
     private void onDone() {
         this.tile.setChanged();
-        this.minecraft.setScreen(null);
+        this.minecraft.setScreenAndShow(null);
     }
 
     @Override

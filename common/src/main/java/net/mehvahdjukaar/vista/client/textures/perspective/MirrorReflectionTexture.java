@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -183,7 +184,7 @@ public class MirrorReflectionTexture extends PerspectiveTexture {
         camera.initialized = true;
         camera.level = level;
         if (camera.entity == null) {
-            camera.entity = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+            camera.entity = new Display.BlockDisplay(EntityTypes.BLOCK_DISPLAY, level);
         }
 
         Entity dummy = camera.entity();

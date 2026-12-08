@@ -70,7 +70,7 @@ public class VistaWelcomeScreen extends Screen {
                                         .withStyle(ChatFormatting.GREEN)
                                 , btn -> {
                                     onDefault.run();
-                                    Minecraft.getInstance().setScreen(lastScreen);
+                                    Minecraft.getInstance().setScreenAndShow(lastScreen);
                                 })
                         .bounds(centerButton, bottomY, buttonWidth, buttonHeight)
                         .build()
@@ -87,7 +87,7 @@ public class VistaWelcomeScreen extends Screen {
         this.disableButton = this.addRenderableWidget(
                 Button.builder(Component.translatable("gui.vista.welcome.disable"), btn -> {
                             onDisable.run();
-                            Minecraft.getInstance().setScreen(lastScreen);
+                            Minecraft.getInstance().setScreenAndShow(lastScreen);
                         })
                         .bounds(centerButton, bottomY, buttonWidth, buttonHeight)
                         .build()
@@ -103,7 +103,7 @@ public class VistaWelcomeScreen extends Screen {
                             String url = urlField.getValue().trim();
                             if (!url.isEmpty()) {
                                 onCustom.accept(url);
-                                Minecraft.getInstance().setScreen(lastScreen);
+                                Minecraft.getInstance().setScreenAndShow(lastScreen);
                             }
                         })
                         .bounds(centerButton, customY + 35, buttonWidth, buttonHeight)
@@ -179,7 +179,7 @@ public class VistaWelcomeScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(this.lastScreen);
+        Minecraft.getInstance().setScreenAndShow(this.lastScreen);
     }
 
     private void enterCustomMode() {

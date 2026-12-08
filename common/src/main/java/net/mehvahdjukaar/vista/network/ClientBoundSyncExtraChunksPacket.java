@@ -48,7 +48,7 @@ public record ClientBoundSyncExtraChunksPacket(ExtraChunkViewData data) implemen
             //only recreates the pinned slots, keeping compiled geometry
             ext.vista$refreshPinnedSections();
         } else {
-            mc.levelRenderer.allChanged();
+            mc.levelRenderer.resetLevelRenderData();
         }
     }
 

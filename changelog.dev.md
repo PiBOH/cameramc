@@ -751,3 +751,77 @@ game.
 - No 26.x jar has been published: the branch is local and the release workflow
   still expects a single-module branch with its jar in the root `build/libs`,
   and does not build Moonlight first.
+
+## 26.2 (port)
+
+- `common/build.gradle.kts` pinned `neoformVersion = "26.1.2-1"`, which made the tree
+  compile against vanilla 26.1.2 no matter what `version.txt` said; it is now `26.2-1`.
+- `vista.accesswidener`: dropped the entries for members that no longer exist, so the AT
+  validation stops failing; no source code read them any more.
+  The searched signatures were `Minecraft.mainRenderTarget Lcom/mojang/blaze3d/pipeline/RenderTarget;`,
+  `LevelRenderer.applyFrustum (Lnet/minecraft/client/renderer/culling/Frustum;)V`,
+  `LevelRenderer.prevCamX D`, `prevCamY`, `prevCamZ`, `prevCamRotX`, `prevCamRotY`,
+  `lastViewDistance I`, `lastCameraSectionX`, `lastCameraSectionY`, `lastCameraSectionZ`.
+  `LevelRenderer.sectionOcclusionGraph()` and `visibleSections()` are public getters now,
+  so the mixin call sites use them instead of the removed `getSectionOcclusionGraph()`
+  and `getVisibleSections()`.
+- Still missing, read from the 26.2 jar: `LevelRenderer.update(Camera)`,
+  `LevelRenderer.extractLevel(DeltaTracker, Camera, float)`,
+  `LevelRenderer.renderLevel(GraphicsResourceAllocator, DeltaTracker, boolean, CameraRenderState, Matrix4f, GpuBufferSlice, Vector4f, boolean, ChunkSectionsToRender)`
+  and `LevelRenderState.chunkSectionsToRender` have no counterpart; 26.2 exposes only
+  `render(GraphicsResourceAllocator, DeltaTracker, boolean, CameraRenderState, Matrix4fc, GpuBufferSlice, Vector4f, boolean)`.
+  The live feed renderer has to be rebuilt on that single entry point.
+- Other signatures that moved and are not fixed yet: `EntityType.BLOCK_DISPLAY` (now
+  `EntityTypes.BLOCK_DISPLAY`), `BlockPos.getCenter()` (now `Vec3.atCenterOf`),
+  `Minecraft.renderBuffers()` (now `GameRenderer.renderBuffers()`),
+  `GpuDevice.isZZeroToOne()` (now `getDeviceInfo().isZZeroToOne()`),
+  `GpuDevice.getMaxTextureSize()`, `Minecraft.setScreen` (`setScreenAndShow`),
+  `Minecraft.screen` (`gui.screen()`), `Options.hideGui`, `Gui.setOverlayMessage`,
+  `DecoratedPotPatterns.getPatternFromItem`, `VertexFormat.Mode`,
+  `RenderPipeline.Builder.withSampler`, `RenderSetupBuilder.bufferSize`,
+  `SectionRenderDispatcher.RenderSection.setDirty`, `LevelRenderer.allChanged`
+  (`resetLevelRenderData`).
+
+### Renderer and API changes
+
+- The feed renderer (`VistaLevelRenderer.doRender`) is rebuilt on the only entry point 26.2
+  offers, `LevelRenderer.render(GraphicsResourceAllocator, DeltaTracker, boolean,
+  CameraRenderState, Matrix4fc, GpuBufferSlice, Vector4f, boolean)`. The removed
+  `LevelRenderer.update(Camera)`, `LevelRenderer.extractLevel(DeltaTracker, Camera, float)`
+  and `LevelRenderer.renderLevel(..., ChunkSectionsToRender)` no longer have a counterpart,
+  and `LevelRenderState.chunkSectionsToRender` is gone, so the pass builds its own
+  `CameraRenderState` from the feed camera and lets the level renderer prepare the chunks.
+- `RenderPipeline.Builder.withUniform(String, UniformType)` is gone: uniforms are declared on a
+  `BindGroupLayout` (`BindGroupLayout.builder().withUniform(...).build()`) through
+  `withBindGroupLayout`. `withSampler(String)` is gone too, so the explicit sampler list of
+  each Vista pipeline is dropped; samplers come from the shader reflection.
+- `withVertexFormat(VertexFormat, VertexFormat.Mode)` became
+  `withVertexBinding(int, VertexFormat)` plus `withPrimitiveTopology(PrimitiveTopology)`; the
+  quads pipelines use `PrimitiveTopology.QUADS`. `RenderSetup.RenderSetupBuilder.bufferSize(int)`
+  no longer exists and the `TRANSIENT_BUFFER_SIZE` hint is dropped.
+- `RenderType.create(String, RenderSetup)` is package private in 26.2 and `RenderSetup` moved to
+  `net.minecraft.client.renderer.rendertype`; Vista keeps creating its own render types through
+  an access-widener entry (`accessible method .../rendertype/RenderType create (Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType;`).
+- `Font.drawInBatch(...)` no longer exists: the feed caption is submitted with
+  `SubmitNodeCollector.submitText(PoseStack, float, float, FormattedCharSequence, boolean,
+  Font.DisplayMode, int, int, int, int)`.
+
+### Still missing / degraded
+
+- `Options.hideGui` is gone, so the viewfinder HUD is no longer suppressed by F1. The searched
+  signature was `net.minecraft.client.Options.hideGui Z`; no replacement exists on
+  `Minecraft`, `Gui` or `Options` in 26.2.
+- `Gui.setOverlayMessage(Component, boolean)` is gone, so the viewfinder control hint is not
+  shown in the action bar any more; the narrator announcement of the same component is kept.
+- `SectionRenderDispatcher.RenderSection.setDirty(boolean)` is gone: pinned sections are
+  invalidated with `reset()`, so a pinned section is dropped and rebuilt instead of being
+  marked for an async rebuild.
+- `DecoratedPotPatterns.getPatternFromItem(Item)` and the class itself are gone: pottery
+  patterns are derived from the sherd registry id (the item path without `_pottery_sherd`) and
+  the texture is `textures/entity/decorated_pot/<name>_pottery.png`.
+- `Minecraft.mainRenderTarget`, `LevelRenderer.applyFrustum(Frustum)`, `prevCamX/Y/Z`,
+  `prevCamRotX/Y`, `lastViewDistance` and `lastCameraSectionX/Y/Z` are gone: those access-widener
+  entries were dropped and `sectionOcclusionGraph()`/`visibleSections()` are public getters now.
+- `LevelRenderer.allChanged()` is `resetLevelRenderData()` in 26.2.
+- Not verified in game: the client was never started for this port, the verification is the
+  offline build plus the jars.

@@ -114,7 +114,7 @@ public class AnimatedStripTexture extends ReloadableTexture implements Dumpable 
         this.stripData = AnimationStripData.create(frameW, frameH,
                 nativeImage.getWidth(), nativeImage.getHeight(), frameCount, times);
 
-        int maxDim = RenderSystem.getDevice().getMaxTextureSize() / 2;
+        int maxDim = RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize() / 2;
 
         if (nativeImage.getWidth() <= maxDim && nativeImage.getHeight() <= maxDim) {
             return contents;
