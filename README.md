@@ -1,6 +1,6 @@
 # Releases
 
-One folder per Minecraft version, and inside it one folder per mod version.
+One folder per version branch, and inside it one folder per mod version.
 Each mod version folder is a complete install: the Vista jar plus the
 dependencies that version needs at runtime (Moonlight and codecui).
 
