@@ -35,3 +35,5 @@ classes/
 /.freebuff/
 /compile.log
 /build-run.log
+# Local scratch build output (never committed).
+/dist/
