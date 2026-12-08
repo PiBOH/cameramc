@@ -128,9 +128,20 @@ jobs:
           collect Vista fabric/build/libs 'vista-*.jar'
           # the mod jar is named after the archives base, e.g. moonlight-26.1.2-4.4.2-fabric.jar
           collect Moonlight "$dep/fabric/build/libs" 'moonlight-*.jar'
-          collect codecui \
-            "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1/net.mehvahdjukaar/codecui-fabric" \
-            'codecui-fabric-*.jar'
+
+          # codecui is a plain dependency: Gradle may keep it in the module cache
+          # or in Loom's remapped cache, so look for the exact pinned version
+          # everywhere instead of guessing one path.
+          gradle_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
+          codecui_pin=$(sed -n 's/^codecui_version=//p' version.txt | tr -d '\r')
+          codecui=$(find "$gradle_home" -name "codecui-fabric-$codecui_pin.jar" -print -quit 2>/dev/null || true)
+          if [ -z "$codecui" ]; then
+            echo "::error::codecui jar not found: codecui-fabric-$codecui_pin.jar is not in $gradle_home"
+            echo "what the cache does have:$"
+            find "$gradle_home" -name 'codecui*' -maxdepth 8 2>/dev/null | head -10
+            exit 1
+          fi
+          cp "$codecui" "$out/"
 
           mod=$(sed -n 's/^mod_version=//p' version.txt | tr -d '\r')
           mc=$(sed -n 's/^minecraft_version=//p' version.txt | tr -d '\r')
