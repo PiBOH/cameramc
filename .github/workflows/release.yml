@@ -173,6 +173,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           versions=()
+          targets=()
           for dir in incoming/rel-*; do
             branch=$(sed -n 's/^branch=//p' "$dir/meta.properties" | tr -d '\r')
             mod=$(sed -n 's/^mod_version=//p' "$dir/meta.properties" | tr -d '\r')
@@ -186,8 +187,9 @@ jobs:
             case "$mod" in
               ''|*[!0-9A-Za-z._+-]*) echo "::error::invalid mod version '$mod'"; exit 1 ;;
             esac
-            # <minecraft>/<mod version>/: the install folder for that Minecraft version
-            target="$mc/$mod"
+            # the folder is the version branch, e.g. 26.1/6.0.0, 26.2/6.0.0
+            target="$branch/$mod"
+            targets+=("$branch")
             mkdir -p "$target"
             # replace the previous build of this target instead of piling jars up
             rm -f "$target"/*.jar
@@ -205,6 +207,14 @@ jobs:
             versions+=("$mod")
           done
           printf '%s\n' "${versions[@]}" | sort -u > /tmp/mods.txt
+          printf '%s\n' "${targets[@]}" | sort -u > "$RUNNER_TEMP/branches.txt"
+          # drop folders no branch publishes any more (old <minecraft_version>/ layout)
+          for dir in $(git ls-tree -d --name-only HEAD); do
+            if ! grep -qx "$dir" "$RUNNER_TEMP/branches.txt"; then
+              echo "removing stale $dir/"
+              git rm -r -q --ignore-unmatch "$dir"
+            fi
+          done
           if [ "$(wc -l < /tmp/mods.txt)" -eq 1 ]; then
             echo "subject=v$(cat /tmp/mods.txt): jars for every supported Minecraft version" >> "$GITHUB_OUTPUT"
           else
