@@ -126,7 +126,8 @@ jobs:
           }
 
           collect Vista fabric/build/libs 'vista-*.jar'
-          collect Moonlight "$dep/fabric/build/libs" 'moonlight-fabric-*.jar'
+          # the mod jar is named after the archives base, e.g. moonlight-26.1.2-4.4.2-fabric.jar
+          collect Moonlight "$dep/fabric/build/libs" 'moonlight-*.jar'
           collect codecui \
             "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1/net.mehvahdjukaar/codecui-fabric" \
             'codecui-fabric-*.jar'
