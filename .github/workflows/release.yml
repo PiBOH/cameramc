@@ -179,7 +179,7 @@ jobs:
             case "$branch" in
               ''|*[!0-9A-Za-z._-]*) echo "::error::invalid target '$branch'"; exit 1 ;;
             esac
-            mc=$(sed -n 's/^minecraft_version=//p' "$dir/meta.properties" | tr -d '')
+            mc=$(sed -n 's/^minecraft_version=//p' "$dir/meta.properties" | tr -d '\r')
             case "$mc" in
               ''|*[!0-9A-Za-z._-]*) echo "::error::invalid minecraft version '$mc'"; exit 1 ;;
             esac
