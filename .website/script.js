@@ -109,7 +109,8 @@
     var groups = new Map();
     (tree.tree || []).forEach(function (entry) {
       if (entry.type !== 'blob' || /-sources\.jar$/i.test(entry.path)) return;
-      var m = /^releases\/([^/]+)\/([^/]+)\/([^/]+\.jar)$/.exec(entry.path);
+      // Tree paths are relative to the branch root: <minecraft>/<mod version>/<jar>.
+      var m = /^(?:releases\/)?([^/]+)\/([^/]+)\/([^/]+\.jar)$/.exec(entry.path);
       if (!m) return;
       var info = describeJar(m[3]);
       if (!info) return;

@@ -12,6 +12,14 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   monospace uppercase headings and navigation, and a green accent bar on `h2`. No gradients are used,
   so a browser forced into dark mode keeps the same contrast; the default theme is the inventory grey
   and `body.dark` is deepslate.
+- The GitHub tree API returns paths relative to the branch root (`26.1/6.0.0/vista-...jar`), with no
+  `releases/` prefix. `collectJars` now accepts both shapes, because the old pattern required the
+  prefix and the published page showed "No jar is published on the releases branch yet" while the
+  branch held six jars.
+- Every internal link in `.website` is extensionless: `downloads`, `docs/television`, `../` for the
+  main page. GitHub Pages resolves those to the `.html` files (checked with requests: `/downloads` and
+  `/docs/television` answer 200 with the right `<title>`), so the file names stay and only the `href`
+  values changed. Footer license anchors became `about#license`.
 - No page names a Minecraft version or a mod version now. `fillVersionRange` writes the range in the
   header (and the rows of `index.html` and `about.html`) from `[data-vista-versions]`, and `renderRows`
   writes the table from the same tree. `loadReleaseTree` shares one GitHub API request between them.

@@ -123,6 +123,8 @@ code {
 .header-meta { color: var(--muted); font: 10.5px/1.5 var(--mono); text-align: right; letter-spacing: .04em; }
 .header-meta strong { display: block; color: var(--accent); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
 [data-vista-versions]:empty::before { content: 'reading…'; }
+/* A version number is one token: never break it in the middle on a narrow screen. */
+#release-table td.jar, #release-table td.jar a { white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 
 /* GUI button: raised block, pressed when active. */

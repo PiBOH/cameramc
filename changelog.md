@@ -12,6 +12,8 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Changed
 
+- **Website links have no `.html` at the end.** Pages open as <code>/downloads</code> and
+  <code>/docs/television</code> instead of <code>/downloads.html</code>, so the address bar stays clean.
 - **No version is written on the website by hand.** The download table and the version range in the
   page header read the folder names of the `releases` branch, so a new Minecraft version, or a new
   mod version inside an existing folder, shows up without an edit.
