@@ -12,6 +12,12 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   monospace uppercase headings and navigation, and a green accent bar on `h2`. No gradients are used,
   so a browser forced into dark mode keeps the same contrast; the default theme is the inventory grey
   and `body.dark` is deepslate.
+- `.website/downloads.html` carries one table for every Minecraft version, with the columns MC
+  version, Vista, Fabric API, Moonlight and Codec UI. `renderRows` in `.website/script.js` builds one
+  row per folder of the releases branch and links the three jars; `fillFabricApi` runs after the rows
+  exist and fills the Fabric API cell of every row from Modrinth, so there is one table instead of the
+  old jar list plus a separate Fabric API table. The static 26.1 and 26.2 rows stay as the fallback
+  when the GitHub API is unreachable.
 - `.website/script.js` now parses `releases/<minecraft>/<mod version>/<jar>`. The old filter expected
   `releases/<mod version>/<jar>`, so it matched no file and the downloads page always showed the
   empty-list warning. Each jar of a folder is listed and labelled: Vista, Moonlight (required, it is

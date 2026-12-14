@@ -54,104 +54,138 @@
     return node;
   }
 
-  // What each jar in a release folder is for, read from its file name.
-  function describeJar(name) {
-    if (/^vista-/.test(name)) return 'Vista: install this one';
-    if (/^moonlight-/.test(name)) return 'Moonlight: required by Vista';
-    if (/^codecui-/.test(name)) return 'Library, also bundled in Moonlight';
-    return 'Companion library';
+  function rawUrl(path) {
+    return 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + path;
   }
 
-  function renderTree(tree) {
-    var host = document.getElementById('release-list');
-    if (!host) return;
-    var jars = (tree.tree || []).filter(function (entry) {
-      return entry.type === 'blob' &&
-        /^releases\/[^/]+\/[^/]+\/[^/]+\.jar$/.test(entry.path) &&
-        !/-sources\.jar$/.test(entry.path);
+  // Which jar a file is, and its version number, both read from the file name:
+  // vista-<mod version>+<minecraft>.jar, moonlight-<minecraft>-<version>-fabric.jar,
+  // codecui-fabric-<minecraft>-<version>.jar.
+  function describeJar(name) {
+    var m = /^vista-(.+?)\+[^+]+\.jar$/.exec(name);
+    if (m) return { kind: 'vista', version: m[1] };
+    m = /^moonlight-(.+)\.jar$/.exec(name);
+    if (m) return { kind: 'moonlight', version: m[1].replace(/-fabric$/, '') };
+    m = /^codecui-[^-]+-(.+)\.jar$/.exec(name);
+    if (m) return { kind: 'codecui', version: m[1] };
+    return null;
+  }
+
+  // One entry per Minecraft version: the folder name is the Minecraft version,
+  // the folder inside it is the mod version the jars were built from.
+  function collectJars(tree) {
+    var groups = new Map();
+    (tree.tree || []).forEach(function (entry) {
+      if (entry.type !== 'blob' || /-sources\.jar$/i.test(entry.path)) return;
+      var m = /^releases\/([^/]+)\/([^/]+)\/([^/]+\.jar)$/.exec(entry.path);
+      if (!m) return;
+      var info = describeJar(m[3]);
+      if (!info) return;
+      if (!groups.has(m[1])) groups.set(m[1], { mc: m[1], modVersion: m[2], jars: {} });
+      var group = groups.get(m[1]);
+      group.modVersion = m[2];
+      group.jars[info.kind] = { version: info.version, path: entry.path };
     });
-    if (!jars.length) {
-      host.replaceChildren(el('p', 'notice warning', 'No jar has been published on the releases branch yet.'));
+    return groups;
+  }
+
+  function fillJarCell(cell, entry, label) {
+    if (!entry) {
+      cell.textContent = 'not in this folder';
       return;
     }
-    var byMinecraft = new Map();
-    jars.forEach(function (jar) {
-      var parts = jar.path.split('/');
-      var mc = parts[1];
-      if (!byMinecraft.has(mc)) byMinecraft.set(mc, { version: parts[2], jars: [] });
-      var group = byMinecraft.get(mc);
-      group.version = parts[2];
-      group.jars.push(jar);
-    });
-    var versions = Array.from(byMinecraft.keys()).sort(function (a, b) {
+    var link = el('a', null, label || entry.version);
+    link.href = rawUrl(entry.path);
+    link.rel = 'noopener';
+    cell.replaceChildren(link);
+  }
+
+  function renderRows(groups, tbody) {
+    tbody.replaceChildren();
+    var versions = Array.from(groups.keys()).sort(function (a, b) {
       return b.localeCompare(a, undefined, { numeric: true });
     });
-
-    host.replaceChildren();
     versions.forEach(function (mc) {
-      var group = byMinecraft.get(mc);
-      host.appendChild(el('h2', null, 'Minecraft ' + mc + ' / Vista ' + group.version));
-      var table = el('table');
-      table.appendChild(el('caption', null, 'Put the Vista jar and the Moonlight jar in mods/, together with the Fabric API.'));
-      var head = document.createElement('tr');
-      head.appendChild(el('th', null, 'File'));
-      head.appendChild(el('th', null, 'What it is'));
-      head.appendChild(el('th', null, 'Download'));
-      table.appendChild(head);
-      group.jars.sort(function (a, b) {
-        return a.path.localeCompare(b.path, undefined, { numeric: true });
-      }).forEach(function (jar) {
-        var name = jar.path.split('/').pop();
-        var row = document.createElement('tr');
-        row.appendChild(el('td', null, name));
-        row.appendChild(el('td', null, describeJar(name)));
-        var cell = document.createElement('td');
-        var link = el('a', null, 'Download');
-        link.href = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + jar.path;
-        cell.appendChild(link);
-        row.appendChild(cell);
-        table.appendChild(row);
-      });
-      host.appendChild(table);
+      var group = groups.get(mc);
+      var row = document.createElement('tr');
+      row.setAttribute('data-mc', mc);
+      row.appendChild(el('td', null, mc));
+
+      var vistaCell = el('td', 'jar');
+      fillJarCell(vistaCell, group.jars.vista, group.modVersion);
+      row.appendChild(vistaCell);
+
+      var apiCell = el('td');
+      apiCell.setAttribute('data-fabric-api', mc);
+      apiCell.textContent = 'reading…';
+      row.appendChild(apiCell);
+
+      var moonlightCell = el('td', 'jar');
+      fillJarCell(moonlightCell, group.jars.moonlight);
+      row.appendChild(moonlightCell);
+
+      var codecCell = el('td', 'jar');
+      fillJarCell(codecCell, group.jars.codecui);
+      row.appendChild(codecCell);
+
+      tbody.appendChild(row);
     });
+    return versions;
+  }
+
+  function failReleaseList(tbody, status, message) {
+    Array.prototype.forEach.call(tbody.querySelectorAll('td.jar'), function (cell) {
+      cell.textContent = 'not available';
+    });
+    if (!status) return;
+    status.replaceChildren();
+    status.appendChild(document.createTextNode(message + ' '));
+    var link = el('a', null, 'Open the releases branch on GitHub');
+    link.href = 'https://github.com/' + REPO + '/tree/' + BRANCH;
+    status.appendChild(link);
+    status.appendChild(document.createTextNode('.'));
   }
 
   function initDownloads() {
-    var host = document.getElementById('release-list');
-    if (!host) return;
-    host.replaceChildren(el('p', 'small', 'Reading the releases branch…'));
+    var tbody = document.getElementById('release-rows');
+    var status = document.getElementById('release-status');
+    if (!tbody) return;
     fetch('https://api.github.com/repos/' + REPO + '/git/trees/' + BRANCH + '?recursive=1', {
       headers: { Accept: 'application/vnd.github+json' }
     }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
-    }).then(renderTree).catch(function (error) {
-      host.replaceChildren();
-      var notice = el('p', 'notice warning');
-      notice.appendChild(document.createTextNode('Could not read the release list (' + error.message + '). '));
-      var link = el('a', null, 'Browse the releases branch on GitHub');
-      link.href = 'https://github.com/' + REPO + '/tree/' + BRANCH;
-      notice.appendChild(link);
-      notice.appendChild(document.createTextNode('.'));
-      host.appendChild(notice);
+    }).then(function (tree) {
+      var groups = collectJars(tree);
+      if (!groups.size) {
+        failReleaseList(tbody, status, 'No jar is published on the releases branch yet.');
+      } else {
+        var versions = renderRows(groups, tbody);
+        if (status) {
+          status.textContent = 'Read live from the releases branch: ' + versions.length +
+            ' Minecraft version' + (versions.length === 1 ? '' : 's') +
+            ', newest jar in every folder. The Fabric API column is read from Modrinth.';
+        }
+      }
+      fillFabricApi();
+    }).catch(function (error) {
+      failReleaseList(tbody, status, 'Could not read the release list (' + error.message + ').');
+      fillFabricApi();
     });
   }
 
   // ---- Fabric API --------------------------------------------------------
-  // The downloads page carries the only direct links for both the mod and the
-  // Fabric API. Rows are keyed by Minecraft version and filled in from Modrinth
-  // on load, so the newest build for every version is what is linked.
+  // The downloads page links the mod and every jar it needs in one table. One
+  // column is the Fabric API, keyed by Minecraft version and filled in from
+  // Modrinth on load, so the newest build for every version is what is linked.
 
-  function initFabricApi() {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('#fabric-api-table tr[data-mc]'));
-    if (!rows.length) return;
-
-    rows.forEach(function (row) {
-      var mc = row.getAttribute('data-mc');
+  // Called once the download rows exist, so every Fabric API cell is found.
+  function fillFabricApi() {
+    var cells = Array.prototype.slice.call(document.querySelectorAll('#release-table td[data-fabric-api]'));
+    cells.forEach(function (cell) {
+      var mc = cell.getAttribute('data-fabric-api');
       var query = 'https://api.modrinth.com/v2/project/fabric-api/version?loaders=' +
         encodeURIComponent('["fabric"]') + '&game_versions=' + encodeURIComponent('["' + mc + '"]');
-      var versionCell = row.querySelector('.fa-version');
-      var linkCell = row.querySelector('.fa-link');
 
       fetch(query, { headers: { Accept: 'application/json' } }).then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -161,18 +195,13 @@
         versions.sort(function (a, b) { return a.date_published < b.date_published ? 1 : -1; });
         var latest = versions[0];
         var file = (latest.files || []).filter(function (f) { return f.primary; })[0] || (latest.files || [])[0];
-        versionCell.textContent = latest.version_number;
-        if (file) {
-          var link = el('a', null, 'Download');
-          link.href = file.url;
-          link.rel = 'noopener';
-          linkCell.replaceChildren(link);
-        } else {
-          linkCell.textContent = '--';
-        }
+        if (!file) throw new Error('no file');
+        var link = el('a', null, latest.version_number);
+        link.href = file.url;
+        link.rel = 'noopener';
+        cell.replaceChildren(link);
       }).catch(function () {
-        versionCell.textContent = 'not available';
-        linkCell.textContent = '--';
+        cell.textContent = 'not available';
       });
     });
   }
@@ -181,6 +210,5 @@
     initTheme();
     initMenu();
     initDownloads();
-    initFabricApi();
   });
 })();

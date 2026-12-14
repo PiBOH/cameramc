@@ -17,7 +17,7 @@
 <main id="main-content" class="page-layout">
 <aside class="sidebar">
 <h2 class="sidebar-heading">Before you download</h2>
-<ul><li><a href="docs/getting-started.html">Install guide</a></li><li><a href="#fabric-api">Fabric API</a></li><li><a href="docs/troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul>
+<ul><li><a href="docs/getting-started.html">Install guide</a></li><li><a href="#download-table">Download table</a></li><li><a href="docs/troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul>
 <h2 class="sidebar-heading">Project links</h2>
 <ul><li><a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html#license">License</a></li></ul>
 <div class="sidebar-note">Pick the jar whose <code>+&lt;minecraft&gt;</code> suffix matches your game exactly. There is no cross-version jar.</div>
@@ -36,25 +36,22 @@
 <tr><td>Java</td><td>25 for 26.x</td></tr>
 <tr><td>Client or server</td><td>Both install the same jar; only the client renders screens</td></tr></table>
 
-<h2 id="fabric-api">Fabric API</h2>
-<p>The newest build for each version, read from Modrinth when this page loads. This table and the one below are the direct links: the mod itself and the Fabric API it needs.</p>
-<table id="fabric-api-table">
-<caption>Latest Fabric API build per Minecraft version</caption>
-<thead><tr><th>Minecraft</th><th>Fabric API</th><th>Download</th></tr></thead>
-<tbody>
-<tr data-mc="26.1"><td>26.1</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="26.2"><td>26.2</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
+<h2 id="download-table">Download table</h2>
+<p>One row for each Minecraft version. Every link fills in when the page loads: <strong>Vista</strong>, <strong>Moonlight</strong> and <strong>Codec UI</strong> from the <a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a>, the <strong>Fabric API</strong> from Modrinth. Each link points at the newest build for that Minecraft version, so the table never goes stale.</p>
+<table id="release-table">
+<caption>Newest build per Minecraft version · links fill in on load</caption>
+<thead><tr><th>MC version</th><th>Vista</th><th>Fabric API</th><th>Moonlight</th><th>Codec UI</th></tr></thead>
+<tbody id="release-rows">
+<tr data-mc="26.1"><td>26.1</td><td class="jar">reading…</td><td data-fabric-api="26.1">reading…</td><td class="jar">reading…</td><td class="jar">reading…</td></tr>
+<tr data-mc="26.2"><td>26.2</td><td class="jar">reading…</td><td data-fabric-api="26.2">reading…</td><td class="jar">reading…</td><td class="jar">reading…</td></tr>
 </tbody>
 </table>
-
-<h2>Available jars</h2>
-<div id="release-list"><p class="small">Reading the releases branch…</p></div>
-<p class="small">The list above is read live from the GitHub API, so it always matches the branch. If it cannot load, open the <a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a> directly.</p>
+<p id="release-status" class="small">Read live from GitHub and Modrinth. If it cannot load, open the <a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a> directly.</p>
 
 <h2>Install</h2>
 <ol>
 <li>Install Fabric Loader for your Minecraft version and put the matching <strong>Fabric API</strong> jar in <code>mods/</code>.</li>
-<li>Drop the Vista jar and the Moonlight jar from the folder of your Minecraft version in <code>mods/</code>. Vista does not load without Moonlight.</li>
+<li>Drop the Vista jar, the Moonlight jar and the Codec UI jar from the folder of your Minecraft version in <code>mods/</code>. Vista does not load without Moonlight.</li>
 <li>Start the game. On first launch Vista writes <code>config/vista-common.json</code> and <code>config/vista-client.json</code>.</li>
 <li>If you want video tapes, accept the FFmpeg download prompt; otherwise decline it and everything else still works.</li>
 </ol>

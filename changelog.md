@@ -12,6 +12,9 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Changed
 
+- **The downloads page is one table.** Each Minecraft version is a row, and the Vista, Fabric API,
+  Moonlight and Codec UI versions in it are links. The page fills them in from the published jars and
+  from Modrinth, so the table always shows the newest build for that version.
 - **The website has a Minecraft-style look and lists the jars that exist.** Blocky panels and
   buttons replace the plain grey layout, the download list matches the files that were actually
   built, and Moonlight is shown as a second jar to install next to Vista.
