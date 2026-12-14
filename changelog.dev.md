@@ -5,6 +5,21 @@ Minecraft version. Player-facing changes live in `changelog.md`.
 
 ## [Unreleased]
 
+### Website — Minecraft GUI theme and the real release layout
+
+- `.website/styles.css` is rewritten as a Minecraft GUI theme: a 2 px hard edge with a light top-left
+  and a dark bottom-right bevel on every panel, a title-bar colour for `th` and the sidebar headings,
+  monospace uppercase headings and navigation, and a green accent bar on `h2`. No gradients are used,
+  so a browser forced into dark mode keeps the same contrast; the default theme is the inventory grey
+  and `body.dark` is deepslate.
+- `.website/script.js` now parses `releases/<minecraft>/<mod version>/<jar>`. The old filter expected
+  `releases/<mod version>/<jar>`, so it matched no file and the downloads page always showed the
+  empty-list warning. Each jar of a folder is listed and labelled: Vista, Moonlight (required, it is
+  in the `depends` block of the built jar) and the codecui library Moonlight already bundles.
+- The version claims now match the repository: the header says 26.1 – 26.2, the Fabric API and version
+  tables list only 26.1 and 26.2, and the FAQ example is `vista-6.0.0+26.2.jar`. No 1.21.x branch
+  exists here and 26.3 was never built, so the old text promised jars that cannot be downloaded.
+
 ### Vista 26.1 — live feed filter, nested TV box, resolution and crash
 
 - The colour filter reuses the existing lens slot and `DataComponents.DYE`; there is no new

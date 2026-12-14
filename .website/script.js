@@ -39,9 +39,10 @@
   }
 
   // ---- downloads ---------------------------------------------------------
-  // The releases branch holds releases/<mod version>/<jar>, one jar per
-  // Minecraft version. Read the tree from the GitHub API so the page never
-  // lists a stale hand-written table.
+  // The releases branch holds releases/<minecraft>/<mod version>/<jar>: one
+  // folder per Minecraft version, and inside it the mod plus the jars it loads
+  // with. Read the tree from the GitHub API so the page never lists a stale
+  // hand-written table.
 
   var REPO = 'PiBOH/cameramc';
   var BRANCH = 'releases';
@@ -53,48 +54,57 @@
     return node;
   }
 
+  // What each jar in a release folder is for, read from its file name.
+  function describeJar(name) {
+    if (/^vista-/.test(name)) return 'Vista: install this one';
+    if (/^moonlight-/.test(name)) return 'Moonlight: required by Vista';
+    if (/^codecui-/.test(name)) return 'Library, also bundled in Moonlight';
+    return 'Companion library';
+  }
+
   function renderTree(tree) {
     var host = document.getElementById('release-list');
     if (!host) return;
     var jars = (tree.tree || []).filter(function (entry) {
-      return entry.type === 'blob' && /^releases\/[^/]+\/.+\.jar$/.test(entry.path) && !/-sources\.jar$/.test(entry.path);
+      return entry.type === 'blob' &&
+        /^releases\/[^/]+\/[^/]+\/[^/]+\.jar$/.test(entry.path) &&
+        !/-sources\.jar$/.test(entry.path);
     });
     if (!jars.length) {
       host.replaceChildren(el('p', 'notice warning', 'No jar has been published on the releases branch yet.'));
       return;
     }
-    var byVersion = new Map();
+    var byMinecraft = new Map();
     jars.forEach(function (jar) {
       var parts = jar.path.split('/');
-      var version = parts[1];
-      if (!byVersion.has(version)) byVersion.set(version, []);
-      byVersion.get(version).push(jar);
+      var mc = parts[1];
+      if (!byMinecraft.has(mc)) byMinecraft.set(mc, { version: parts[2], jars: [] });
+      var group = byMinecraft.get(mc);
+      group.version = parts[2];
+      group.jars.push(jar);
     });
-    var versions = Array.from(byVersion.keys()).sort(function (a, b) {
+    var versions = Array.from(byMinecraft.keys()).sort(function (a, b) {
       return b.localeCompare(a, undefined, { numeric: true });
     });
 
     host.replaceChildren();
-    versions.forEach(function (version) {
-      var heading = el('h2', null, 'Mod version ' + version);
-      host.appendChild(heading);
+    versions.forEach(function (mc) {
+      var group = byMinecraft.get(mc);
+      host.appendChild(el('h2', null, 'Minecraft ' + mc + ' / Vista ' + group.version));
       var table = el('table');
-      var caption = el('caption', null, 'One jar per Minecraft version. Download it to mods/ with the Fabric API.');
-      table.appendChild(caption);
+      table.appendChild(el('caption', null, 'Put the Vista jar and the Moonlight jar in mods/, together with the Fabric API.'));
       var head = document.createElement('tr');
-      head.appendChild(el('th', null, 'Minecraft'));
       head.appendChild(el('th', null, 'File'));
+      head.appendChild(el('th', null, 'What it is'));
       head.appendChild(el('th', null, 'Download'));
       table.appendChild(head);
-      byVersion.get(version).sort(function (a, b) {
+      group.jars.sort(function (a, b) {
         return a.path.localeCompare(b.path, undefined, { numeric: true });
       }).forEach(function (jar) {
         var name = jar.path.split('/').pop();
-        var match = name.match(/\+(.+)\.jar$/);
-        var mc = match ? match[1] : '';
         var row = document.createElement('tr');
-        row.appendChild(el('td', null, mc));
         row.appendChild(el('td', null, name));
+        row.appendChild(el('td', null, describeJar(name)));
         var cell = document.createElement('td');
         var link = el('a', null, 'Download');
         link.href = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + jar.path;

@@ -12,6 +12,9 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Changed
 
+- **The website has a Minecraft-style look and lists the jars that exist.** Blocky panels and
+  buttons replace the plain grey layout, the download list matches the files that were actually
+  built, and Moonlight is shown as a second jar to install next to Vista.
 - **The mod is Fabric only.** The NeoForge build is gone, so there is one jar to install and one
   code path to test.
 - **Moonlight is required again.** Install Moonlight next to the Fabric API; the mod does not ship it.

@@ -10,7 +10,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="container header-main">
 <a class="brand" href="index.html"><span class="brand-mark"><img src="icon.png" alt="Vista logo"></span><span><span class="brand-name">Vista</span><span class="brand-subtitle">Screens for Minecraft · Fabric port</span></span></a>
-<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>1.21.2 – 26.3<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
+<div class="header-actions"><div class="header-meta"><strong>Fabric only</strong>26.1 – 26.2<br><a href="https://github.com/PiBOH/cameramc">GitHub repository</a></div><button class="theme-toggle" type="button" aria-label="Switch theme">Dark</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
 </div><nav class="site-nav" aria-label="Main navigation"><ul class="container nav-list" id="primary-nav">
 <li><a href="index.html">Main Page</a></li><li><a href="features.html">Features</a></li><li><a href="downloads.html" aria-current="page">Downloads</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/PiBOH/cameramc/issues">Issues</a></li>
 </ul></nav></header>
@@ -27,13 +27,13 @@
 <h1>Downloads</h1>
 <p class="lead">All jars live on a single <a href="https://github.com/PiBOH/cameramc/tree/releases">releases branch</a>: one folder per version of the mod, and inside it one jar for every Minecraft version.</p>
 
-<div class="notice info"><strong>How the branch is laid out.</strong> <code>releases/&lt;mod version&gt;/vista-&lt;mod version&gt;+&lt;minecraft&gt;.jar</code>. A folder exists only after the release workflow built every version branch successfully, and each jar is built from its own branch.</div>
+<div class="notice info"><strong>How the branch is laid out.</strong> <code>releases/&lt;minecraft&gt;/&lt;mod version&gt;/</code>: one folder per Minecraft version. Inside it are the Vista jar and the Moonlight jar it loads with, both built from the branch of that Minecraft version.</div>
 
 <h2>Requirements</h2>
 <table><tr><th>Component</th><th>Requirement</th></tr>
 <tr><td>Loader</td><td>Fabric Loader 0.20.1 or newer</td></tr>
-<tr><td>Dependency</td><td>Fabric API for the same Minecraft version</td></tr>
-<tr><td>Java</td><td>21 for 1.21.x, 25 for 26.x</td></tr>
+<tr><td>Dependencies</td><td>Fabric API and Moonlight for the same Minecraft version</td></tr>
+<tr><td>Java</td><td>25 for 26.x</td></tr>
 <tr><td>Client or server</td><td>Both install the same jar; only the client renders screens</td></tr></table>
 
 <h2 id="fabric-api">Fabric API</h2>
@@ -42,18 +42,8 @@
 <caption>Latest Fabric API build per Minecraft version</caption>
 <thead><tr><th>Minecraft</th><th>Fabric API</th><th>Download</th></tr></thead>
 <tbody>
-<tr data-mc="1.21.2"><td>1.21.2</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.3"><td>1.21.3</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.4"><td>1.21.4</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.5"><td>1.21.5</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.6"><td>1.21.6</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.7"><td>1.21.7</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.8"><td>1.21.8</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.9"><td>1.21.9</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.10"><td>1.21.10</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="1.21.11"><td>1.21.11</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
+<tr data-mc="26.1"><td>26.1</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
 <tr data-mc="26.2"><td>26.2</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
-<tr data-mc="26.3"><td>26.3</td><td class="fa-version">…</td><td class="fa-link">…</td></tr>
 </tbody>
 </table>
 
@@ -64,7 +54,7 @@
 <h2>Install</h2>
 <ol>
 <li>Install Fabric Loader for your Minecraft version and put the matching <strong>Fabric API</strong> jar in <code>mods/</code>.</li>
-<li>Drop the Vista jar with the same <code>+&lt;minecraft&gt;</code> suffix in <code>mods/</code>.</li>
+<li>Drop the Vista jar and the Moonlight jar from the folder of your Minecraft version in <code>mods/</code>. Vista does not load without Moonlight.</li>
 <li>Start the game. On first launch Vista writes <code>config/vista-common.json</code> and <code>config/vista-client.json</code>.</li>
 <li>If you want video tapes, accept the FFmpeg download prompt; otherwise decline it and everything else still works.</li>
 </ol>
@@ -72,14 +62,8 @@
 <h2>Version support</h2>
 <table><caption>One branch per Minecraft version</caption>
 <tr><th>Minecraft</th><th>Branch</th><th>Notes</th></tr>
-<tr><td>1.21.2 – 1.21.3</td><td><code>1.21.2</code></td><td>Patch pair, one branch</td></tr>
-<tr><td>1.21.4</td><td><code>1.21.4</code></td><td></td></tr>
-<tr><td>1.21.5</td><td><code>1.21.5</code></td><td></td></tr>
-<tr><td>1.21.6 – 1.21.7</td><td><code>1.21.6</code></td><td>Patch pair, one branch</td></tr>
-<tr><td>1.21.8</td><td><code>1.21.8</code></td><td></td></tr>
-<tr><td>1.21.9 – 1.21.10</td><td><code>1.21.9</code></td><td>Patch pair, one branch</td></tr>
-<tr><td>1.21.11</td><td><code>1.21.11</code></td><td>Current development target</td></tr>
-<tr><td>26.2 – 26.3</td><td><code>26.2</code>, <code>26.3</code></td><td>Official class names, Java 25</td></tr>
+<tr><td>26.1</td><td><code>26.1</code></td><td>Official class names, Java 25</td></tr>
+<tr><td>26.2</td><td><code>26.2</code></td><td>Official class names, Java 25</td></tr>
 </table>
 <p class="small">A branch is listed once it compiles; the jars above are the ones that actually built. No jar is published on Modrinth, CurseForge or the GitHub releases page.</p>
 </section></main>
