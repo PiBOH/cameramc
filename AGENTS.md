@@ -129,6 +129,20 @@ scripts/build.sh build
 - Everything stays inside the repository: worktrees sit at the repository root
   (`moonlight-26.1`, `wt-26.1`) and are gitignored, while `.ignore/` holds the
   maven and the Gradle home.
+- **A build started inside a worktree needs `VISTA_LOCAL_MAVEN`.**
+  `build.gradle.kts` resolves the local maven from the project directory, so in a
+  worktree it looks for `<worktree>/.ignore/maven`, which does not exist, and the
+  build stops with `Could not find net.mehvahdjukaar:moonlight-fabric`. Point both
+  variables at the main checkout before the build:
+
+  ```shell
+  cd wt-26.2
+  export VISTA_LOCAL_MAVEN="$(cd .. && pwd)/.ignore/maven"
+  export GRADLE_USER_HOME="$(cd .. && pwd)/.ignore/gradle-home"
+  ```
+
+  From the main checkout neither variable is needed. Sharing `GRADLE_USER_HOME`
+  also reuses the Minecraft and Loom caches instead of downloading them again.
 
 ## 5. Build, run, verify
 
@@ -228,13 +242,33 @@ with `VISTA_JDK25` (Gradle and Loom) and `VISTA_JDK21` (the pinned toolchain).
 - One target at a time, one branch at a time. Do not port two Minecraft versions
   in the same branch to save time.
 
-## 10. Golden rule
+## 10. The `/clean` command
+
+`/clean` is a command for the agent, not a feature of the mod: the owner sends
+it in the chat when the disk must be given back. Run these steps when it arrives,
+and before a release commit that carried program code:
+
+1. Stop Gradle: `scripts/build.sh --stop`.
+2. Remove the outputs the work produced, all regenerable: `build/` in the main
+   checkout and in every worktree (`wt-*/`, `moonlight-*/`, `codecui-*/`), and the
+   `.gradle/` project directories next to them.
+3. `git status` in the main checkout and in every worktree: remove the stray
+   files the work left, leave the ignored ones that carry the caches.
+4. Keep `.ignore/` by default: it holds the Gradle home, the local maven, the dev
+   run directory and the Loom Minecraft cache, and deleting them means
+   downloading Minecraft again. Delete them only when the owner asks for the
+   disk back, and say how much it frees.
+
+Never remove `.git`, a worktree directory, `LICENSE.md`, the changelogs, or a
+file the owner supplied. Say what was removed, what was kept and the gigabytes.
+
+## 11. Golden rule
 
 The product is a working, visually correct TV/mirror/view finder. If a rendering
 path works, do not rewrite it to make it prettier, and do not swap a working
 shader pipeline for a "cleaner" one without a build and an in-game check.
 
-## 11. Golden rule for chats: Italian
+## 12. Golden rule for chats: Italian
 
 **Questions and answers in this project's chats are in Italian.** Every question
 the owner asks and every answer, report, plan and progress update the agent

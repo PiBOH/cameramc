@@ -7,6 +7,13 @@ Minecraft version. Player-facing changes live in `changelog.md`.
 
 ### Website — Minecraft GUI theme and the real release layout
 
+- `AGENTS.md` records that a build started inside a worktree needs `VISTA_LOCAL_MAVEN`
+  and `GRADLE_USER_HOME` pointed at the main checkout, because `build.gradle.kts`
+  resolves the local maven from the project directory and a worktree has none: the
+  build otherwise stops with `Could not find net.mehvahdjukaar:moonlight-fabric`.
+  It also defines `/clean`, an agent command and not a mod feature, which stops
+  Gradle, removes every `build/` and `.gradle/` of the checkout and its worktrees,
+  and keeps `.ignore/` unless the owner asks for the disk back.
 - The download table is a card list below 700 px. `styles.css` hides the header row, turns every
   `tr` into a beveled panel and every `td` into a label/value line; `renderRows` writes the column
   name of each cell into `data-label`, which the cell prints with `::before`. A version number is
