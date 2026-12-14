@@ -12,6 +12,9 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Changed
 
+- **No version is written on the website by hand.** The download table and the version range in the
+  page header read the folder names of the `releases` branch, so a new Minecraft version, or a new
+  mod version inside an existing folder, shows up without an edit.
 - **The downloads page is one table.** Each Minecraft version is a row, and the Vista, Fabric API,
   Moonlight and Codec UI versions in it are links. The page fills them in from the published jars and
   from Modrinth, so the table always shows the newest build for that version.

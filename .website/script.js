@@ -54,6 +54,38 @@
     return node;
   }
 
+  // One request for the whole page: the download table and the version range in
+  // the header are two readers of the same tree.
+  var treePromise = null;
+  function loadReleaseTree() {
+    if (!treePromise) {
+      treePromise = fetch('https://api.github.com/repos/' + REPO + '/git/trees/' + BRANCH + '?recursive=1', {
+        headers: { Accept: 'application/vnd.github+json' }
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      });
+    }
+    return treePromise;
+  }
+
+  // The Minecraft versions the site shows are the folder names of the releases
+  // branch, so a new version branch needs no edit in any page.
+  function fillVersionRange() {
+    var hosts = Array.prototype.slice.call(document.querySelectorAll('[data-vista-versions]'));
+    if (!hosts.length) return;
+    loadReleaseTree().then(function (tree) {
+      var versions = Array.from(collectJars(tree).keys()).sort(function (a, b) {
+        return a.localeCompare(b, undefined, { numeric: true });
+      });
+      if (!versions.length) return;
+      var text = versions.length === 1
+        ? versions[0]
+        : versions[0] + ' – ' + versions[versions.length - 1];
+      hosts.forEach(function (host) { host.textContent = text; });
+    }).catch(function () { /* the placeholder stays */ });
+  }
+
   function rawUrl(path) {
     return 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + path;
   }
@@ -133,44 +165,35 @@
     return versions;
   }
 
-  function failReleaseList(tbody, status, message) {
-    Array.prototype.forEach.call(tbody.querySelectorAll('td.jar'), function (cell) {
-      cell.textContent = 'not available';
-    });
-    if (!status) return;
-    status.replaceChildren();
-    status.appendChild(document.createTextNode(message + ' '));
-    var link = el('a', null, 'Open the releases branch on GitHub');
-    link.href = 'https://github.com/' + REPO + '/tree/' + BRANCH;
-    status.appendChild(link);
-    status.appendChild(document.createTextNode('.'));
+  function messageRow(tbody, text) {
+    var row = document.createElement('tr');
+    var cell = el('td', 'small', text);
+    cell.colSpan = 5;
+    row.appendChild(cell);
+    tbody.replaceChildren(row);
   }
 
   function initDownloads() {
     var tbody = document.getElementById('release-rows');
     var status = document.getElementById('release-status');
     if (!tbody) return;
-    fetch('https://api.github.com/repos/' + REPO + '/git/trees/' + BRANCH + '?recursive=1', {
-      headers: { Accept: 'application/vnd.github+json' }
-    }).then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    }).then(function (tree) {
+    messageRow(tbody, 'Reading the releases branch…');
+    loadReleaseTree().then(function (tree) {
       var groups = collectJars(tree);
       if (!groups.size) {
-        failReleaseList(tbody, status, 'No jar is published on the releases branch yet.');
-      } else {
-        var versions = renderRows(groups, tbody);
-        if (status) {
-          status.textContent = 'Read live from the releases branch: ' + versions.length +
-            ' Minecraft version' + (versions.length === 1 ? '' : 's') +
-            ', newest jar in every folder. The Fabric API column is read from Modrinth.';
-        }
+        messageRow(tbody, 'No jar is published on the releases branch yet.');
+        return;
+      }
+      var versions = renderRows(groups, tbody);
+      if (status) {
+        status.textContent = 'Read live from the releases branch: ' + versions.length +
+          ' Minecraft version' + (versions.length === 1 ? '' : 's') +
+          ', newest jar in every folder. The Fabric API column is read from Modrinth.';
       }
       fillFabricApi();
     }).catch(function (error) {
-      failReleaseList(tbody, status, 'Could not read the release list (' + error.message + ').');
-      fillFabricApi();
+      messageRow(tbody, 'Could not read the releases branch (' + error.message +
+        '). Open the branch on GitHub: github.com/' + REPO + '/tree/' + BRANCH + '.');
     });
   }
 
@@ -209,6 +232,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initMenu();
+    fillVersionRange();
     initDownloads();
   });
 })();

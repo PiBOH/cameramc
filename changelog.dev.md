@@ -12,6 +12,12 @@ Minecraft version. Player-facing changes live in `changelog.md`.
   monospace uppercase headings and navigation, and a green accent bar on `h2`. No gradients are used,
   so a browser forced into dark mode keeps the same contrast; the default theme is the inventory grey
   and `body.dark` is deepslate.
+- No page names a Minecraft version or a mod version now. `fillVersionRange` writes the range in the
+  header (and the rows of `index.html` and `about.html`) from `[data-vista-versions]`, and `renderRows`
+  writes the table from the same tree. `loadReleaseTree` shares one GitHub API request between them.
+  The hand-written 26.1/26.2 rows and the "Version support" table are gone, so `releases/<minecraft>/`
+  and `releases/<minecraft>/<mod version>/` are the only places a version comes from. The FAQ jar name,
+  the getting-started warning and the changelog note no longer hard-code a number either.
 - `.website/downloads.html` carries one table for every Minecraft version, with the columns MC
   version, Vista, Fabric API, Moonlight and Codec UI. `renderRows` in `.website/script.js` builds one
   row per folder of the releases branch and links the three jars; `fillFabricApi` runs after the rows
