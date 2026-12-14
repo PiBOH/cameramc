@@ -40,6 +40,8 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 - A television showing a live feed no longer hangs upside down or blinks black between updates.
 - A view finder now streams as much of the world as a normal view distance, instead of a small bubble
   around itself.
+- Placing another view finder no longer interrupts the picture of the televisions that were already
+  showing something.
 - A feed pointed at a view finder in another dimension shows that there is no signal, instead of a mirror
   image of the world you are already looking at.
 - A live feed that shows a mirror or another screen no longer crashes the game while the picture updates.

@@ -734,6 +734,19 @@ take the same path.
 - Nothing has been drawn with this fix: it compiles and the jar is built, but no
 session has been played after it.
 
+- `ServerCameraChunkManager` rewrote and resent the whole extra chunk zone set every time
+  the *watched* set changed, even when the zones were the same. Placing another view finder
+  republishes the broadcast map, so that happened on a plain placement: the client dropped
+  every pinned chunk that left a zone (`ClientPinnedChunksManager.keepOnly`) and rebuilt all
+  the remaining pinned sections (`vista$refreshPinnedSections`), which blanked the feeds of the
+  other view finders until they were re-meshed. The zones are compared first now and the packet
+  only goes out when they really differ.
+- The aim of a view finder is still saved, loaded, synced and synced back unchanged (checked
+  end to end), so a finder that returns to its placement direction after another one is placed
+  is not losing its pose in this code. Temporary `[VF-AIM]` logging was added around
+  `loadAdditional`, `saveAdditional`, `setTrustedInternalAttributes` and `setPlacedBy` to see
+  which side rewrites it in game.
+
 Still open:
 
 - Most of what a player sees is still unverified on 26.1: the item models, the
