@@ -47,10 +47,13 @@
   var REPO = 'PiBOH/cameramc';
   var BRANCH = 'releases';
 
-  function el(tag, className, text) {
+  // A narrow screen turns every row into a card (see styles.css): the column
+  // name of each cell comes from data-label, because the header is hidden there.
+  function el(tag, className, text, label) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text) node.textContent = text;
+    if (label) node.setAttribute('data-label', label);
     return node;
   }
 
@@ -142,22 +145,22 @@
       var group = groups.get(mc);
       var row = document.createElement('tr');
       row.setAttribute('data-mc', mc);
-      row.appendChild(el('td', null, mc));
+      row.appendChild(el('td', null, mc, 'MC version'));
 
-      var vistaCell = el('td', 'jar');
+      var vistaCell = el('td', 'jar', null, 'Vista');
       fillJarCell(vistaCell, group.jars.vista, group.modVersion);
       row.appendChild(vistaCell);
 
-      var apiCell = el('td');
+      var apiCell = el('td', null, null, 'Fabric API');
       apiCell.setAttribute('data-fabric-api', mc);
       apiCell.textContent = 'reading…';
       row.appendChild(apiCell);
 
-      var moonlightCell = el('td', 'jar');
+      var moonlightCell = el('td', 'jar', null, 'Moonlight');
       fillJarCell(moonlightCell, group.jars.moonlight);
       row.appendChild(moonlightCell);
 
-      var codecCell = el('td', 'jar');
+      var codecCell = el('td', 'jar', null, 'Codec UI');
       fillJarCell(codecCell, group.jars.codecui);
       row.appendChild(codecCell);
 

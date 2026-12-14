@@ -12,6 +12,8 @@ Developer-facing notes for the same releases live in `changelog.dev.md`.
 
 ### Changed
 
+- **The download table reads on a phone.** Below 700 pixels of width every Minecraft version
+  becomes its own block, with one line per link, so the table no longer scrolls sideways.
 - **Website links have no `.html` at the end.** Pages open as <code>/downloads</code> and
   <code>/docs/television</code> instead of <code>/downloads.html</code>, so the address bar stays clean.
 - **No version is written on the website by hand.** The download table and the version range in the

@@ -373,6 +373,60 @@ body.dark ::selection { color: #101113; background: var(--accent); }
   .footer-links { font-size: 10px; }
 }
 
+/* Phone: the download table turns into one card per Minecraft version. Each cell
+   becomes a line with its column name from data-label, so nothing scrolls
+   sideways and every version stays whole on its line. */
+@media (max-width: 700px) {
+  .table-scroll { overflow-x: visible; }
+  #release-table { display: block; overflow: visible; border: 0; background: none; box-shadow: none; font-size: 12.5px; }
+  #release-table caption { margin-bottom: 10px; }
+  #release-table thead { display: none; }
+  #release-table tbody, #release-table tr, #release-table td {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+  #release-table tr {
+    margin-bottom: 11px;
+    padding-bottom: 4px;
+    border: 2px solid var(--bevel-edge);
+    background: var(--panel);
+    box-shadow: var(--bevel), var(--shadow);
+  }
+  #release-table tbody tr:nth-child(even) td { background: transparent; }
+  #release-table td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 6px 10px;
+    border: 0;
+    border-top: 1px solid var(--bevel-dark);
+  }
+  #release-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font: 700 10px/1.7 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  /* The Minecraft version is the title of its card. */
+  #release-table tbody tr td:not([colspan]):first-child {
+    border-top: 0;
+    background: var(--title-bar);
+    color: var(--title-text);
+    font: 700 13px/1.5 var(--mono);
+    letter-spacing: .12em;
+  }
+  #release-table tbody tr td:not([colspan]):first-child::before { content: none; }
+  /* A one-cell message has no column to name. */
+  #release-table td[colspan] { justify-content: flex-start; }
+  #release-table td[colspan]::before { content: none; }
+  /* An empty cell has nothing to say. */
+  #release-table td:empty { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
